@@ -6,8 +6,8 @@
 ## Goals
 
 - Support adaptation to different Bbox models and router API/firmware versions.
-- Keep shared response structures and decoding logic reusable; isolate model- or   version-specific fields and type differences in profile-specific overrides.
-- Decode responses defensively: a malformed field should not prevent processing   other valid fields (this is especially useful as the fields definitions have already been changed over time in the past). Log endpoint failures with their endpoint and reason, and log normalization failures with the field path and observed JSON type.
+- Keep shared response structures and decoding logic reusable; isolate model- or version-specific fields and type differences in profile-specific overrides.
+- Decode responses defensively: a malformed field should not prevent processing other valid fields (this is especially useful as the fields definitions have already been changed over time in the past). Log endpoint failures with their endpoint and reason, and log normalization failures with the field path and observed JSON type.
 - Limit memory use and network traffic to the bare minimum
 - Use a demand-driven polling loop by default, while allowing it to be disabled.
 
@@ -85,11 +85,11 @@ Import [`grafana/dashboard.json`](grafana/dashboard.json) into Grafana and selec
 
 The `bbox_device_info` labels include the API path version (`v1`), firmware from `device.main.version`, `hardware_revision`, and `serial_number`. Device uptime is exposed as the `bbox_device_uptime_seconds` gauge, and boot count as `bbox_device_number_of_boots`.
 
-![Screenshot 1](grafana-dashboard-screenshot-01)
+![Screenshot 1](grafana-dashboard-screenshot-01.png)
 
-![Screenshot 2](grafana-dashboard-screenshot-02)
+![Screenshot 2](grafana-dashboard-screenshot-02.png)
 
-![Screenshot 3](grafana-dashboard-screenshot-03)
+![Screenshot 3](grafana-dashboard-screenshot-03.png)
 
 
 ## Router polling
@@ -101,21 +101,7 @@ Resuming after idle emits a dedicated log message before the fresh capture.
 The polling interval and idle timeout are configurable, defaulting to 60 seconds and 5 minutes. With demand-driven polling disabled, the first metrics request starts polling and it continues at the configured interval without suspending after idle.
 
 
-## Implementation guidance
-
-Use the Go project practices in the Go skill. Prefer the following dependencies:
-
-- `github.com/SR-G/argweave` for configuration, flags, and environment variables.
-- `github.com/SR-G/sul` for version information.
-- `github.com/samber/lo` for collection operations where it improves clarity.
-- The Prometheus Go client for metrics.
-
-Keep dependencies to a minimum; add others only when needed. Use the existing reference implementations as sources of API and metric information, not as design constraints:
-
-- [`other_implementations/bbox_exporter/`](other_implementations/bbox_exporter/)
-- [`other_implementations/bbox-exporter/`](other_implementations/bbox-exporter/)
-
-The reverse-engineered upstream router contract currently consumed by the exporter is retro-documented in [`reference/bbox-api.openapi.yaml`](reference/bbox-api.openapi.yaml) (be careful that this is a reverse-engineered one, useful as a basis, but not an official specifications).
+## Reference data
 
 The examples of real responses are under [samples/](references/samples/).
 
