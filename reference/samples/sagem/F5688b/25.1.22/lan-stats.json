@@ -1,0 +1,87 @@
+[
+  {
+    "lan": {
+      "stats": {
+        "rx": {
+          "bytes": "2546227382526",
+          "packets": "12237454887",
+          "packetserrors": 0,
+          "packetsdiscards": 0
+        },
+        "tx": {
+          "bytes": "29086732176510",
+          "packets": "23298510672",
+          "packetserrors": 0,
+          "packetsdiscards": 0
+        },
+        "port": [
+          {
+            "index": 1,
+            "rx": {
+              "bandwidth": 0,
+              "bytes": 0,
+              "packets": 0
+            },
+            "tx": {
+              "bandwidth": 0,
+              "bytes": 0,
+              "packets": 0
+            }
+          },
+          {
+            "index": 2,
+            "rx": {
+              "bandwidth": 0,
+              "bytes": 0,
+              "packets": 0
+            },
+            "tx": {
+              "bandwidth": 0,
+              "bytes": 0,
+              "packets": 0
+            }
+          },
+          {
+            "index": 3,
+            "rx": {
+              "bandwidth": 0,
+              "bytes": 0,
+              "packets": 0
+            },
+            "tx": {
+              "bandwidth": 0,
+              "bytes": 0,
+              "packets": 0
+            }
+          },
+          {
+            "index": 4,
+            "rx": {
+              "bandwidth": 0,
+              "bytes": 0,
+              "packets": 0
+            },
+            "tx": {
+              "bandwidth": 0,
+              "bytes": 0,
+              "packets": 0
+            }
+          },
+          {
+            "index": 5,
+            "rx": {
+              "bandwidth": 782,
+              "bytes": "18861566951953650",
+              "packets": "40694168838392"
+            },
+            "tx": {
+              "bandwidth": 16111,
+              "bytes": "18324977403342124",
+              "packets": "56098406898245"
+            }
+          }
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,732 @@
+[
+  {
+    "diags": {
+      "dns": [
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "Unknown",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv6"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv6"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv6"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv6"
+        },
+        {
+          "min": 14239,
+          "max": 18712,
+          "average": 16403,
+          "success": 23,
+          "error": 0,
+          "tries": 23,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 13631,
+          "max": 18676,
+          "average": 16117,
+          "success": 23,
+          "error": 0,
+          "tries": 23,
+          "status": "OK",
+          "protocol": "IPv6"
+        },
+        {
+          "min": 13209,
+          "max": 18769,
+          "average": 15923,
+          "success": 23,
+          "error": 0,
+          "tries": 23,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 13651,
+          "max": 18628,
+          "average": 16111,
+          "success": 23,
+          "error": 0,
+          "tries": 23,
+          "status": "OK",
+          "protocol": "IPv6"
+        },
+        {
+          "min": 13266,
+          "max": 18700,
+          "average": 16131,
+          "success": 23,
+          "error": 0,
+          "tries": 23,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 13220,
+          "max": 22164,
+          "average": 16267,
+          "success": 23,
+          "error": 0,
+          "tries": 23,
+          "status": "OK",
+          "protocol": "IPv6"
+        },
+        {
+          "min": 13257,
+          "max": 19240,
+          "average": 16212,
+          "success": 23,
+          "error": 0,
+          "tries": 23,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 12192,
+          "max": 18772,
+          "average": 16115,
+          "success": 23,
+          "error": 0,
+          "tries": 23,
+          "status": "OK",
+          "protocol": "IPv6"
+        },
+        {
+          "min": 13249,
+          "max": 19201,
+          "average": 16311,
+          "success": 23,
+          "error": 0,
+          "tries": 23,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 13151,
+          "max": 18790,
+          "average": 16407,
+          "success": 24,
+          "error": 0,
+          "tries": 24,
+          "status": "OK",
+          "protocol": "IPv6"
+        }
+      ],
+      "ping": [
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "Disable",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "Disable",
+          "protocol": "IPv6"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv6"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv6"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "Disable",
+          "protocol": "IPv6"
+        },
+        {
+          "min": 11502,
+          "max": 15675,
+          "average": 13644,
+          "success": 115,
+          "error": 0,
+          "tries": 115,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 11636,
+          "max": 16810,
+          "average": 14226,
+          "success": 115,
+          "error": 0,
+          "tries": 115,
+          "status": "OK",
+          "protocol": "IPv6"
+        },
+        {
+          "min": 11504,
+          "max": 15591,
+          "average": 13676,
+          "success": 115,
+          "error": 0,
+          "tries": 115,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 11937,
+          "max": 14086,
+          "average": 12425,
+          "success": 115,
+          "error": 0,
+          "tries": 115,
+          "status": "OK",
+          "protocol": "IPv6"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 115,
+          "tries": 115,
+          "status": "Failed",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 11836,
+          "max": 46813,
+          "average": 14790,
+          "success": 115,
+          "error": 0,
+          "tries": 115,
+          "status": "OK",
+          "protocol": "IPv6"
+        },
+        {
+          "min": 12451,
+          "max": 16706,
+          "average": 14409,
+          "success": 115,
+          "error": 0,
+          "tries": 115,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 12531,
+          "max": 15664,
+          "average": 13934,
+          "success": 115,
+          "error": 0,
+          "tries": 115,
+          "status": "OK",
+          "protocol": "IPv6"
+        },
+        {
+          "min": 12416,
+          "max": 13125,
+          "average": 12739,
+          "success": 115,
+          "error": 0,
+          "tries": 115,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 12987,
+          "max": 14629,
+          "average": 13548,
+          "success": 120,
+          "error": 0,
+          "tries": 120,
+          "status": "OK",
+          "protocol": "IPv6"
+        }
+      ],
+      "http": [
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "Unknown",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "Disable",
+          "protocol": "IPv6"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv6"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv6"
+        },
+        {
+          "min": 0,
+          "max": 0,
+          "average": 0,
+          "success": 0,
+          "error": 0,
+          "tries": 0,
+          "status": "OK",
+          "protocol": "IPv6"
+        },
+        {
+          "min": 24619,
+          "max": 34216,
+          "average": 29598,
+          "success": 23,
+          "error": 0,
+          "tries": 23,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 33343,
+          "max": 59246,
+          "average": 41672,
+          "success": 23,
+          "error": 0,
+          "tries": 23,
+          "status": "OK",
+          "protocol": "IPv6"
+        },
+        {
+          "min": 30243,
+          "max": 46214,
+          "average": 37393,
+          "success": 23,
+          "error": 0,
+          "tries": 23,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 29176,
+          "max": 49729,
+          "average": 34093,
+          "success": 23,
+          "error": 0,
+          "tries": 23,
+          "status": "OK",
+          "protocol": "IPv6"
+        },
+        {
+          "min": 42628,
+          "max": 57630,
+          "average": 49369,
+          "success": 23,
+          "error": 0,
+          "tries": 23,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 24646,
+          "max": 34159,
+          "average": 29567,
+          "success": 23,
+          "error": 0,
+          "tries": 23,
+          "status": "OK",
+          "protocol": "IPv6"
+        },
+        {
+          "min": 23797,
+          "max": 33635,
+          "average": 28647,
+          "success": 23,
+          "error": 0,
+          "tries": 23,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 34195,
+          "max": 62128,
+          "average": 40650,
+          "success": 23,
+          "error": 0,
+          "tries": 23,
+          "status": "OK",
+          "protocol": "IPv6"
+        },
+        {
+          "min": 35145,
+          "max": 40651,
+          "average": 38175,
+          "success": 23,
+          "error": 0,
+          "tries": 23,
+          "status": "OK",
+          "protocol": "IPv4"
+        },
+        {
+          "min": 28682,
+          "max": 39259,
+          "average": 32546,
+          "success": 24,
+          "error": 0,
+          "tries": 24,
+          "status": "OK",
+          "protocol": "IPv6"
+        }
+      ]
+    }
+  }
+]

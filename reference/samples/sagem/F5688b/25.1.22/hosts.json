@@ -1,0 +1,312 @@
+[
+  {
+    "hosts": {
+      "list": [
+        {
+          "id": 1,
+          "active": 0,
+          "devicetype": "Device",
+          "duid": "",
+          "guest": 0,
+          "hostname": "21051182G",
+          "ipaddress": "192.168.1.23",
+          "lease": 0,
+          "link": "Wifi 5",
+          "macaddress": "02:5f:e6:ed:8e:38",
+          "type": "Static",
+          "firstseen": "2024-11-22T14:27:51+0100",
+          "lastseen": 44499872,
+          "serialNumber": "",
+          "ip6address": [],
+          "ethernet": {
+            "physicalport": 0,
+            "logicalport": 0,
+            "speed": 0,
+            "mode": ""
+          },
+          "wireless": {
+            "wexindex": 0,
+            "static": 0,
+            "band": "",
+            "txUsage": 0,
+            "rxUsage": 0,
+            "estimatedRate": 0,
+            "rssi0": 0,
+            "mcs": 0,
+            "rate": 0
+          },
+          "wirelessByBand": [],
+          "plc": {
+            "rxphyrate": "",
+            "txphyrate": "",
+            "associateddevice": 0,
+            "interface": 0,
+            "ethernetspeed": 0
+          },
+          "informations": {
+            "type": "GÃ©nÃ©rique",
+            "manufacturer": "",
+            "model": "",
+            "icon": "generic",
+            "operatingSystem": "",
+            "version": ""
+          },
+          "parentalcontrol": {
+            "enable": 1,
+            "status": "Allowed",
+            "statusRemaining": 0,
+            "statusUntil": ""
+          },
+          "ping": {
+            "average": 0
+          },
+          "scan": {
+            "services": []
+          }
+        },
+        {
+          "id": 2,
+          "active": 0,
+          "devicetype": "Device",
+          "duid": "",
+          "guest": 0,
+          "hostname": "ASUS-GT-AX6000",
+          "ipaddress": "192.168.1.40",
+          "lease": 0,
+          "link": "Ethernet",
+          "macaddress": "58:11:22:20:98:b0",
+          "type": "Static",
+          "firstseen": "2024-11-22T14:45:21+0100",
+          "lastseen": 45330992,
+          "serialNumber": "",
+          "ip6address": [],
+          "ethernet": {
+            "physicalport": 0,
+            "logicalport": 0,
+            "speed": 0,
+            "mode": ""
+          },
+          "wireless": {
+            "wexindex": 0,
+            "static": 0,
+            "band": "",
+            "txUsage": 0,
+            "rxUsage": 0,
+            "estimatedRate": 0,
+            "rssi0": 0,
+            "mcs": 0,
+            "rate": 0
+          },
+          "wirelessByBand": [],
+          "plc": {
+            "rxphyrate": "",
+            "txphyrate": "",
+            "associateddevice": 0,
+            "interface": 0,
+            "ethernetspeed": 0
+          },
+          "informations": {
+            "type": "GÃ©nÃ©rique",
+            "manufacturer": "",
+            "model": "",
+            "icon": "generic",
+            "operatingSystem": "",
+            "version": ""
+          },
+          "parentalcontrol": {
+            "enable": 0,
+            "status": "Allowed",
+            "statusRemaining": 0,
+            "statusUntil": ""
+          },
+          "ping": {
+            "average": 0
+          },
+          "scan": {
+            "services": []
+          }
+        },
+        {
+          "id": 4,
+          "me": 1,
+          "active": 1,
+          "devicetype": "Device",
+          "duid": "",
+          "guest": 0,
+          "hostname": "ASUS_RT-BE88U",
+          "ipaddress": "192.168.1.41",
+          "lease": 50997,
+          "link": "Ethernet",
+          "macaddress": "60:cf:84:02:e6:60",
+          "type": "DHCP",
+          "firstseen": "2025-07-06T20:34:40+0200",
+          "lastseen": 0,
+          "serialNumber": "",
+          "ip6address": [],
+          "ethernet": {
+            "physicalport": 4,
+            "logicalport": 5,
+            "speed": 10000,
+            "mode": "Full"
+          },
+          "wireless": {
+            "wexindex": 0,
+            "static": 0,
+            "band": "",
+            "txUsage": 0,
+            "rxUsage": 0,
+            "estimatedRate": 0,
+            "rssi0": 0,
+            "mcs": 0,
+            "rate": 0
+          },
+          "wirelessByBand": [],
+          "plc": {
+            "rxphyrate": "",
+            "txphyrate": "",
+            "associateddevice": 0,
+            "interface": 0,
+            "ethernetspeed": 0
+          },
+          "informations": {
+            "type": "GÃ©nÃ©rique",
+            "manufacturer": "",
+            "model": "",
+            "icon": "generic",
+            "operatingSystem": "",
+            "version": ""
+          },
+          "parentalcontrol": {
+            "enable": 0,
+            "status": "Allowed",
+            "statusRemaining": 0,
+            "statusUntil": ""
+          },
+          "ping": {
+            "average": 0
+          },
+          "scan": {
+            "services": []
+          }
+        },
+        {
+          "id": 3,
+          "active": 0,
+          "devicetype": "Device",
+          "duid": "",
+          "guest": 0,
+          "hostname": "Host-001",
+          "ipaddress": "192.168.1.47",
+          "lease": "-11535923",
+          "link": "Ethernet",
+          "macaddress": "60:cf:84:02:e6:64",
+          "type": "DHCP",
+          "firstseen": "2026-08-09T22:41:51+0200",
+          "lastseen": 11589804,
+          "serialNumber": "",
+          "ip6address": [],
+          "ethernet": {
+            "physicalport": 0,
+            "logicalport": 0,
+            "speed": 0,
+            "mode": ""
+          },
+          "wireless": {
+            "wexindex": 0,
+            "static": 0,
+            "band": "",
+            "txUsage": 0,
+            "rxUsage": 0,
+            "estimatedRate": 0,
+            "rssi0": 0,
+            "mcs": 0,
+            "rate": 0
+          },
+          "wirelessByBand": [],
+          "plc": {
+            "rxphyrate": "",
+            "txphyrate": "",
+            "associateddevice": 0,
+            "interface": 0,
+            "ethernetspeed": 0
+          },
+          "informations": {
+            "type": "GÃ©nÃ©rique",
+            "manufacturer": "",
+            "model": "",
+            "icon": "generic",
+            "operatingSystem": "",
+            "version": ""
+          },
+          "parentalcontrol": {
+            "enable": 0,
+            "status": "Allowed",
+            "statusRemaining": 0,
+            "statusUntil": ""
+          },
+          "ping": {
+            "average": 0
+          },
+          "scan": {
+            "services": []
+          }
+        }
+      ]
+    },
+    "downloadThreshold": {
+      "wifiLow": 100,
+      "wifiHigh": 300,
+      "wifiMCS": 3,
+      "ethLow": 100,
+      "ethHigh": 1000
+    },
+    "wirelesshosts": [
+      {
+        "stations": []
+      },
+      {
+        "stations": []
+      },
+      {
+        "stations": []
+      },
+      {
+        "guest": 1,
+        "stations": []
+      },
+      {
+        "guest": 1,
+        "stations": []
+      },
+      {
+        "stations": []
+      },
+      {
+        "compatibility": 1,
+        "stations": []
+      },
+      {
+        "compatibility": 1,
+        "stations": []
+      },
+      {
+        "stations": []
+      },
+      {
+        "stations": []
+      },
+      {
+        "stations": []
+      },
+      {
+        "stations": []
+      }
+    ],
+    "extenderhosts": []
+  },
+  {
+    "hosts": {
+      "list": []
+    }
+  }
+]

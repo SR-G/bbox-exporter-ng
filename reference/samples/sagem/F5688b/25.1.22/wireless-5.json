@@ -1,0 +1,183 @@
+[
+  {
+    "wireless": {
+      "wifiN": 1,
+      "Country": 250,
+      "ChipVendor": "broadcom",
+      "ChipReference": "Broadcom 6715",
+      "status": "Configured",
+      "radio": {
+        "enable": 0,
+        "standard": "11ax",
+        "state": 1,
+        "channel": 0,
+        "current_bandwidth": 0,
+        "current_channel": 0
+      },
+      "scheduler": {
+        "now": "2026-12-22T10:05:55+0100",
+        "enable": 0
+      },
+      "ssid": {
+        "5": {
+          "id": "Bbox-598BE749",
+          "enable": 1,
+          "hidden": 0,
+          "bssid": "6A:22:49:74:AD:0D",
+          "wmmenable": 1,
+          "htbw": 0,
+          "wps": {
+            "enable": 1,
+            "status": ""
+          },
+          "security": {
+            "protocol": "WPA2",
+            "encryption": "AES",
+            "passphrase": "VhjxD23dn9V6Rqg36A"
+          }
+        }
+      },
+      "capabilities": {
+        "5": [
+          {
+            "channel": 36,
+            "ht": {
+              "20": "36",
+              "40": "36 / 40",
+              "80": "36 / 48",
+              "160": "36 / 64"
+            },
+            "nodfs": true,
+            "cactime": 0,
+            "cactime40": 0
+          },
+          {
+            "channel": 40,
+            "ht": {
+              "20": "40"
+            },
+            "nodfs": true,
+            "cactime": 0,
+            "cactime40": 0
+          },
+          {
+            "channel": 44,
+            "ht": {
+              "20": "44",
+              "40": "44 / 48"
+            },
+            "nodfs": true,
+            "cactime": 0,
+            "cactime40": 0
+          },
+          {
+            "channel": 48,
+            "ht": {
+              "20": "48"
+            },
+            "nodfs": true,
+            "cactime": 0,
+            "cactime40": 0
+          },
+          {
+            "channel": 52,
+            "ht": {
+              "20": "52",
+              "40": "52 / 56",
+              "80": "52 / 64"
+            },
+            "nodfs": false,
+            "cactime": 1,
+            "cactime40": 1
+          },
+          {
+            "channel": 56,
+            "ht": {
+              "20": "56"
+            },
+            "nodfs": false,
+            "cactime": 1,
+            "cactime40": 1
+          },
+          {
+            "channel": 60,
+            "ht": {
+              "20": "60",
+              "40": "60 / 64"
+            },
+            "nodfs": false,
+            "cactime": 1,
+            "cactime40": 1
+          },
+          {
+            "channel": 64,
+            "ht": {
+              "20": "64"
+            },
+            "nodfs": false,
+            "cactime": 1,
+            "cactime40": 1
+          },
+          {
+            "channel": 100,
+            "ht": {
+              "20": "100",
+              "40": "100 / 104",
+              "80": "100 / 112"
+            },
+            "nodfs": false,
+            "cactime": 1,
+            "cactime40": 1
+          },
+          {
+            "channel": 104,
+            "ht": {
+              "20": "104"
+            },
+            "nodfs": false,
+            "cactime": 1,
+            "cactime40": 1
+          },
+          {
+            "channel": 108,
+            "ht": {
+              "20": "108",
+              "40": "108 / 112"
+            },
+            "nodfs": false,
+            "cactime": 1,
+            "cactime40": 1
+          },
+          {
+            "channel": 112,
+            "ht": {
+              "20": "112"
+            },
+            "nodfs": false,
+            "cactime": 1,
+            "cactime40": 1
+          },
+          {
+            "channel": 132,
+            "ht": {
+              "20": "132",
+              "40": "132 / 136"
+            },
+            "nodfs": false,
+            "cactime": 1,
+            "cactime40": 1
+          },
+          {
+            "channel": 136,
+            "ht": {
+              "20": "136"
+            },
+            "nodfs": false,
+            "cactime": 1,
+            "cactime40": 1
+          }
+        ]
+      }
+    }
+  }
+]

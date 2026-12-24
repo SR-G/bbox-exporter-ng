@@ -1,0 +1,88 @@
+[
+  {
+    "services": {
+      "now": "2026-12-22T10:05:55+0100",
+      "firewall": {
+        "status": 1,
+        "enable": 1,
+        "nbrules": 1
+      },
+      "dyndns": {
+        "state": 2,
+        "enable": 1,
+        "nbrules": 1
+      },
+      "dhcp": {
+        "status": 2,
+        "enable": 1,
+        "nbrules": 2
+      },
+      "dhcp6": {
+        "enable": 0
+      },
+      "nat": {
+        "status": 1,
+        "enable": 1,
+        "nbrules": 0
+      },
+      "gamermode": {
+        "status": 0,
+        "enable": 0
+      },
+      "upnp": {
+        "igd": {
+          "status": 2,
+          "enable": 1,
+          "nbrules": 0
+        }
+      },
+      "remote": {
+        "proxywol": {
+          "status": 0,
+          "enable": 0,
+          "ip": ""
+        },
+        "admin": {
+          "status": 0,
+          "enable": 0,
+          "port": 443,
+          "ip": "",
+          "ip6": "",
+          "duration": "",
+          "activable": 0,
+          "ip6address": ""
+        }
+      },
+      "parentalcontrol": {
+        "enable": 0
+      },
+      "wifischeduler": {
+        "enable": 0
+      },
+      "voipscheduler": {
+        "enable": 0
+      },
+      "notification": {
+        "enable": 0
+      },
+      "hotspot": {
+        "status": 0,
+        "enable": 0
+      },
+      "usb": {
+        "samba": {
+          "status": 0,
+          "enable": 1
+        },
+        "printer": {
+          "status": 0,
+          "enable": 1
+        },
+        "dlna": {
+          "status": 0,
+          "enable": 0
+        }
+      }
+    }
+  }
+]

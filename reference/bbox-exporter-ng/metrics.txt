@@ -1,0 +1,830 @@
+# HELP bbox_device_cpu Bbox device CPU time by mode.
+# TYPE bbox_device_cpu gauge
+bbox_device_cpu{mode="idle"} 2.44650114e+08
+bbox_device_cpu{mode="io"} 199
+bbox_device_cpu{mode="irq"} 429036
+bbox_device_cpu{mode="nice"} 1.11708e+06
+bbox_device_cpu{mode="system"} 1.2894589e+07
+bbox_device_cpu{mode="total"} 2.6181181e+07
+bbox_device_cpu{mode="user"} 1.1740476e+07
+# HELP bbox_device_fai_usage Bbox access technology usage state.
+# TYPE bbox_device_fai_usage gauge
+bbox_device_fai_usage{technology="adsl"} 0
+bbox_device_fai_usage{technology="ftth"} 1
+bbox_device_fai_usage{technology="ipv4"} 1
+bbox_device_fai_usage{technology="ipv6"} 1
+bbox_device_fai_usage{technology="vdsl"} 0
+# HELP bbox_device_info Bbox device, firmware, profile, and API version information with value always set to 1.
+# TYPE bbox_device_info gauge
+bbox_device_info{api_version="v1",firmware="25.1.22",hardware_revision="2",manufacturer="Sagemcom",model="F@st5688b",model_class="F5688b-v2-osin",profile="sagemcom-fast5688b-25.1.22",serial_number="127253328308492"} 1
+# HELP bbox_device_memory Bbox device memory by kind.
+# TYPE bbox_device_memory gauge
+bbox_device_memory{kind="cached"} 114568
+bbox_device_memory{kind="committedas"} 383060
+bbox_device_memory{kind="free"} 470060
+bbox_device_memory{kind="total"} 958672
+# HELP bbox_device_model_name Bbox model information with value always set to 1.
+# TYPE bbox_device_model_name gauge
+bbox_device_model_name{model_class="F5688b-v2-osin",model_name="F@st5688b"} 1
+# HELP bbox_device_number_of_boots Total number of Bbox device boots.
+# TYPE bbox_device_number_of_boots gauge
+bbox_device_number_of_boots 19
+# HELP bbox_device_process Bbox device process count by state.
+# TYPE bbox_device_process gauge
+bbox_device_process{state="blocked"} 0
+bbox_device_process{state="created"} 1.061762e+06
+bbox_device_process{state="running"} 1
+# HELP bbox_device_status Current Bbox device status.
+# TYPE bbox_device_status gauge
+bbox_device_status 1
+# HELP bbox_device_temperature Bbox device temperature by sensor.
+# TYPE bbox_device_temperature gauge
+bbox_device_temperature{sensor="main"} 43680
+# HELP bbox_device_uptime_seconds Bbox device uptime in seconds.
+# TYPE bbox_device_uptime_seconds gauge
+bbox_device_uptime_seconds 1.1654056e+07
+# HELP bbox_dns_average Average DNS response time reported by the Bbox.
+# TYPE bbox_dns_average gauge
+bbox_dns_average 19720
+# HELP bbox_dns_max Maximum DNS response time reported by the Bbox.
+# TYPE bbox_dns_max gauge
+bbox_dns_max 3.9293054e+07
+# HELP bbox_dns_min Minimum DNS response time reported by the Bbox.
+# TYPE bbox_dns_min gauge
+bbox_dns_min 10102
+# HELP bbox_dns_number_of_queries Total number of DNS queries reported by the Bbox.
+# TYPE bbox_dns_number_of_queries gauge
+bbox_dns_number_of_queries 1.3370542e+07
+# HELP bbox_endpoint_up Whether the last scrape of a Bbox endpoint succeeded.
+# TYPE bbox_endpoint_up gauge
+bbox_endpoint_up{endpoint="device"} 1
+bbox_endpoint_up{endpoint="device_cpu"} 1
+bbox_endpoint_up{endpoint="device_memory"} 1
+bbox_endpoint_up{endpoint="dns_stats"} 1
+bbox_endpoint_up{endpoint="hosts"} 1
+bbox_endpoint_up{endpoint="iptv"} 1
+bbox_endpoint_up{endpoint="iptv_diags"} 1
+bbox_endpoint_up{endpoint="lan_stats"} 1
+bbox_endpoint_up{endpoint="services"} 1
+bbox_endpoint_up{endpoint="wan_diags"} 1
+bbox_endpoint_up{endpoint="wan_ftth_stats"} 1
+bbox_endpoint_up{endpoint="wan_ip"} 1
+bbox_endpoint_up{endpoint="wan_ip_stats"} 1
+bbox_endpoint_up{endpoint="wireless"} 1
+bbox_endpoint_up{endpoint="wireless_24"} 1
+bbox_endpoint_up{endpoint="wireless_24_stats"} 1
+bbox_endpoint_up{endpoint="wireless_5"} 1
+bbox_endpoint_up{endpoint="wireless_5_stats"} 1
+bbox_endpoint_up{endpoint="wireless_6"} 1
+bbox_endpoint_up{endpoint="wireless_6_stats"} 1
+# HELP bbox_exporter_collect_duration_seconds Duration of the last Bbox metrics collection.
+# TYPE bbox_exporter_collect_duration_seconds gauge
+bbox_exporter_collect_duration_seconds 0.289750891
+# HELP bbox_exporter_collect_errors_total Total number of Bbox metrics collections with errors.
+# TYPE bbox_exporter_collect_errors_total counter
+bbox_exporter_collect_errors_total 0
+# HELP bbox_exporter_last_collect_timestamp_seconds Unix timestamp of the last completed Bbox metrics collection.
+# TYPE bbox_exporter_last_collect_timestamp_seconds gauge
+bbox_exporter_last_collect_timestamp_seconds 1.797931836e+09
+# HELP bbox_host_active Whether a known Bbox host is currently active.
+# TYPE bbox_host_active gauge
+bbox_host_active{devicetype="Device",hostname="21051182G",id="1",ipaddress="192.168.1.23",link="Wifi 5",macaddress="02:5f:e6:ed:8e:38"} 0
+bbox_host_active{devicetype="Device",hostname="ASUS-GT-AX6000",id="2",ipaddress="192.168.1.40",link="Ethernet",macaddress="58:11:22:20:98:b0"} 0
+bbox_host_active{devicetype="Device",hostname="ASUS_RT-BE88U",id="4",ipaddress="192.168.1.41",link="Ethernet",macaddress="60:cf:84:02:e6:60"} 1
+bbox_host_active{devicetype="Device",hostname="Host-001",id="3",ipaddress="192.168.1.47",link="Ethernet",macaddress="60:cf:84:02:e6:64"} 0
+# HELP bbox_host_info Known Bbox host information with value always set to 1.
+# TYPE bbox_host_info gauge
+bbox_host_info{devicetype="Device",hostname="21051182G",id="1",ipaddress="192.168.1.23",link="Wifi 5",macaddress="02:5f:e6:ed:8e:38"} 1
+bbox_host_info{devicetype="Device",hostname="ASUS-GT-AX6000",id="2",ipaddress="192.168.1.40",link="Ethernet",macaddress="58:11:22:20:98:b0"} 1
+bbox_host_info{devicetype="Device",hostname="ASUS_RT-BE88U",id="4",ipaddress="192.168.1.41",link="Ethernet",macaddress="60:cf:84:02:e6:60"} 1
+bbox_host_info{devicetype="Device",hostname="Host-001",id="3",ipaddress="192.168.1.47",link="Ethernet",macaddress="60:cf:84:02:e6:64"} 1
+# HELP bbox_host_wireless_estimated_rate Wireless estimated rate reported for a Bbox host.
+# TYPE bbox_host_wireless_estimated_rate gauge
+bbox_host_wireless_estimated_rate{band="",hostname="21051182G",id="1",macaddress="02:5f:e6:ed:8e:38"} 0
+bbox_host_wireless_estimated_rate{band="",hostname="ASUS-GT-AX6000",id="2",macaddress="58:11:22:20:98:b0"} 0
+bbox_host_wireless_estimated_rate{band="",hostname="ASUS_RT-BE88U",id="4",macaddress="60:cf:84:02:e6:60"} 0
+bbox_host_wireless_estimated_rate{band="",hostname="Host-001",id="3",macaddress="60:cf:84:02:e6:64"} 0
+# HELP bbox_host_wireless_mcs Wireless MCS reported for a Bbox host.
+# TYPE bbox_host_wireless_mcs gauge
+bbox_host_wireless_mcs{band="",hostname="21051182G",id="1",macaddress="02:5f:e6:ed:8e:38"} 0
+bbox_host_wireless_mcs{band="",hostname="ASUS-GT-AX6000",id="2",macaddress="58:11:22:20:98:b0"} 0
+bbox_host_wireless_mcs{band="",hostname="ASUS_RT-BE88U",id="4",macaddress="60:cf:84:02:e6:60"} 0
+bbox_host_wireless_mcs{band="",hostname="Host-001",id="3",macaddress="60:cf:84:02:e6:64"} 0
+# HELP bbox_host_wireless_rate Wireless rate reported for a Bbox host.
+# TYPE bbox_host_wireless_rate gauge
+bbox_host_wireless_rate{band="",hostname="21051182G",id="1",macaddress="02:5f:e6:ed:8e:38"} 0
+bbox_host_wireless_rate{band="",hostname="ASUS-GT-AX6000",id="2",macaddress="58:11:22:20:98:b0"} 0
+bbox_host_wireless_rate{band="",hostname="ASUS_RT-BE88U",id="4",macaddress="60:cf:84:02:e6:60"} 0
+bbox_host_wireless_rate{band="",hostname="Host-001",id="3",macaddress="60:cf:84:02:e6:64"} 0
+# HELP bbox_host_wireless_received_usage Wireless received usage reported for a Bbox host.
+# TYPE bbox_host_wireless_received_usage gauge
+bbox_host_wireless_received_usage{band="",hostname="21051182G",id="1",macaddress="02:5f:e6:ed:8e:38"} 0
+bbox_host_wireless_received_usage{band="",hostname="ASUS-GT-AX6000",id="2",macaddress="58:11:22:20:98:b0"} 0
+bbox_host_wireless_received_usage{band="",hostname="ASUS_RT-BE88U",id="4",macaddress="60:cf:84:02:e6:60"} 0
+bbox_host_wireless_received_usage{band="",hostname="Host-001",id="3",macaddress="60:cf:84:02:e6:64"} 0
+# HELP bbox_host_wireless_rssi Wireless RSSI reported for a Bbox host.
+# TYPE bbox_host_wireless_rssi gauge
+bbox_host_wireless_rssi{band="",hostname="21051182G",id="1",macaddress="02:5f:e6:ed:8e:38"} 0
+bbox_host_wireless_rssi{band="",hostname="ASUS-GT-AX6000",id="2",macaddress="58:11:22:20:98:b0"} 0
+bbox_host_wireless_rssi{band="",hostname="ASUS_RT-BE88U",id="4",macaddress="60:cf:84:02:e6:60"} 0
+bbox_host_wireless_rssi{band="",hostname="Host-001",id="3",macaddress="60:cf:84:02:e6:64"} 0
+# HELP bbox_host_wireless_transmitted_usage Wireless transmitted usage reported for a Bbox host.
+# TYPE bbox_host_wireless_transmitted_usage gauge
+bbox_host_wireless_transmitted_usage{band="",hostname="21051182G",id="1",macaddress="02:5f:e6:ed:8e:38"} 0
+bbox_host_wireless_transmitted_usage{band="",hostname="ASUS-GT-AX6000",id="2",macaddress="58:11:22:20:98:b0"} 0
+bbox_host_wireless_transmitted_usage{band="",hostname="ASUS_RT-BE88U",id="4",macaddress="60:cf:84:02:e6:60"} 0
+bbox_host_wireless_transmitted_usage{band="",hostname="Host-001",id="3",macaddress="60:cf:84:02:e6:64"} 0
+# HELP bbox_iptv_diagnostics_info IPTV diagnostic information with value always set to 1.
+# TYPE bbox_iptv_diagnostics_info gauge
+bbox_iptv_diagnostics_info{multicast_state="",platform_state="Disable"} 1
+# HELP bbox_iptv_igmp_enable IPTV IGMP enablement state.
+# TYPE bbox_iptv_igmp_enable gauge
+bbox_iptv_igmp_enable 1
+# HELP bbox_iptv_igmp_state IPTV IGMP state.
+# TYPE bbox_iptv_igmp_state gauge
+bbox_iptv_igmp_state 2
+# HELP bbox_lan_connected_devices Number of active devices reported by the Bbox.
+# TYPE bbox_lan_connected_devices gauge
+bbox_lan_connected_devices 1
+# HELP bbox_lan_port_received_bandwidth_bits_per_second Current received bandwidth reported for a Bbox switch port.
+# TYPE bbox_lan_port_received_bandwidth_bits_per_second gauge
+bbox_lan_port_received_bandwidth_bits_per_second{port="1"} 0
+bbox_lan_port_received_bandwidth_bits_per_second{port="2"} 0
+bbox_lan_port_received_bandwidth_bits_per_second{port="3"} 0
+bbox_lan_port_received_bandwidth_bits_per_second{port="4"} 0
+bbox_lan_port_received_bandwidth_bits_per_second{port="5"} 1.051e+06
+# HELP bbox_lan_port_received_bytes Total LAN bytes received by a Bbox switch port.
+# TYPE bbox_lan_port_received_bytes gauge
+bbox_lan_port_received_bytes{port="1"} 0
+bbox_lan_port_received_bytes{port="2"} 0
+bbox_lan_port_received_bytes{port="3"} 0
+bbox_lan_port_received_bytes{port="4"} 0
+bbox_lan_port_received_bytes{port="5"} 1.886156712482921e+16
+# HELP bbox_lan_port_received_packets Total LAN packets received by a Bbox switch port.
+# TYPE bbox_lan_port_received_packets gauge
+bbox_lan_port_received_packets{port="1"} 0
+bbox_lan_port_received_packets{port="2"} 0
+bbox_lan_port_received_packets{port="3"} 0
+bbox_lan_port_received_packets{port="4"} 0
+bbox_lan_port_received_packets{port="5"} 4.0694170197854e+13
+# HELP bbox_lan_port_transmitted_bandwidth_bits_per_second Current transmitted bandwidth reported for a Bbox switch port.
+# TYPE bbox_lan_port_transmitted_bandwidth_bits_per_second gauge
+bbox_lan_port_transmitted_bandwidth_bits_per_second{port="1"} 0
+bbox_lan_port_transmitted_bandwidth_bits_per_second{port="2"} 0
+bbox_lan_port_transmitted_bandwidth_bits_per_second{port="3"} 0
+bbox_lan_port_transmitted_bandwidth_bits_per_second{port="4"} 0
+bbox_lan_port_transmitted_bandwidth_bits_per_second{port="5"} 2.1346e+07
+# HELP bbox_lan_port_transmitted_bytes Total LAN bytes transmitted by a Bbox switch port.
+# TYPE bbox_lan_port_transmitted_bytes gauge
+bbox_lan_port_transmitted_bytes{port="1"} 0
+bbox_lan_port_transmitted_bytes{port="2"} 0
+bbox_lan_port_transmitted_bytes{port="3"} 0
+bbox_lan_port_transmitted_bytes{port="4"} 0
+bbox_lan_port_transmitted_bytes{port="5"} 1.832498243628332e+16
+# HELP bbox_lan_port_transmitted_packets Total LAN packets transmitted by a Bbox switch port.
+# TYPE bbox_lan_port_transmitted_packets gauge
+bbox_lan_port_transmitted_packets{port="1"} 0
+bbox_lan_port_transmitted_packets{port="2"} 0
+bbox_lan_port_transmitted_packets{port="3"} 0
+bbox_lan_port_transmitted_packets{port="4"} 0
+bbox_lan_port_transmitted_packets{port="5"} 5.609841077158e+13
+# HELP bbox_lan_received_bytes Total LAN bytes received by the Bbox.
+# TYPE bbox_lan_received_bytes gauge
+bbox_lan_received_bytes 2.546377882934e+12
+# HELP bbox_lan_received_packets Total LAN packets received by the Bbox.
+# TYPE bbox_lan_received_packets gauge
+bbox_lan_received_packets 1.2238814206e+10
+# HELP bbox_lan_received_packets_discards Total LAN packet discards while receiving.
+# TYPE bbox_lan_received_packets_discards gauge
+bbox_lan_received_packets_discards 0
+# HELP bbox_lan_received_packets_errors Total LAN packet errors while receiving.
+# TYPE bbox_lan_received_packets_errors gauge
+bbox_lan_received_packets_errors 0
+# HELP bbox_lan_transmitted_bytes Total LAN bytes transmitted by the Bbox.
+# TYPE bbox_lan_transmitted_bytes gauge
+bbox_lan_transmitted_bytes 2.9091763115069e+13
+# HELP bbox_lan_transmitted_packets Total LAN packets transmitted by the Bbox.
+# TYPE bbox_lan_transmitted_packets gauge
+bbox_lan_transmitted_packets 2.3302381618e+10
+# HELP bbox_lan_transmitted_packets_discards Total LAN packet discards while transmitting.
+# TYPE bbox_lan_transmitted_packets_discards gauge
+bbox_lan_transmitted_packets_discards 0
+# HELP bbox_lan_transmitted_packets_errors Total LAN packet errors while transmitting.
+# TYPE bbox_lan_transmitted_packets_errors gauge
+bbox_lan_transmitted_packets_errors 0
+# HELP bbox_service_status Current Bbox service status or enablement value.
+# TYPE bbox_service_status gauge
+bbox_service_status{service="dhcp"} 2
+bbox_service_status{service="dhcp6"} 0
+bbox_service_status{service="dyndns"} 1
+bbox_service_status{service="firewall"} 1
+bbox_service_status{service="gamermode"} 0
+bbox_service_status{service="hotspot"} 0
+bbox_service_status{service="nat"} 1
+bbox_service_status{service="notification"} 0
+bbox_service_status{service="parentalcontrol"} 0
+bbox_service_status{service="remote_admin"} 0
+bbox_service_status{service="remote_proxywol"} 0
+bbox_service_status{service="upnp_igd"} 2
+bbox_service_status{service="usb_dlna"} 0
+bbox_service_status{service="usb_printer"} 0
+bbox_service_status{service="usb_samba"} 0
+bbox_service_status{service="voipscheduler"} 0
+bbox_service_status{service="wifischeduler"} 0
+# HELP bbox_up Whether every Bbox metrics endpoint succeeded.
+# TYPE bbox_up gauge
+bbox_up 1
+# HELP bbox_wan_diagnostics_avg Average WAN diagnostic latency by diagnostic type.
+# TYPE bbox_wan_diagnostics_avg gauge
+bbox_wan_diagnostics_avg{index="0",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_avg{index="0",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_avg{index="0",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_avg{index="1",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_avg{index="1",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_avg{index="1",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_avg{index="10",protocol="IPv6",type="dns"} 0
+bbox_wan_diagnostics_avg{index="10",protocol="IPv6",type="http"} 0
+bbox_wan_diagnostics_avg{index="10",protocol="IPv6",type="ping"} 0
+bbox_wan_diagnostics_avg{index="11",protocol="IPv6",type="dns"} 0
+bbox_wan_diagnostics_avg{index="11",protocol="IPv6",type="http"} 0
+bbox_wan_diagnostics_avg{index="11",protocol="IPv6",type="ping"} 0
+bbox_wan_diagnostics_avg{index="12",protocol="IPv6",type="dns"} 0
+bbox_wan_diagnostics_avg{index="12",protocol="IPv6",type="http"} 0
+bbox_wan_diagnostics_avg{index="12",protocol="IPv6",type="ping"} 0
+bbox_wan_diagnostics_avg{index="13",protocol="IPv6",type="dns"} 0
+bbox_wan_diagnostics_avg{index="13",protocol="IPv6",type="http"} 0
+bbox_wan_diagnostics_avg{index="13",protocol="IPv6",type="ping"} 0
+bbox_wan_diagnostics_avg{index="14",protocol="IPv4",type="dns"} 16330
+bbox_wan_diagnostics_avg{index="14",protocol="IPv4",type="http"} 29766
+bbox_wan_diagnostics_avg{index="14",protocol="IPv4",type="ping"} 13704
+bbox_wan_diagnostics_avg{index="15",protocol="IPv6",type="dns"} 16056
+bbox_wan_diagnostics_avg{index="15",protocol="IPv6",type="http"} 42037
+bbox_wan_diagnostics_avg{index="15",protocol="IPv6",type="ping"} 14323
+bbox_wan_diagnostics_avg{index="16",protocol="IPv4",type="dns"} 15912
+bbox_wan_diagnostics_avg{index="16",protocol="IPv4",type="http"} 37468
+bbox_wan_diagnostics_avg{index="16",protocol="IPv4",type="ping"} 13746
+bbox_wan_diagnostics_avg{index="17",protocol="IPv6",type="dns"} 16138
+bbox_wan_diagnostics_avg{index="17",protocol="IPv6",type="http"} 34077
+bbox_wan_diagnostics_avg{index="17",protocol="IPv6",type="ping"} 12472
+bbox_wan_diagnostics_avg{index="18",protocol="IPv4",type="dns"} 16177
+bbox_wan_diagnostics_avg{index="18",protocol="IPv4",type="http"} 49466
+bbox_wan_diagnostics_avg{index="18",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_avg{index="19",protocol="IPv6",type="dns"} 16261
+bbox_wan_diagnostics_avg{index="19",protocol="IPv6",type="http"} 29635
+bbox_wan_diagnostics_avg{index="19",protocol="IPv6",type="ping"} 14820
+bbox_wan_diagnostics_avg{index="2",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_avg{index="2",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_avg{index="2",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_avg{index="20",protocol="IPv4",type="dns"} 16236
+bbox_wan_diagnostics_avg{index="20",protocol="IPv4",type="http"} 28793
+bbox_wan_diagnostics_avg{index="20",protocol="IPv4",type="ping"} 14480
+bbox_wan_diagnostics_avg{index="21",protocol="IPv6",type="dns"} 16121
+bbox_wan_diagnostics_avg{index="21",protocol="IPv6",type="http"} 40838
+bbox_wan_diagnostics_avg{index="21",protocol="IPv6",type="ping"} 13998
+bbox_wan_diagnostics_avg{index="22",protocol="IPv4",type="dns"} 16309
+bbox_wan_diagnostics_avg{index="22",protocol="IPv4",type="http"} 38237
+bbox_wan_diagnostics_avg{index="22",protocol="IPv4",type="ping"} 12732
+bbox_wan_diagnostics_avg{index="23",protocol="IPv6",type="dns"} 16317
+bbox_wan_diagnostics_avg{index="23",protocol="IPv6",type="http"} 32472
+bbox_wan_diagnostics_avg{index="23",protocol="IPv6",type="ping"} 13537
+bbox_wan_diagnostics_avg{index="3",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_avg{index="3",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_avg{index="3",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_avg{index="4",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_avg{index="4",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_avg{index="4",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_avg{index="5",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_avg{index="5",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_avg{index="5",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_avg{index="6",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_avg{index="6",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_avg{index="6",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_avg{index="7",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_avg{index="7",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_avg{index="7",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_avg{index="8",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_avg{index="8",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_avg{index="8",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_avg{index="9",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_avg{index="9",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_avg{index="9",protocol="IPv4",type="ping"} 0
+# HELP bbox_wan_diagnostics_error Failed WAN diagnostic tries by diagnostic type.
+# TYPE bbox_wan_diagnostics_error gauge
+bbox_wan_diagnostics_error{index="0",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_error{index="0",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_error{index="0",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_error{index="1",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_error{index="1",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_error{index="1",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_error{index="10",protocol="IPv6",type="dns"} 0
+bbox_wan_diagnostics_error{index="10",protocol="IPv6",type="http"} 0
+bbox_wan_diagnostics_error{index="10",protocol="IPv6",type="ping"} 0
+bbox_wan_diagnostics_error{index="11",protocol="IPv6",type="dns"} 0
+bbox_wan_diagnostics_error{index="11",protocol="IPv6",type="http"} 0
+bbox_wan_diagnostics_error{index="11",protocol="IPv6",type="ping"} 0
+bbox_wan_diagnostics_error{index="12",protocol="IPv6",type="dns"} 0
+bbox_wan_diagnostics_error{index="12",protocol="IPv6",type="http"} 0
+bbox_wan_diagnostics_error{index="12",protocol="IPv6",type="ping"} 0
+bbox_wan_diagnostics_error{index="13",protocol="IPv6",type="dns"} 0
+bbox_wan_diagnostics_error{index="13",protocol="IPv6",type="http"} 0
+bbox_wan_diagnostics_error{index="13",protocol="IPv6",type="ping"} 0
+bbox_wan_diagnostics_error{index="14",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_error{index="14",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_error{index="14",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_error{index="15",protocol="IPv6",type="dns"} 0
+bbox_wan_diagnostics_error{index="15",protocol="IPv6",type="http"} 0
+bbox_wan_diagnostics_error{index="15",protocol="IPv6",type="ping"} 0
+bbox_wan_diagnostics_error{index="16",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_error{index="16",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_error{index="16",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_error{index="17",protocol="IPv6",type="dns"} 0
+bbox_wan_diagnostics_error{index="17",protocol="IPv6",type="http"} 0
+bbox_wan_diagnostics_error{index="17",protocol="IPv6",type="ping"} 0
+bbox_wan_diagnostics_error{index="18",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_error{index="18",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_error{index="18",protocol="IPv4",type="ping"} 120
+bbox_wan_diagnostics_error{index="19",protocol="IPv6",type="dns"} 0
+bbox_wan_diagnostics_error{index="19",protocol="IPv6",type="http"} 0
+bbox_wan_diagnostics_error{index="19",protocol="IPv6",type="ping"} 0
+bbox_wan_diagnostics_error{index="2",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_error{index="2",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_error{index="2",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_error{index="20",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_error{index="20",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_error{index="20",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_error{index="21",protocol="IPv6",type="dns"} 0
+bbox_wan_diagnostics_error{index="21",protocol="IPv6",type="http"} 0
+bbox_wan_diagnostics_error{index="21",protocol="IPv6",type="ping"} 0
+bbox_wan_diagnostics_error{index="22",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_error{index="22",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_error{index="22",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_error{index="23",protocol="IPv6",type="dns"} 0
+bbox_wan_diagnostics_error{index="23",protocol="IPv6",type="http"} 0
+bbox_wan_diagnostics_error{index="23",protocol="IPv6",type="ping"} 0
+bbox_wan_diagnostics_error{index="3",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_error{index="3",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_error{index="3",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_error{index="4",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_error{index="4",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_error{index="4",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_error{index="5",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_error{index="5",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_error{index="5",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_error{index="6",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_error{index="6",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_error{index="6",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_error{index="7",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_error{index="7",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_error{index="7",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_error{index="8",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_error{index="8",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_error{index="8",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_error{index="9",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_error{index="9",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_error{index="9",protocol="IPv4",type="ping"} 0
+# HELP bbox_wan_diagnostics_max Maximum WAN diagnostic latency by diagnostic type.
+# TYPE bbox_wan_diagnostics_max gauge
+bbox_wan_diagnostics_max{index="0",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_max{index="0",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_max{index="0",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_max{index="1",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_max{index="1",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_max{index="1",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_max{index="10",protocol="IPv6",type="dns"} 0
+bbox_wan_diagnostics_max{index="10",protocol="IPv6",type="http"} 0
+bbox_wan_diagnostics_max{index="10",protocol="IPv6",type="ping"} 0
+bbox_wan_diagnostics_max{index="11",protocol="IPv6",type="dns"} 0
+bbox_wan_diagnostics_max{index="11",protocol="IPv6",type="http"} 0
+bbox_wan_diagnostics_max{index="11",protocol="IPv6",type="ping"} 0
+bbox_wan_diagnostics_max{index="12",protocol="IPv6",type="dns"} 0
+bbox_wan_diagnostics_max{index="12",protocol="IPv6",type="http"} 0
+bbox_wan_diagnostics_max{index="12",protocol="IPv6",type="ping"} 0
+bbox_wan_diagnostics_max{index="13",protocol="IPv6",type="dns"} 0
+bbox_wan_diagnostics_max{index="13",protocol="IPv6",type="http"} 0
+bbox_wan_diagnostics_max{index="13",protocol="IPv6",type="ping"} 0
+bbox_wan_diagnostics_max{index="14",protocol="IPv4",type="dns"} 18712
+bbox_wan_diagnostics_max{index="14",protocol="IPv4",type="http"} 34216
+bbox_wan_diagnostics_max{index="14",protocol="IPv4",type="ping"} 15675
+bbox_wan_diagnostics_max{index="15",protocol="IPv6",type="dns"} 18676
+bbox_wan_diagnostics_max{index="15",protocol="IPv6",type="http"} 59246
+bbox_wan_diagnostics_max{index="15",protocol="IPv6",type="ping"} 16810
+bbox_wan_diagnostics_max{index="16",protocol="IPv4",type="dns"} 18769
+bbox_wan_diagnostics_max{index="16",protocol="IPv4",type="http"} 46214
+bbox_wan_diagnostics_max{index="16",protocol="IPv4",type="ping"} 15591
+bbox_wan_diagnostics_max{index="17",protocol="IPv6",type="dns"} 18628
+bbox_wan_diagnostics_max{index="17",protocol="IPv6",type="http"} 49729
+bbox_wan_diagnostics_max{index="17",protocol="IPv6",type="ping"} 14086
+bbox_wan_diagnostics_max{index="18",protocol="IPv4",type="dns"} 18700
+bbox_wan_diagnostics_max{index="18",protocol="IPv4",type="http"} 57630
+bbox_wan_diagnostics_max{index="18",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_max{index="19",protocol="IPv6",type="dns"} 22164
+bbox_wan_diagnostics_max{index="19",protocol="IPv6",type="http"} 34159
+bbox_wan_diagnostics_max{index="19",protocol="IPv6",type="ping"} 46813
+bbox_wan_diagnostics_max{index="2",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_max{index="2",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_max{index="2",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_max{index="20",protocol="IPv4",type="dns"} 19240
+bbox_wan_diagnostics_max{index="20",protocol="IPv4",type="http"} 33635
+bbox_wan_diagnostics_max{index="20",protocol="IPv4",type="ping"} 16706
+bbox_wan_diagnostics_max{index="21",protocol="IPv6",type="dns"} 18772
+bbox_wan_diagnostics_max{index="21",protocol="IPv6",type="http"} 62128
+bbox_wan_diagnostics_max{index="21",protocol="IPv6",type="ping"} 15664
+bbox_wan_diagnostics_max{index="22",protocol="IPv4",type="dns"} 19201
+bbox_wan_diagnostics_max{index="22",protocol="IPv4",type="http"} 40651
+bbox_wan_diagnostics_max{index="22",protocol="IPv4",type="ping"} 13125
+bbox_wan_diagnostics_max{index="23",protocol="IPv6",type="dns"} 18790
+bbox_wan_diagnostics_max{index="23",protocol="IPv6",type="http"} 39259
+bbox_wan_diagnostics_max{index="23",protocol="IPv6",type="ping"} 14629
+bbox_wan_diagnostics_max{index="3",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_max{index="3",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_max{index="3",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_max{index="4",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_max{index="4",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_max{index="4",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_max{index="5",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_max{index="5",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_max{index="5",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_max{index="6",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_max{index="6",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_max{index="6",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_max{index="7",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_max{index="7",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_max{index="7",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_max{index="8",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_max{index="8",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_max{index="8",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_max{index="9",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_max{index="9",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_max{index="9",protocol="IPv4",type="ping"} 0
+# HELP bbox_wan_diagnostics_min Minimum WAN diagnostic latency by diagnostic type.
+# TYPE bbox_wan_diagnostics_min gauge
+bbox_wan_diagnostics_min{index="0",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_min{index="0",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_min{index="0",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_min{index="1",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_min{index="1",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_min{index="1",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_min{index="10",protocol="IPv6",type="dns"} 0
+bbox_wan_diagnostics_min{index="10",protocol="IPv6",type="http"} 0
+bbox_wan_diagnostics_min{index="10",protocol="IPv6",type="ping"} 0
+bbox_wan_diagnostics_min{index="11",protocol="IPv6",type="dns"} 0
+bbox_wan_diagnostics_min{index="11",protocol="IPv6",type="http"} 0
+bbox_wan_diagnostics_min{index="11",protocol="IPv6",type="ping"} 0
+bbox_wan_diagnostics_min{index="12",protocol="IPv6",type="dns"} 0
+bbox_wan_diagnostics_min{index="12",protocol="IPv6",type="http"} 0
+bbox_wan_diagnostics_min{index="12",protocol="IPv6",type="ping"} 0
+bbox_wan_diagnostics_min{index="13",protocol="IPv6",type="dns"} 0
+bbox_wan_diagnostics_min{index="13",protocol="IPv6",type="http"} 0
+bbox_wan_diagnostics_min{index="13",protocol="IPv6",type="ping"} 0
+bbox_wan_diagnostics_min{index="14",protocol="IPv4",type="dns"} 14239
+bbox_wan_diagnostics_min{index="14",protocol="IPv4",type="http"} 24619
+bbox_wan_diagnostics_min{index="14",protocol="IPv4",type="ping"} 11502
+bbox_wan_diagnostics_min{index="15",protocol="IPv6",type="dns"} 13631
+bbox_wan_diagnostics_min{index="15",protocol="IPv6",type="http"} 33343
+bbox_wan_diagnostics_min{index="15",protocol="IPv6",type="ping"} 11636
+bbox_wan_diagnostics_min{index="16",protocol="IPv4",type="dns"} 13209
+bbox_wan_diagnostics_min{index="16",protocol="IPv4",type="http"} 30243
+bbox_wan_diagnostics_min{index="16",protocol="IPv4",type="ping"} 11504
+bbox_wan_diagnostics_min{index="17",protocol="IPv6",type="dns"} 13651
+bbox_wan_diagnostics_min{index="17",protocol="IPv6",type="http"} 29176
+bbox_wan_diagnostics_min{index="17",protocol="IPv6",type="ping"} 11937
+bbox_wan_diagnostics_min{index="18",protocol="IPv4",type="dns"} 13266
+bbox_wan_diagnostics_min{index="18",protocol="IPv4",type="http"} 42628
+bbox_wan_diagnostics_min{index="18",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_min{index="19",protocol="IPv6",type="dns"} 13220
+bbox_wan_diagnostics_min{index="19",protocol="IPv6",type="http"} 24646
+bbox_wan_diagnostics_min{index="19",protocol="IPv6",type="ping"} 11836
+bbox_wan_diagnostics_min{index="2",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_min{index="2",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_min{index="2",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_min{index="20",protocol="IPv4",type="dns"} 13257
+bbox_wan_diagnostics_min{index="20",protocol="IPv4",type="http"} 23797
+bbox_wan_diagnostics_min{index="20",protocol="IPv4",type="ping"} 12451
+bbox_wan_diagnostics_min{index="21",protocol="IPv6",type="dns"} 12192
+bbox_wan_diagnostics_min{index="21",protocol="IPv6",type="http"} 34195
+bbox_wan_diagnostics_min{index="21",protocol="IPv6",type="ping"} 12531
+bbox_wan_diagnostics_min{index="22",protocol="IPv4",type="dns"} 13249
+bbox_wan_diagnostics_min{index="22",protocol="IPv4",type="http"} 35145
+bbox_wan_diagnostics_min{index="22",protocol="IPv4",type="ping"} 12416
+bbox_wan_diagnostics_min{index="23",protocol="IPv6",type="dns"} 13151
+bbox_wan_diagnostics_min{index="23",protocol="IPv6",type="http"} 28682
+bbox_wan_diagnostics_min{index="23",protocol="IPv6",type="ping"} 12987
+bbox_wan_diagnostics_min{index="3",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_min{index="3",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_min{index="3",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_min{index="4",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_min{index="4",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_min{index="4",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_min{index="5",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_min{index="5",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_min{index="5",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_min{index="6",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_min{index="6",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_min{index="6",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_min{index="7",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_min{index="7",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_min{index="7",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_min{index="8",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_min{index="8",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_min{index="8",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_min{index="9",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_min{index="9",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_min{index="9",protocol="IPv4",type="ping"} 0
+# HELP bbox_wan_diagnostics_success Successful WAN diagnostic tries by diagnostic type.
+# TYPE bbox_wan_diagnostics_success gauge
+bbox_wan_diagnostics_success{index="0",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_success{index="0",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_success{index="0",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_success{index="1",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_success{index="1",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_success{index="1",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_success{index="10",protocol="IPv6",type="dns"} 0
+bbox_wan_diagnostics_success{index="10",protocol="IPv6",type="http"} 0
+bbox_wan_diagnostics_success{index="10",protocol="IPv6",type="ping"} 0
+bbox_wan_diagnostics_success{index="11",protocol="IPv6",type="dns"} 0
+bbox_wan_diagnostics_success{index="11",protocol="IPv6",type="http"} 0
+bbox_wan_diagnostics_success{index="11",protocol="IPv6",type="ping"} 0
+bbox_wan_diagnostics_success{index="12",protocol="IPv6",type="dns"} 0
+bbox_wan_diagnostics_success{index="12",protocol="IPv6",type="http"} 0
+bbox_wan_diagnostics_success{index="12",protocol="IPv6",type="ping"} 0
+bbox_wan_diagnostics_success{index="13",protocol="IPv6",type="dns"} 0
+bbox_wan_diagnostics_success{index="13",protocol="IPv6",type="http"} 0
+bbox_wan_diagnostics_success{index="13",protocol="IPv6",type="ping"} 0
+bbox_wan_diagnostics_success{index="14",protocol="IPv4",type="dns"} 24
+bbox_wan_diagnostics_success{index="14",protocol="IPv4",type="http"} 24
+bbox_wan_diagnostics_success{index="14",protocol="IPv4",type="ping"} 120
+bbox_wan_diagnostics_success{index="15",protocol="IPv6",type="dns"} 24
+bbox_wan_diagnostics_success{index="15",protocol="IPv6",type="http"} 24
+bbox_wan_diagnostics_success{index="15",protocol="IPv6",type="ping"} 120
+bbox_wan_diagnostics_success{index="16",protocol="IPv4",type="dns"} 24
+bbox_wan_diagnostics_success{index="16",protocol="IPv4",type="http"} 24
+bbox_wan_diagnostics_success{index="16",protocol="IPv4",type="ping"} 120
+bbox_wan_diagnostics_success{index="17",protocol="IPv6",type="dns"} 24
+bbox_wan_diagnostics_success{index="17",protocol="IPv6",type="http"} 24
+bbox_wan_diagnostics_success{index="17",protocol="IPv6",type="ping"} 120
+bbox_wan_diagnostics_success{index="18",protocol="IPv4",type="dns"} 24
+bbox_wan_diagnostics_success{index="18",protocol="IPv4",type="http"} 24
+bbox_wan_diagnostics_success{index="18",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_success{index="19",protocol="IPv6",type="dns"} 24
+bbox_wan_diagnostics_success{index="19",protocol="IPv6",type="http"} 24
+bbox_wan_diagnostics_success{index="19",protocol="IPv6",type="ping"} 120
+bbox_wan_diagnostics_success{index="2",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_success{index="2",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_success{index="2",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_success{index="20",protocol="IPv4",type="dns"} 24
+bbox_wan_diagnostics_success{index="20",protocol="IPv4",type="http"} 24
+bbox_wan_diagnostics_success{index="20",protocol="IPv4",type="ping"} 120
+bbox_wan_diagnostics_success{index="21",protocol="IPv6",type="dns"} 24
+bbox_wan_diagnostics_success{index="21",protocol="IPv6",type="http"} 24
+bbox_wan_diagnostics_success{index="21",protocol="IPv6",type="ping"} 120
+bbox_wan_diagnostics_success{index="22",protocol="IPv4",type="dns"} 24
+bbox_wan_diagnostics_success{index="22",protocol="IPv4",type="http"} 24
+bbox_wan_diagnostics_success{index="22",protocol="IPv4",type="ping"} 120
+bbox_wan_diagnostics_success{index="23",protocol="IPv6",type="dns"} 25
+bbox_wan_diagnostics_success{index="23",protocol="IPv6",type="http"} 25
+bbox_wan_diagnostics_success{index="23",protocol="IPv6",type="ping"} 125
+bbox_wan_diagnostics_success{index="3",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_success{index="3",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_success{index="3",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_success{index="4",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_success{index="4",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_success{index="4",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_success{index="5",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_success{index="5",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_success{index="5",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_success{index="6",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_success{index="6",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_success{index="6",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_success{index="7",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_success{index="7",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_success{index="7",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_success{index="8",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_success{index="8",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_success{index="8",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_success{index="9",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_success{index="9",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_success{index="9",protocol="IPv4",type="ping"} 0
+# HELP bbox_wan_diagnostics_tries Total WAN diagnostic tries by diagnostic type.
+# TYPE bbox_wan_diagnostics_tries gauge
+bbox_wan_diagnostics_tries{index="0",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_tries{index="0",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_tries{index="0",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_tries{index="1",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_tries{index="1",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_tries{index="1",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_tries{index="10",protocol="IPv6",type="dns"} 0
+bbox_wan_diagnostics_tries{index="10",protocol="IPv6",type="http"} 0
+bbox_wan_diagnostics_tries{index="10",protocol="IPv6",type="ping"} 0
+bbox_wan_diagnostics_tries{index="11",protocol="IPv6",type="dns"} 0
+bbox_wan_diagnostics_tries{index="11",protocol="IPv6",type="http"} 0
+bbox_wan_diagnostics_tries{index="11",protocol="IPv6",type="ping"} 0
+bbox_wan_diagnostics_tries{index="12",protocol="IPv6",type="dns"} 0
+bbox_wan_diagnostics_tries{index="12",protocol="IPv6",type="http"} 0
+bbox_wan_diagnostics_tries{index="12",protocol="IPv6",type="ping"} 0
+bbox_wan_diagnostics_tries{index="13",protocol="IPv6",type="dns"} 0
+bbox_wan_diagnostics_tries{index="13",protocol="IPv6",type="http"} 0
+bbox_wan_diagnostics_tries{index="13",protocol="IPv6",type="ping"} 0
+bbox_wan_diagnostics_tries{index="14",protocol="IPv4",type="dns"} 24
+bbox_wan_diagnostics_tries{index="14",protocol="IPv4",type="http"} 24
+bbox_wan_diagnostics_tries{index="14",protocol="IPv4",type="ping"} 120
+bbox_wan_diagnostics_tries{index="15",protocol="IPv6",type="dns"} 24
+bbox_wan_diagnostics_tries{index="15",protocol="IPv6",type="http"} 24
+bbox_wan_diagnostics_tries{index="15",protocol="IPv6",type="ping"} 120
+bbox_wan_diagnostics_tries{index="16",protocol="IPv4",type="dns"} 24
+bbox_wan_diagnostics_tries{index="16",protocol="IPv4",type="http"} 24
+bbox_wan_diagnostics_tries{index="16",protocol="IPv4",type="ping"} 120
+bbox_wan_diagnostics_tries{index="17",protocol="IPv6",type="dns"} 24
+bbox_wan_diagnostics_tries{index="17",protocol="IPv6",type="http"} 24
+bbox_wan_diagnostics_tries{index="17",protocol="IPv6",type="ping"} 120
+bbox_wan_diagnostics_tries{index="18",protocol="IPv4",type="dns"} 24
+bbox_wan_diagnostics_tries{index="18",protocol="IPv4",type="http"} 24
+bbox_wan_diagnostics_tries{index="18",protocol="IPv4",type="ping"} 120
+bbox_wan_diagnostics_tries{index="19",protocol="IPv6",type="dns"} 24
+bbox_wan_diagnostics_tries{index="19",protocol="IPv6",type="http"} 24
+bbox_wan_diagnostics_tries{index="19",protocol="IPv6",type="ping"} 120
+bbox_wan_diagnostics_tries{index="2",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_tries{index="2",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_tries{index="2",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_tries{index="20",protocol="IPv4",type="dns"} 24
+bbox_wan_diagnostics_tries{index="20",protocol="IPv4",type="http"} 24
+bbox_wan_diagnostics_tries{index="20",protocol="IPv4",type="ping"} 120
+bbox_wan_diagnostics_tries{index="21",protocol="IPv6",type="dns"} 24
+bbox_wan_diagnostics_tries{index="21",protocol="IPv6",type="http"} 24
+bbox_wan_diagnostics_tries{index="21",protocol="IPv6",type="ping"} 120
+bbox_wan_diagnostics_tries{index="22",protocol="IPv4",type="dns"} 24
+bbox_wan_diagnostics_tries{index="22",protocol="IPv4",type="http"} 24
+bbox_wan_diagnostics_tries{index="22",protocol="IPv4",type="ping"} 120
+bbox_wan_diagnostics_tries{index="23",protocol="IPv6",type="dns"} 25
+bbox_wan_diagnostics_tries{index="23",protocol="IPv6",type="http"} 25
+bbox_wan_diagnostics_tries{index="23",protocol="IPv6",type="ping"} 125
+bbox_wan_diagnostics_tries{index="3",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_tries{index="3",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_tries{index="3",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_tries{index="4",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_tries{index="4",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_tries{index="4",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_tries{index="5",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_tries{index="5",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_tries{index="5",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_tries{index="6",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_tries{index="6",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_tries{index="6",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_tries{index="7",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_tries{index="7",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_tries{index="7",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_tries{index="8",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_tries{index="8",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_tries{index="8",protocol="IPv4",type="ping"} 0
+bbox_wan_diagnostics_tries{index="9",protocol="IPv4",type="dns"} 0
+bbox_wan_diagnostics_tries{index="9",protocol="IPv4",type="http"} 0
+bbox_wan_diagnostics_tries{index="9",protocol="IPv4",type="ping"} 0
+# HELP bbox_wan_ftth_info WAN FTTH information with value always set to 1.
+# TYPE bbox_wan_ftth_info gauge
+bbox_wan_ftth_info{mode="1000baseT-FD",state="Up"} 1
+# HELP bbox_wan_ftth_state Current Bbox FTTH usage state.
+# TYPE bbox_wan_ftth_state gauge
+bbox_wan_ftth_state 1
+# HELP bbox_wan_interface_state Current WAN interface state reported by the Bbox.
+# TYPE bbox_wan_interface_state gauge
+bbox_wan_interface_state 1
+# HELP bbox_wan_internet_state Current WAN internet state reported by the Bbox.
+# TYPE bbox_wan_internet_state gauge
+bbox_wan_internet_state 2
+# HELP bbox_wan_received_bandwidth_bits_per_second Current received WAN bandwidth reported by the Bbox.
+# TYPE bbox_wan_received_bandwidth_bits_per_second gauge
+bbox_wan_received_bandwidth_bits_per_second 2.1141e+07
+# HELP bbox_wan_received_bandwidth_max_bits_per_second Maximum received WAN bandwidth reported by the Bbox.
+# TYPE bbox_wan_received_bandwidth_max_bits_per_second gauge
+bbox_wan_received_bandwidth_max_bits_per_second 1e+09
+# HELP bbox_wan_received_bytes Total WAN bytes received by the Bbox.
+# TYPE bbox_wan_received_bytes gauge
+bbox_wan_received_bytes 6.323681378215e+12
+# HELP bbox_wan_received_line_occupation Current received WAN line occupation reported by the Bbox.
+# TYPE bbox_wan_received_line_occupation gauge
+bbox_wan_received_line_occupation 21
+# HELP bbox_wan_received_packets Total WAN packets received by the Bbox.
+# TYPE bbox_wan_received_packets gauge
+bbox_wan_received_packets 5.041073504e+09
+# HELP bbox_wan_received_packets_discards Total WAN packet discards while receiving.
+# TYPE bbox_wan_received_packets_discards gauge
+bbox_wan_received_packets_discards 0
+# HELP bbox_wan_received_packets_errors Total WAN packet errors while receiving.
+# TYPE bbox_wan_received_packets_errors gauge
+bbox_wan_received_packets_errors 0
+# HELP bbox_wan_transmitted_bandwidth_bits_per_second Current transmitted WAN bandwidth reported by the Bbox.
+# TYPE bbox_wan_transmitted_bandwidth_bits_per_second gauge
+bbox_wan_transmitted_bandwidth_bits_per_second 1.061e+06
+# HELP bbox_wan_transmitted_bandwidth_max_bits_per_second Maximum transmitted WAN bandwidth reported by the Bbox.
+# TYPE bbox_wan_transmitted_bandwidth_max_bits_per_second gauge
+bbox_wan_transmitted_bandwidth_max_bits_per_second 1e+09
+# HELP bbox_wan_transmitted_bytes Total WAN bytes transmitted by the Bbox.
+# TYPE bbox_wan_transmitted_bytes gauge
+bbox_wan_transmitted_bytes 4.67455078721e+11
+# HELP bbox_wan_transmitted_line_occupation Current transmitted WAN line occupation reported by the Bbox.
+# TYPE bbox_wan_transmitted_line_occupation gauge
+bbox_wan_transmitted_line_occupation 1
+# HELP bbox_wan_transmitted_packets Total WAN packets transmitted by the Bbox.
+# TYPE bbox_wan_transmitted_packets gauge
+bbox_wan_transmitted_packets 2.485018622e+09
+# HELP bbox_wan_transmitted_packets_discards Total WAN packet discards while transmitting.
+# TYPE bbox_wan_transmitted_packets_discards gauge
+bbox_wan_transmitted_packets_discards 0
+# HELP bbox_wan_transmitted_packets_errors Total WAN packet errors while transmitting.
+# TYPE bbox_wan_transmitted_packets_errors gauge
+bbox_wan_transmitted_packets_errors 0
+# HELP bbox_wireless_radio_channel Configured wireless radio channel by band.
+# TYPE bbox_wireless_radio_channel gauge
+bbox_wireless_radio_channel{band="24"} 0
+bbox_wireless_radio_channel{band="5"} 0
+bbox_wireless_radio_channel{band="6"} 0
+# HELP bbox_wireless_radio_current_bandwidth Current wireless radio bandwidth by band.
+# TYPE bbox_wireless_radio_current_bandwidth gauge
+bbox_wireless_radio_current_bandwidth{band="24"} 0
+bbox_wireless_radio_current_bandwidth{band="5"} 0
+bbox_wireless_radio_current_bandwidth{band="6"} 0
+# HELP bbox_wireless_radio_current_channel Current wireless radio channel by band.
+# TYPE bbox_wireless_radio_current_channel gauge
+bbox_wireless_radio_current_channel{band="24"} 0
+bbox_wireless_radio_current_channel{band="5"} 0
+bbox_wireless_radio_current_channel{band="6"} 0
+# HELP bbox_wireless_radio_enable Wireless radio enablement state by band.
+# TYPE bbox_wireless_radio_enable gauge
+bbox_wireless_radio_enable{band="24"} 0
+bbox_wireless_radio_enable{band="5"} 0
+bbox_wireless_radio_enable{band="6"} 0
+bbox_wireless_radio_enable{band="guest"} 0
+# HELP bbox_wireless_radio_state Wireless radio state by band.
+# TYPE bbox_wireless_radio_state gauge
+bbox_wireless_radio_state{band="24"} 0
+bbox_wireless_radio_state{band="5"} 1
+bbox_wireless_radio_state{band="6"} 1
+# HELP bbox_wireless_received_bytes Total wireless bytes received by the Bbox.
+# TYPE bbox_wireless_received_bytes gauge
+bbox_wireless_received_bytes{band="24",ssid="24"} 0
+bbox_wireless_received_bytes{band="5",ssid="5"} 0
+bbox_wireless_received_bytes{band="6",ssid="6"} 0
+# HELP bbox_wireless_received_packets Total wireless packets received by the Bbox.
+# TYPE bbox_wireless_received_packets gauge
+bbox_wireless_received_packets{band="24",ssid="24"} 0
+bbox_wireless_received_packets{band="5",ssid="5"} 0
+bbox_wireless_received_packets{band="6",ssid="6"} 0
+# HELP bbox_wireless_received_packets_discards Total wireless packet discards while receiving.
+# TYPE bbox_wireless_received_packets_discards gauge
+bbox_wireless_received_packets_discards{band="24",ssid="24"} 0
+bbox_wireless_received_packets_discards{band="5",ssid="5"} 0
+bbox_wireless_received_packets_discards{band="6",ssid="6"} 0
+# HELP bbox_wireless_received_packets_errors Total wireless packet errors while receiving.
+# TYPE bbox_wireless_received_packets_errors gauge
+bbox_wireless_received_packets_errors{band="24",ssid="24"} 0
+bbox_wireless_received_packets_errors{band="5",ssid="5"} 0
+bbox_wireless_received_packets_errors{band="6",ssid="6"} 0
+# HELP bbox_wireless_scheduler_enable Wireless scheduler enablement state by band.
+# TYPE bbox_wireless_scheduler_enable gauge
+bbox_wireless_scheduler_enable{band="24"} 0
+bbox_wireless_scheduler_enable{band="5"} 0
+bbox_wireless_scheduler_enable{band="6"} 0
+bbox_wireless_scheduler_enable{band="main"} 0
+# HELP bbox_wireless_ssid_enable Wireless SSID enablement state by band.
+# TYPE bbox_wireless_ssid_enable gauge
+bbox_wireless_ssid_enable{band="24"} 1
+bbox_wireless_ssid_enable{band="5"} 1
+bbox_wireless_ssid_enable{band="6"} 1
+bbox_wireless_ssid_enable{band="compatibility"} 0
+bbox_wireless_ssid_enable{band="guest"} 0
+# HELP bbox_wireless_ssid_hidden Wireless SSID hidden state by band.
+# TYPE bbox_wireless_ssid_hidden gauge
+bbox_wireless_ssid_hidden{band="24"} 0
+bbox_wireless_ssid_hidden{band="5"} 0
+bbox_wireless_ssid_hidden{band="6"} 0
+bbox_wireless_ssid_hidden{band="compatibility"} 0
+bbox_wireless_ssid_hidden{band="guest"} 0
+# HELP bbox_wireless_transmitted_bytes Total wireless bytes transmitted by the Bbox.
+# TYPE bbox_wireless_transmitted_bytes gauge
+bbox_wireless_transmitted_bytes{band="24",ssid="24"} 0
+bbox_wireless_transmitted_bytes{band="5",ssid="5"} 0
+bbox_wireless_transmitted_bytes{band="6",ssid="6"} 0
+# HELP bbox_wireless_transmitted_packets Total wireless packets transmitted by the Bbox.
+# TYPE bbox_wireless_transmitted_packets gauge
+bbox_wireless_transmitted_packets{band="24",ssid="24"} 0
+bbox_wireless_transmitted_packets{band="5",ssid="5"} 0
+bbox_wireless_transmitted_packets{band="6",ssid="6"} 0
+# HELP bbox_wireless_transmitted_packets_discards Total wireless packet discards while transmitting.
+# TYPE bbox_wireless_transmitted_packets_discards gauge
+bbox_wireless_transmitted_packets_discards{band="24",ssid="24"} 0
+bbox_wireless_transmitted_packets_discards{band="5",ssid="5"} 0
+bbox_wireless_transmitted_packets_discards{band="6",ssid="6"} 0
+# HELP bbox_wireless_transmitted_packets_errors Total wireless packet errors while transmitting.
+# TYPE bbox_wireless_transmitted_packets_errors gauge
+bbox_wireless_transmitted_packets_errors{band="24",ssid="24"} 0
+bbox_wireless_transmitted_packets_errors{band="5",ssid="5"} 0
+bbox_wireless_transmitted_packets_errors{band="6",ssid="6"} 0
+# HELP bbox_wireless_wps_available Wireless WPS availability by band.
+# TYPE bbox_wireless_wps_available gauge
+bbox_wireless_wps_available{band="24"} 1
+bbox_wireless_wps_available{band="5"} 1
+bbox_wireless_wps_available{band="6"} 0
+# HELP bbox_wireless_wps_enable Wireless WPS enablement state by band.
+# TYPE bbox_wireless_wps_enable gauge
+bbox_wireless_wps_enable{band="24"} 1
+bbox_wireless_wps_enable{band="5"} 1
+bbox_wireless_wps_enable{band="6"} 1

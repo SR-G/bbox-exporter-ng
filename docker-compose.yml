@@ -1,0 +1,42 @@
+services:
+  bbox-exporter:
+    build:
+      context: .
+      args:
+        GO_VERSION: ${GO_VERSION:-1.27.5}
+        VERSION: ${VERSION:-dev}
+    image: bbox-exporter-ng:${VERSION:-latest}
+    restart: unless-stopped
+    dns:
+      - "192.168.1.254"
+    environment:
+      BBOX_EXPORTER_BOX_URL: ${BBOX_EXPORTER_BOX_URL:-https://mabbox.bytel.fr}
+      BBOX_EXPORTER_BOX_PASSWORD: ${BBOX_EXPORTER_BOX_PASSWORD:?Set BBOX_EXPORTER_BOX_PASSWORD in your local environment or .env file}
+      BBOX_EXPORTER_ADDRESS_OVERRIDE: ${BBOX_EXPORTER_ADDRESS_OVERRIDE:-}
+      BBOX_EXPORTER_FALLBACK_ADDRESS: ${BBOX_EXPORTER_FALLBACK_ADDRESS:-192.168.1.254}
+      BBOX_EXPORTER_TLS_INSECURE: ${BBOX_EXPORTER_TLS_INSECURE:-false}
+      BBOX_EXPORTER_METRICS_ADDRESS: 0.0.0.0:9100
+      BBOX_EXPORTER_METRICS_PATH: ${BBOX_EXPORTER_METRICS_PATH:-/metrics}
+      BBOX_EXPORTER_JSON_PATH: ${BBOX_EXPORTER_JSON_PATH:-/json}
+      BBOX_EXPORTER_AUTH_TOKEN: ${BBOX_EXPORTER_AUTH_TOKEN:-}
+      BBOX_EXPORTER_SCRAPE_TIMEOUT: ${BBOX_EXPORTER_SCRAPE_TIMEOUT:-60s}
+      BBOX_EXPORTER_POLL_INTERVAL: ${BBOX_EXPORTER_POLL_INTERVAL:-60s}
+      BBOX_EXPORTER_IDLE_TIMEOUT: ${BBOX_EXPORTER_IDLE_TIMEOUT:-5m}
+      BBOX_EXPORTER_DEMAND_DRIVEN: ${BBOX_EXPORTER_DEMAND_DRIVEN:-true}
+      BBOX_EXPORTER_ENDPOINT_CONCURRENCY: ${BBOX_EXPORTER_ENDPOINT_CONCURRENCY:-2}
+      BBOX_EXPORTER_PROFILE: ${BBOX_EXPORTER_PROFILE:-}
+    expose:
+      - "9100"
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.bbox-exporter.rule: Host(`${TRAEFIK_HOST:?Set TRAEFIK_HOST}`)
+      traefik.http.routers.bbox-exporter.entrypoints: ${TRAEFIK_ENTRYPOINT:-websecure}
+      traefik.http.routers.bbox-exporter.tls: "true"
+      traefik.http.services.bbox-exporter.loadbalancer.server.port: "9100"
+    networks:
+      - traefik
+
+networks:
+  traefik:
+    external: true
+    name: ${TRAEFIK_NETWORK:-traefik}

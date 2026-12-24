@@ -1,0 +1,5591 @@
+{
+  "captured_at": "2026-12-22T13:28:32.294630296Z",
+  "duration_seconds": 0.234662424,
+  "up": true,
+  "profile": "sagemcom-fast5688b-25.1.22",
+  "device": {
+    "manufacturer": "Sagemcom",
+    "model": "F@st5688b",
+    "model_class": "F5688b-v2-osin",
+    "firmware": "25.1.22",
+    "api_version": "v1",
+    "hardware_revision": "2",
+    "serial_number": "127253328308492"
+  },
+  "endpoints": [
+    {
+      "name": "device",
+      "up": true,
+      "duration_seconds": 0.219682522
+    },
+    {
+      "name": "device_cpu",
+      "up": true,
+      "duration_seconds": 0.223252041
+    },
+    {
+      "name": "device_memory",
+      "up": true,
+      "duration_seconds": 0.226414403
+    },
+    {
+      "name": "dns_stats",
+      "up": true,
+      "duration_seconds": 0.18584551
+    },
+    {
+      "name": "hosts",
+      "up": true,
+      "duration_seconds": 0.196238823
+    },
+    {
+      "name": "iptv",
+      "up": true,
+      "duration_seconds": 0.188630974
+    },
+    {
+      "name": "iptv_diags",
+      "up": true,
+      "duration_seconds": 0.232589098
+    },
+    {
+      "name": "lan_stats",
+      "up": true,
+      "duration_seconds": 0.215102665
+    },
+    {
+      "name": "services",
+      "up": true,
+      "duration_seconds": 0.22991943
+    },
+    {
+      "name": "wan_diags",
+      "up": true,
+      "duration_seconds": 0.205526978
+    },
+    {
+      "name": "wan_ftth_stats",
+      "up": true,
+      "duration_seconds": 0.19069288
+    },
+    {
+      "name": "wan_ip",
+      "up": true,
+      "duration_seconds": 0.065750289
+    },
+    {
+      "name": "wan_ip_stats",
+      "up": true,
+      "duration_seconds": 0.187536017
+    },
+    {
+      "name": "wireless",
+      "up": true,
+      "duration_seconds": 0.213022375
+    },
+    {
+      "name": "wireless_24",
+      "up": true,
+      "duration_seconds": 0.21707961
+    },
+    {
+      "name": "wireless_24_stats",
+      "up": true,
+      "duration_seconds": 0.227601684
+    },
+    {
+      "name": "wireless_5",
+      "up": true,
+      "duration_seconds": 0.221991602
+    },
+    {
+      "name": "wireless_5_stats",
+      "up": true,
+      "duration_seconds": 0.231285418
+    },
+    {
+      "name": "wireless_6",
+      "up": true,
+      "duration_seconds": 0.225365272
+    },
+    {
+      "name": "wireless_6_stats",
+      "up": true,
+      "duration_seconds": 0.234031097
+    }
+  ],
+  "metrics": [
+    {
+      "name": "bbox_device_cpu",
+      "labels": {
+        "mode": "idle"
+      },
+      "value": 250211836
+    },
+    {
+      "name": "bbox_device_cpu",
+      "labels": {
+        "mode": "io"
+      },
+      "value": 199
+    },
+    {
+      "name": "bbox_device_cpu",
+      "labels": {
+        "mode": "irq"
+      },
+      "value": 429517
+    },
+    {
+      "name": "bbox_device_cpu",
+      "labels": {
+        "mode": "nice"
+      },
+      "value": 1118459
+    },
+    {
+      "name": "bbox_device_cpu",
+      "labels": {
+        "mode": "system"
+      },
+      "value": 12910796
+    },
+    {
+      "name": "bbox_device_cpu",
+      "labels": {
+        "mode": "total"
+      },
+      "value": 26218696
+    },
+    {
+      "name": "bbox_device_cpu",
+      "labels": {
+        "mode": "user"
+      },
+      "value": 11759924
+    },
+    {
+      "name": "bbox_device_fai_usage",
+      "labels": {
+        "technology": "adsl"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_device_fai_usage",
+      "labels": {
+        "technology": "ftth"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_device_fai_usage",
+      "labels": {
+        "technology": "ipv4"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_device_fai_usage",
+      "labels": {
+        "technology": "ipv6"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_device_fai_usage",
+      "labels": {
+        "technology": "vdsl"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_device_info",
+      "labels": {
+        "api_version": "v1",
+        "firmware": "25.1.22",
+        "hardware_revision": "2",
+        "manufacturer": "Sagemcom",
+        "model": "F@st5688b",
+        "model_class": "F5688b-v2-osin",
+        "profile": "sagemcom-fast5688b-25.1.22",
+        "serial_number": "127253328308492"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_device_memory",
+      "labels": {
+        "kind": "cached"
+      },
+      "value": 114512
+    },
+    {
+      "name": "bbox_device_memory",
+      "labels": {
+        "kind": "committedas"
+      },
+      "value": 390856
+    },
+    {
+      "name": "bbox_device_memory",
+      "labels": {
+        "kind": "free"
+      },
+      "value": 470588
+    },
+    {
+      "name": "bbox_device_memory",
+      "labels": {
+        "kind": "total"
+      },
+      "value": 958672
+    },
+    {
+      "name": "bbox_device_model_name",
+      "labels": {
+        "model_class": "F5688b-v2-osin",
+        "model_name": "F@st5688b"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_device_number_of_boots",
+      "value": 19
+    },
+    {
+      "name": "bbox_device_process",
+      "labels": {
+        "state": "blocked"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_device_process",
+      "labels": {
+        "state": "created"
+      },
+      "value": 1062860
+    },
+    {
+      "name": "bbox_device_process",
+      "labels": {
+        "state": "running"
+      },
+      "value": 3
+    },
+    {
+      "name": "bbox_device_status",
+      "value": 1
+    },
+    {
+      "name": "bbox_device_temperature",
+      "labels": {
+        "sensor": "main"
+      },
+      "value": 42414
+    },
+    {
+      "name": "bbox_device_uptime_seconds",
+      "value": 11668331
+    },
+    {
+      "name": "bbox_dns_average",
+      "value": 19718
+    },
+    {
+      "name": "bbox_dns_max",
+      "value": 39293054
+    },
+    {
+      "name": "bbox_dns_min",
+      "value": 10102
+    },
+    {
+      "name": "bbox_dns_number_of_queries",
+      "value": 13379888
+    },
+    {
+      "name": "bbox_endpoint_up",
+      "labels": {
+        "endpoint": "device"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_endpoint_up",
+      "labels": {
+        "endpoint": "device_cpu"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_endpoint_up",
+      "labels": {
+        "endpoint": "device_memory"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_endpoint_up",
+      "labels": {
+        "endpoint": "dns_stats"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_endpoint_up",
+      "labels": {
+        "endpoint": "hosts"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_endpoint_up",
+      "labels": {
+        "endpoint": "iptv"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_endpoint_up",
+      "labels": {
+        "endpoint": "iptv_diags"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_endpoint_up",
+      "labels": {
+        "endpoint": "lan_stats"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_endpoint_up",
+      "labels": {
+        "endpoint": "services"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_endpoint_up",
+      "labels": {
+        "endpoint": "wan_diags"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_endpoint_up",
+      "labels": {
+        "endpoint": "wan_ftth_stats"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_endpoint_up",
+      "labels": {
+        "endpoint": "wan_ip"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_endpoint_up",
+      "labels": {
+        "endpoint": "wan_ip_stats"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_endpoint_up",
+      "labels": {
+        "endpoint": "wireless"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_endpoint_up",
+      "labels": {
+        "endpoint": "wireless_24"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_endpoint_up",
+      "labels": {
+        "endpoint": "wireless_24_stats"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_endpoint_up",
+      "labels": {
+        "endpoint": "wireless_5"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_endpoint_up",
+      "labels": {
+        "endpoint": "wireless_5_stats"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_endpoint_up",
+      "labels": {
+        "endpoint": "wireless_6"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_endpoint_up",
+      "labels": {
+        "endpoint": "wireless_6_stats"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_exporter_collect_duration_seconds",
+      "value": 0.234662424
+    },
+    {
+      "name": "bbox_exporter_collect_errors_total",
+      "value": 0
+    },
+    {
+      "name": "bbox_exporter_last_collect_timestamp_seconds",
+      "value": 1797946112
+    },
+    {
+      "name": "bbox_host_active",
+      "labels": {
+        "devicetype": "Device",
+        "hostname": "21051182G",
+        "id": "1",
+        "ipaddress": "192.168.1.23",
+        "link": "Wifi 5",
+        "macaddress": "02:5f:e6:ed:8e:38"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_host_active",
+      "labels": {
+        "devicetype": "Device",
+        "hostname": "ASUS-GT-AX6000",
+        "id": "2",
+        "ipaddress": "192.168.1.40",
+        "link": "Ethernet",
+        "macaddress": "58:11:22:20:98:b0"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_host_active",
+      "labels": {
+        "devicetype": "Device",
+        "hostname": "ASUS_RT-BE88U",
+        "id": "4",
+        "ipaddress": "192.168.1.41",
+        "link": "Ethernet",
+        "macaddress": "60:cf:84:02:e6:60"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_host_active",
+      "labels": {
+        "devicetype": "Device",
+        "hostname": "Host-001",
+        "id": "3",
+        "ipaddress": "192.168.1.47",
+        "link": "Ethernet",
+        "macaddress": "60:cf:84:02:e6:64"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_host_info",
+      "labels": {
+        "devicetype": "Device",
+        "hostname": "21051182G",
+        "id": "1",
+        "ipaddress": "192.168.1.23",
+        "link": "Wifi 5",
+        "macaddress": "02:5f:e6:ed:8e:38"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_host_info",
+      "labels": {
+        "devicetype": "Device",
+        "hostname": "ASUS-GT-AX6000",
+        "id": "2",
+        "ipaddress": "192.168.1.40",
+        "link": "Ethernet",
+        "macaddress": "58:11:22:20:98:b0"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_host_info",
+      "labels": {
+        "devicetype": "Device",
+        "hostname": "ASUS_RT-BE88U",
+        "id": "4",
+        "ipaddress": "192.168.1.41",
+        "link": "Ethernet",
+        "macaddress": "60:cf:84:02:e6:60"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_host_info",
+      "labels": {
+        "devicetype": "Device",
+        "hostname": "Host-001",
+        "id": "3",
+        "ipaddress": "192.168.1.47",
+        "link": "Ethernet",
+        "macaddress": "60:cf:84:02:e6:64"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_host_wireless_estimated_rate",
+      "labels": {
+        "band": "",
+        "hostname": "21051182G",
+        "id": "1",
+        "macaddress": "02:5f:e6:ed:8e:38"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_host_wireless_estimated_rate",
+      "labels": {
+        "band": "",
+        "hostname": "ASUS-GT-AX6000",
+        "id": "2",
+        "macaddress": "58:11:22:20:98:b0"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_host_wireless_estimated_rate",
+      "labels": {
+        "band": "",
+        "hostname": "ASUS_RT-BE88U",
+        "id": "4",
+        "macaddress": "60:cf:84:02:e6:60"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_host_wireless_estimated_rate",
+      "labels": {
+        "band": "",
+        "hostname": "Host-001",
+        "id": "3",
+        "macaddress": "60:cf:84:02:e6:64"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_host_wireless_mcs",
+      "labels": {
+        "band": "",
+        "hostname": "21051182G",
+        "id": "1",
+        "macaddress": "02:5f:e6:ed:8e:38"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_host_wireless_mcs",
+      "labels": {
+        "band": "",
+        "hostname": "ASUS-GT-AX6000",
+        "id": "2",
+        "macaddress": "58:11:22:20:98:b0"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_host_wireless_mcs",
+      "labels": {
+        "band": "",
+        "hostname": "ASUS_RT-BE88U",
+        "id": "4",
+        "macaddress": "60:cf:84:02:e6:60"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_host_wireless_mcs",
+      "labels": {
+        "band": "",
+        "hostname": "Host-001",
+        "id": "3",
+        "macaddress": "60:cf:84:02:e6:64"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_host_wireless_rate",
+      "labels": {
+        "band": "",
+        "hostname": "21051182G",
+        "id": "1",
+        "macaddress": "02:5f:e6:ed:8e:38"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_host_wireless_rate",
+      "labels": {
+        "band": "",
+        "hostname": "ASUS-GT-AX6000",
+        "id": "2",
+        "macaddress": "58:11:22:20:98:b0"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_host_wireless_rate",
+      "labels": {
+        "band": "",
+        "hostname": "ASUS_RT-BE88U",
+        "id": "4",
+        "macaddress": "60:cf:84:02:e6:60"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_host_wireless_rate",
+      "labels": {
+        "band": "",
+        "hostname": "Host-001",
+        "id": "3",
+        "macaddress": "60:cf:84:02:e6:64"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_host_wireless_received_usage",
+      "labels": {
+        "band": "",
+        "hostname": "21051182G",
+        "id": "1",
+        "macaddress": "02:5f:e6:ed:8e:38"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_host_wireless_received_usage",
+      "labels": {
+        "band": "",
+        "hostname": "ASUS-GT-AX6000",
+        "id": "2",
+        "macaddress": "58:11:22:20:98:b0"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_host_wireless_received_usage",
+      "labels": {
+        "band": "",
+        "hostname": "ASUS_RT-BE88U",
+        "id": "4",
+        "macaddress": "60:cf:84:02:e6:60"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_host_wireless_received_usage",
+      "labels": {
+        "band": "",
+        "hostname": "Host-001",
+        "id": "3",
+        "macaddress": "60:cf:84:02:e6:64"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_host_wireless_rssi",
+      "labels": {
+        "band": "",
+        "hostname": "21051182G",
+        "id": "1",
+        "macaddress": "02:5f:e6:ed:8e:38"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_host_wireless_rssi",
+      "labels": {
+        "band": "",
+        "hostname": "ASUS-GT-AX6000",
+        "id": "2",
+        "macaddress": "58:11:22:20:98:b0"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_host_wireless_rssi",
+      "labels": {
+        "band": "",
+        "hostname": "ASUS_RT-BE88U",
+        "id": "4",
+        "macaddress": "60:cf:84:02:e6:60"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_host_wireless_rssi",
+      "labels": {
+        "band": "",
+        "hostname": "Host-001",
+        "id": "3",
+        "macaddress": "60:cf:84:02:e6:64"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_host_wireless_transmitted_usage",
+      "labels": {
+        "band": "",
+        "hostname": "21051182G",
+        "id": "1",
+        "macaddress": "02:5f:e6:ed:8e:38"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_host_wireless_transmitted_usage",
+      "labels": {
+        "band": "",
+        "hostname": "ASUS-GT-AX6000",
+        "id": "2",
+        "macaddress": "58:11:22:20:98:b0"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_host_wireless_transmitted_usage",
+      "labels": {
+        "band": "",
+        "hostname": "ASUS_RT-BE88U",
+        "id": "4",
+        "macaddress": "60:cf:84:02:e6:60"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_host_wireless_transmitted_usage",
+      "labels": {
+        "band": "",
+        "hostname": "Host-001",
+        "id": "3",
+        "macaddress": "60:cf:84:02:e6:64"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_iptv_diagnostics_info",
+      "labels": {
+        "multicast_state": "",
+        "platform_state": "Disable"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_iptv_igmp_enable",
+      "value": 1
+    },
+    {
+      "name": "bbox_iptv_igmp_state",
+      "value": 2
+    },
+    {
+      "name": "bbox_lan_connected_devices",
+      "value": 1
+    },
+    {
+      "name": "bbox_lan_port_received_bandwidth_bits_per_second",
+      "labels": {
+        "port": "1"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_lan_port_received_bandwidth_bits_per_second",
+      "labels": {
+        "port": "2"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_lan_port_received_bandwidth_bits_per_second",
+      "labels": {
+        "port": "3"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_lan_port_received_bandwidth_bits_per_second",
+      "labels": {
+        "port": "4"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_lan_port_received_bandwidth_bits_per_second",
+      "labels": {
+        "port": "5"
+      },
+      "value": 973000
+    },
+    {
+      "name": "bbox_lan_port_received_bytes",
+      "labels": {
+        "port": "1"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_lan_port_received_bytes",
+      "labels": {
+        "port": "2"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_lan_port_received_bytes",
+      "labels": {
+        "port": "3"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_lan_port_received_bytes",
+      "labels": {
+        "port": "4"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_lan_port_received_bytes",
+      "labels": {
+        "port": "5"
+      },
+      "value": 18861569442554740
+    },
+    {
+      "name": "bbox_lan_port_received_packets",
+      "labels": {
+        "port": "1"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_lan_port_received_packets",
+      "labels": {
+        "port": "2"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_lan_port_received_packets",
+      "labels": {
+        "port": "3"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_lan_port_received_packets",
+      "labels": {
+        "port": "4"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_lan_port_received_packets",
+      "labels": {
+        "port": "5"
+      },
+      "value": 40694188676343
+    },
+    {
+      "name": "bbox_lan_port_transmitted_bandwidth_bits_per_second",
+      "labels": {
+        "port": "1"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_lan_port_transmitted_bandwidth_bits_per_second",
+      "labels": {
+        "port": "2"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_lan_port_transmitted_bandwidth_bits_per_second",
+      "labels": {
+        "port": "3"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_lan_port_transmitted_bandwidth_bits_per_second",
+      "labels": {
+        "port": "4"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_lan_port_transmitted_bandwidth_bits_per_second",
+      "labels": {
+        "port": "5"
+      },
+      "value": 34182000
+    },
+    {
+      "name": "bbox_lan_port_transmitted_bytes",
+      "labels": {
+        "port": "1"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_lan_port_transmitted_bytes",
+      "labels": {
+        "port": "2"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_lan_port_transmitted_bytes",
+      "labels": {
+        "port": "3"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_lan_port_transmitted_bytes",
+      "labels": {
+        "port": "4"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_lan_port_transmitted_bytes",
+      "labels": {
+        "port": "5"
+      },
+      "value": 18325057353379070
+    },
+    {
+      "name": "bbox_lan_port_transmitted_packets",
+      "labels": {
+        "port": "1"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_lan_port_transmitted_packets",
+      "labels": {
+        "port": "2"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_lan_port_transmitted_packets",
+      "labels": {
+        "port": "3"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_lan_port_transmitted_packets",
+      "labels": {
+        "port": "4"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_lan_port_transmitted_packets",
+      "labels": {
+        "port": "5"
+      },
+      "value": 56098465624120
+    },
+    {
+      "name": "bbox_lan_received_bytes",
+      "value": 2548405679397
+    },
+    {
+      "name": "bbox_lan_received_packets",
+      "value": 12257291267
+    },
+    {
+      "name": "bbox_lan_received_packets_discards",
+      "value": 0
+    },
+    {
+      "name": "bbox_lan_received_packets_errors",
+      "value": 0
+    },
+    {
+      "name": "bbox_lan_transmitted_bytes",
+      "value": 29166660991026
+    },
+    {
+      "name": "bbox_lan_transmitted_packets",
+      "value": 23357210449
+    },
+    {
+      "name": "bbox_lan_transmitted_packets_discards",
+      "value": 0
+    },
+    {
+      "name": "bbox_lan_transmitted_packets_errors",
+      "value": 0
+    },
+    {
+      "name": "bbox_service_status",
+      "labels": {
+        "service": "dhcp"
+      },
+      "value": 2
+    },
+    {
+      "name": "bbox_service_status",
+      "labels": {
+        "service": "dhcp6"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_service_status",
+      "labels": {
+        "service": "dyndns"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_service_status",
+      "labels": {
+        "service": "firewall"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_service_status",
+      "labels": {
+        "service": "gamermode"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_service_status",
+      "labels": {
+        "service": "hotspot"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_service_status",
+      "labels": {
+        "service": "nat"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_service_status",
+      "labels": {
+        "service": "notification"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_service_status",
+      "labels": {
+        "service": "parentalcontrol"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_service_status",
+      "labels": {
+        "service": "remote_admin"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_service_status",
+      "labels": {
+        "service": "remote_proxywol"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_service_status",
+      "labels": {
+        "service": "upnp_igd"
+      },
+      "value": 2
+    },
+    {
+      "name": "bbox_service_status",
+      "labels": {
+        "service": "usb_dlna"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_service_status",
+      "labels": {
+        "service": "usb_printer"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_service_status",
+      "labels": {
+        "service": "usb_samba"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_service_status",
+      "labels": {
+        "service": "voipscheduler"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_service_status",
+      "labels": {
+        "service": "wifischeduler"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_up",
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "0",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "0",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "0",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "1",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "1",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "1",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "10",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "10",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "10",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "11",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "11",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "11",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "12",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "12",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "12",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "13",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "13",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "13",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "14",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 17260
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "14",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 34150
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "14",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 16424
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "15",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 17183
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "15",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 56785
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "15",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 15491
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "16",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 15641
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "16",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 36201
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "16",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 18650
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "17",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 18767
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "17",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 43271
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "17",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 12837
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "18",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 18676
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "18",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 46128
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "18",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 21648
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "19",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 18283
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "19",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 33691
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "19",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 12721
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "2",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "2",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "2",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "20",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 18282
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "20",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 31642
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "20",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 16555
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "21",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 15762
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "21",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 28257
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "21",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 12106
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "22",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 18283
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "22",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 113702
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "22",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 15132
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "23",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 16159
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "23",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 33694
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "23",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 12943
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "3",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "3",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "3",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "4",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "4",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "4",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "5",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "5",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "5",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "6",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "6",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "6",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "7",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "7",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "7",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "8",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "8",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "8",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "9",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "9",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_avg",
+      "labels": {
+        "index": "9",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "0",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "0",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "0",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "1",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "1",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "1",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "10",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "10",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "10",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "11",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "11",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "11",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "12",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "12",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "12",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "13",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "13",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "13",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "14",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "14",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "14",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "15",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "15",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "15",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "16",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "16",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "16",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "17",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "17",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "17",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "18",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "18",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "18",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "19",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "19",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "19",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "2",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "2",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "2",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "20",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "20",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "20",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "21",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "21",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "21",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "22",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "22",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "22",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "23",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "23",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "23",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "3",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "3",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "3",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "4",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "4",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "4",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "5",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "5",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "5",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "6",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "6",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "6",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "7",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "7",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "7",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "8",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "8",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "8",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "9",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "9",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_error",
+      "labels": {
+        "index": "9",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "0",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "0",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "0",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "1",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "1",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "1",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "10",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "10",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "10",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "11",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "11",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "11",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "12",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "12",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "12",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "13",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "13",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "13",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "14",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 17260
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "14",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 34150
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "14",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 16514
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "15",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 17183
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "15",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 56785
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "15",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 15597
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "16",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 15641
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "16",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 36201
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "16",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 19087
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "17",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 18767
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "17",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 43271
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "17",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 13065
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "18",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 18676
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "18",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 46128
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "18",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 22198
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "19",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 18283
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "19",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 33691
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "19",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 13048
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "2",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "2",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "2",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "20",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 18282
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "20",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 31642
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "20",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 16734
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "21",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 15762
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "21",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 28257
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "21",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 12271
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "22",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 18283
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "22",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 113702
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "22",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 15504
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "23",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 16159
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "23",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 33694
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "23",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 13053
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "3",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "3",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "3",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "4",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "4",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "4",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "5",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "5",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "5",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "6",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "6",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "6",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "7",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "7",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "7",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "8",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "8",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "8",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "9",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "9",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_max",
+      "labels": {
+        "index": "9",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "0",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "0",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "0",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "1",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "1",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "1",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "10",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "10",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "10",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "11",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "11",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "11",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "12",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "12",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "12",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "13",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "13",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "13",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "14",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 17260
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "14",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 34150
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "14",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 16081
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "15",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 17183
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "15",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 56785
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "15",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 15144
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "16",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 15641
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "16",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 36201
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "16",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 18506
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "17",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 18767
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "17",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 43271
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "17",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 12537
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "18",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 18676
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "18",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 46128
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "18",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 21505
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "19",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 18283
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "19",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 33691
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "19",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 12537
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "2",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "2",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "2",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "20",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 18282
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "20",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 31642
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "20",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 16501
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "21",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 15762
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "21",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 28257
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "21",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 12048
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "22",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 18283
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "22",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 113702
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "22",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 14945
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "23",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 16159
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "23",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 33694
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "23",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 12550
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "3",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "3",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "3",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "4",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "4",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "4",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "5",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "5",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "5",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "6",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "6",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "6",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "7",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "7",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "7",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "8",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "8",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "8",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "9",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "9",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_min",
+      "labels": {
+        "index": "9",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "0",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "0",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "0",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "1",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "1",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "1",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "10",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "10",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "10",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "11",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "11",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "11",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "12",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "12",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "12",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "13",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "13",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "13",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "14",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "14",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "14",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 5
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "15",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "15",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "15",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 5
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "16",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "16",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "16",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 5
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "17",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "17",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "17",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 5
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "18",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "18",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "18",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 5
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "19",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "19",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "19",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 5
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "2",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "2",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "2",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "20",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "20",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "20",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 5
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "21",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "21",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "21",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 5
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "22",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "22",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "22",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 5
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "23",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "23",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "23",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 5
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "3",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "3",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "3",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "4",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "4",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "4",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "5",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "5",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "5",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "6",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "6",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "6",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "7",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "7",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "7",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "8",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "8",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "8",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "9",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "9",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_success",
+      "labels": {
+        "index": "9",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "0",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "0",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "0",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "1",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "1",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "1",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "10",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "10",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "10",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "11",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "11",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "11",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "12",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "12",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "12",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "13",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "13",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "13",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "14",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "14",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "14",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 5
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "15",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "15",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "15",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 5
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "16",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "16",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "16",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 5
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "17",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "17",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "17",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 5
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "18",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "18",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "18",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 5
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "19",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "19",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "19",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 5
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "2",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "2",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "2",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "20",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "20",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "20",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 5
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "21",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "21",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "21",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 5
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "22",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "22",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "22",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 5
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "23",
+        "protocol": "IPv6",
+        "type": "dns"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "23",
+        "protocol": "IPv6",
+        "type": "http"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "23",
+        "protocol": "IPv6",
+        "type": "ping"
+      },
+      "value": 5
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "3",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "3",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "3",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "4",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "4",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "4",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "5",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "5",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "5",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "6",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "6",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "6",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "7",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "7",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "7",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "8",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "8",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "8",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "9",
+        "protocol": "IPv4",
+        "type": "dns"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "9",
+        "protocol": "IPv4",
+        "type": "http"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_diagnostics_tries",
+      "labels": {
+        "index": "9",
+        "protocol": "IPv4",
+        "type": "ping"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_ftth_info",
+      "labels": {
+        "mode": "1000baseT-FD",
+        "state": "Up"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_ftth_state",
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_interface_state",
+      "value": 1
+    },
+    {
+      "name": "bbox_wan_internet_state",
+      "value": 2
+    },
+    {
+      "name": "bbox_wan_received_bandwidth_bits_per_second",
+      "value": 33842000
+    },
+    {
+      "name": "bbox_wan_received_bandwidth_max_bits_per_second",
+      "value": 1000000000
+    },
+    {
+      "name": "bbox_wan_received_bytes",
+      "value": 6397874972713
+    },
+    {
+      "name": "bbox_wan_received_line_occupation",
+      "value": 33
+    },
+    {
+      "name": "bbox_wan_received_packets",
+      "value": 5095940065
+    },
+    {
+      "name": "bbox_wan_received_packets_discards",
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_received_packets_errors",
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_transmitted_bandwidth_bits_per_second",
+      "value": 980000
+    },
+    {
+      "name": "bbox_wan_transmitted_bandwidth_max_bits_per_second",
+      "value": 1000000000
+    },
+    {
+      "name": "bbox_wan_transmitted_bytes",
+      "value": 469803309757
+    },
+    {
+      "name": "bbox_wan_transmitted_line_occupation",
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_transmitted_packets",
+      "value": 2503455667
+    },
+    {
+      "name": "bbox_wan_transmitted_packets_discards",
+      "value": 0
+    },
+    {
+      "name": "bbox_wan_transmitted_packets_errors",
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_radio_channel",
+      "labels": {
+        "band": "24"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_radio_channel",
+      "labels": {
+        "band": "5"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_radio_channel",
+      "labels": {
+        "band": "6"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_radio_current_bandwidth",
+      "labels": {
+        "band": "24"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_radio_current_bandwidth",
+      "labels": {
+        "band": "5"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_radio_current_bandwidth",
+      "labels": {
+        "band": "6"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_radio_current_channel",
+      "labels": {
+        "band": "24"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_radio_current_channel",
+      "labels": {
+        "band": "5"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_radio_current_channel",
+      "labels": {
+        "band": "6"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_radio_enable",
+      "labels": {
+        "band": "24"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_radio_enable",
+      "labels": {
+        "band": "5"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_radio_enable",
+      "labels": {
+        "band": "6"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_radio_enable",
+      "labels": {
+        "band": "guest"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_radio_state",
+      "labels": {
+        "band": "24"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_radio_state",
+      "labels": {
+        "band": "5"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wireless_radio_state",
+      "labels": {
+        "band": "6"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wireless_received_bytes",
+      "labels": {
+        "band": "24",
+        "ssid": "24"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_received_bytes",
+      "labels": {
+        "band": "5",
+        "ssid": "5"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_received_bytes",
+      "labels": {
+        "band": "6",
+        "ssid": "6"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_received_packets",
+      "labels": {
+        "band": "24",
+        "ssid": "24"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_received_packets",
+      "labels": {
+        "band": "5",
+        "ssid": "5"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_received_packets",
+      "labels": {
+        "band": "6",
+        "ssid": "6"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_received_packets_discards",
+      "labels": {
+        "band": "24",
+        "ssid": "24"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_received_packets_discards",
+      "labels": {
+        "band": "5",
+        "ssid": "5"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_received_packets_discards",
+      "labels": {
+        "band": "6",
+        "ssid": "6"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_received_packets_errors",
+      "labels": {
+        "band": "24",
+        "ssid": "24"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_received_packets_errors",
+      "labels": {
+        "band": "5",
+        "ssid": "5"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_received_packets_errors",
+      "labels": {
+        "band": "6",
+        "ssid": "6"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_scheduler_enable",
+      "labels": {
+        "band": "24"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_scheduler_enable",
+      "labels": {
+        "band": "5"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_scheduler_enable",
+      "labels": {
+        "band": "6"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_scheduler_enable",
+      "labels": {
+        "band": "main"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_ssid_enable",
+      "labels": {
+        "band": "24"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wireless_ssid_enable",
+      "labels": {
+        "band": "5"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wireless_ssid_enable",
+      "labels": {
+        "band": "6"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wireless_ssid_enable",
+      "labels": {
+        "band": "compatibility"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_ssid_enable",
+      "labels": {
+        "band": "guest"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_ssid_hidden",
+      "labels": {
+        "band": "24"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_ssid_hidden",
+      "labels": {
+        "band": "5"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_ssid_hidden",
+      "labels": {
+        "band": "6"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_ssid_hidden",
+      "labels": {
+        "band": "compatibility"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_ssid_hidden",
+      "labels": {
+        "band": "guest"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_transmitted_bytes",
+      "labels": {
+        "band": "24",
+        "ssid": "24"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_transmitted_bytes",
+      "labels": {
+        "band": "5",
+        "ssid": "5"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_transmitted_bytes",
+      "labels": {
+        "band": "6",
+        "ssid": "6"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_transmitted_packets",
+      "labels": {
+        "band": "24",
+        "ssid": "24"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_transmitted_packets",
+      "labels": {
+        "band": "5",
+        "ssid": "5"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_transmitted_packets",
+      "labels": {
+        "band": "6",
+        "ssid": "6"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_transmitted_packets_discards",
+      "labels": {
+        "band": "24",
+        "ssid": "24"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_transmitted_packets_discards",
+      "labels": {
+        "band": "5",
+        "ssid": "5"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_transmitted_packets_discards",
+      "labels": {
+        "band": "6",
+        "ssid": "6"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_transmitted_packets_errors",
+      "labels": {
+        "band": "24",
+        "ssid": "24"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_transmitted_packets_errors",
+      "labels": {
+        "band": "5",
+        "ssid": "5"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_transmitted_packets_errors",
+      "labels": {
+        "band": "6",
+        "ssid": "6"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_wps_available",
+      "labels": {
+        "band": "24"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wireless_wps_available",
+      "labels": {
+        "band": "5"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wireless_wps_available",
+      "labels": {
+        "band": "6"
+      },
+      "value": 0
+    },
+    {
+      "name": "bbox_wireless_wps_enable",
+      "labels": {
+        "band": "24"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wireless_wps_enable",
+      "labels": {
+        "band": "5"
+      },
+      "value": 1
+    },
+    {
+      "name": "bbox_wireless_wps_enable",
+      "labels": {
+        "band": "6"
+      },
+      "value": 1
+    }
+  ],
+  "collect_errors_total": 0
+}

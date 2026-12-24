@@ -1,0 +1,267 @@
+# bbox-exporter-ng
+
+`bbox-exporter-ng` is a Go service that collects metrics from Bouygues Telecom Bbox fiber routers and exposes them in Prometheus and JSON formats. It has no user interface and serves HTTP only. 
+
+
+## Goals
+
+- Support adaptation to different Bbox models and router API/firmware versions.
+- Keep shared response structures and decoding logic reusable; isolate model- or   version-specific fields and type differences in profile-specific overrides.
+- Decode responses defensively: a malformed field should not prevent processing   other valid fields (this is especially useful as the fields definitions have already been changed over time in the past). Log endpoint failures with their endpoint and reason, and log normalization failures with the field path and observed JSON type.
+- Limit memory use and network traffic to the bare minimum
+- Use a demand-driven polling loop by default, while allowing it to be disabled.
+
+
+## Supported routers
+
+This project has only been validated at this time against the following models : 
+
+| Manufacturer | Model       | Firmware  |
+| ------------ | ----------- | --------- |
+| `Sagemcom`   | `F@st5688b` | `25.1.22` |
+
+The exporter should detect the model and API profile from router metadata where possible, with an explicit profile override available when detection is not possible. Unknown or unsupported profiles should be reported clearly.
+
+
+## Endpoints and metrics
+
+Expose:
+
+- Prometheus metrics at `/metrics` by default.
+- A JSON representation of the same normalized capture at `/json`.
+- A compact JSON summary at `/json?view=summary` (or `?view=summary` on the configured JSON path).
+- An unprotected exporter healthcheck at `/readyz` (GET and HEAD). It returns HTTP 200 without polling the router, including before the first capture.
+
+Authentication is disabled by default. Set `BBOX_EXPORTER_AUTH_TOKEN` (or `--auth-token`) to require `Authorization: Bearer <token>` on every endpoint except `/readyz`. The token must use visible ASCII characters without spaces.
+
+Use a strong token, keep it private, and configure HTTPS at the reverse proxy; the exporter itself serves HTTP. Prometheus can send the token using `authorization.credentials_file`. The existing `/-/ready` endpoint instead
+reports whether a capture has completed and requires authentication when enabled.
+
+When authentication is enabled, pass the token to `curl` with the `Authorization` header:
+
+```sh
+export BBOX_EXPORTER_AUTH_TOKEN='replace-with-your-token'
+curl --fail --header "Authorization: Bearer ${BBOX_EXPORTER_AUTH_TOKEN}" \
+  https://bbox-exporter-ng.example.com/metrics
+```
+
+The metrics and JSON endpoints must represent the same captured data rather than performing separate router collections. The initial metric target is the full set documented by the TypeScript reference, cross-checked against the older Go implementation and verified against the test router. Where a reference and the live router differ, document the observed behavior and avoid reporting unavailable values as valid measurements.
+
+### JSON summary
+
+The summary uses the same capture, polling, authentication, and `Cache-Control: no-store` behavior as the full JSON endpoint. For example:
+
+```json
+{
+  "captured_at": "2026-01-02T03:04:05Z",
+  "up": true,
+  "device": {"manufacturer": "Sagemcom", "model": "F@st5688b", "firmware": "25.1.22"},
+  "device_status": 1,
+  "uptime_seconds": 86400,
+  "wan": {"received_bytes": 1000000, "transmitted_bytes": 200000, "received_bits_per_second": 12000, "transmitted_bits_per_second": 3000},
+  "lan": {"received_bytes": 200000, "transmitted_bytes": 1000000, "received_bits_per_second": 3000, "transmitted_bits_per_second": 12000},
+  "active_clients": 2,
+  "connected_devices": 2,
+  "wifi_clients": 1,
+  "cpu_usage_percent": 12.5,
+  "cpu_time": {"idle": 1000, "user": 100},
+  "memory": {"total": 958672, "free": 469236},
+  "temperature": {"main": 44167},
+  "collect_errors_total": 0
+}
+```
+
+`up` indicates whether the capture succeeded; `device_status` is the router's numeric status. Identity fields are included when available. Traffic totals are bytes and rates are bits per second, in the router's RX/TX directions. WAN rates are router-reported instantaneous values. LAN rates sum the reported switch-port rates; they describe switch traffic, may count traffic on multiple ports, and do not necessarily include all Wi-Fi traffic.
+
+`active_clients` counts active entries in the router's host list; `connected_devices` is the existing active-device metric, so these normally have the same value. `wifi_clients` counts active host entries whose link starts with `Wifi` or `Wi-Fi` (case-insensitive). These counts become `null` if the host list or necessary state is unavailable; Wi-Fi count is also `null` if an active host has no link type.
+
+`cpu_usage_percent` is calculated from changes in non-idle and idle CPU time between consecutive captures, excluding the router's separate `total` field. It is `null` on the first capture, after counter resets, or when the necessary counters are missing. `cpu_time`, `memory`, and `temperature` preserve the router's raw values by mode, kind, and sensor respectively; on the validated model the temperature is in millidegrees Celsius and memory values are reported in kilobytes. Empty objects indicate unavailable groups. Other unavailable numeric measurements are `null`, not zero. Optional `warnings` and `errors` describe partial captures.
+
+`collect_errors_total` counts captures that ended with an error.
+
+## Grafana dashboard
+
+Import [`grafana/dashboard.json`](grafana/dashboard.json) into Grafana and select the Prometheus data source that scrapes this exporter. The dashboard starts with green/red service-status cards, followed by separate device identity cards, collection status/time, and WAN/LAN bandwidth. The remaining metrics are grouped by router service. The identity cards are backed by `bbox_device_info`, and collection time by `bbox_exporter_last_collect_timestamp_seconds`.
+
+The `bbox_device_info` labels include the API path version (`v1`), firmware from `device.main.version`, `hardware_revision`, and `serial_number`. Device uptime is exposed as the `bbox_device_uptime_seconds` gauge, and boot count as `bbox_device_number_of_boots`.
+
+![Screenshot 1](grafana-dashboard-screenshot-01)
+
+![Screenshot 2](grafana-dashboard-screenshot-02)
+
+![Screenshot 3](grafana-dashboard-screenshot-03)
+
+
+## Router polling
+
+By default, the first request to a metrics or JSON endpoint activates periodic router polling. That request waits for a fresh capture; simultaneous requests share the same in-progress capture instead of issuing duplicate router queries. While polling is active, requests use the latest completed capture. Polling pauses after a configurable period with no requests. A request after that idle period waits for a fresh capture before receiving data.
+
+Resuming after idle emits a dedicated log message before the fresh capture.
+
+The polling interval and idle timeout are configurable, defaulting to 60 seconds and 5 minutes. With demand-driven polling disabled, the first metrics request starts polling and it continues at the configured interval without suspending after idle.
+
+
+## Implementation guidance
+
+Use the Go project practices in the Go skill. Prefer the following dependencies:
+
+- `github.com/SR-G/argweave` for configuration, flags, and environment variables.
+- `github.com/SR-G/sul` for version information.
+- `github.com/samber/lo` for collection operations where it improves clarity.
+- The Prometheus Go client for metrics.
+
+Keep dependencies to a minimum; add others only when needed. Use the existing reference implementations as sources of API and metric information, not as design constraints:
+
+- [`other_implementations/bbox_exporter/`](other_implementations/bbox_exporter/)
+- [`other_implementations/bbox-exporter/`](other_implementations/bbox-exporter/)
+
+The reverse-engineered upstream router contract currently consumed by the exporter is retro-documented in [`reference/bbox-api.openapi.yaml`](reference/bbox-api.openapi.yaml) (be careful that this is a reverse-engineered one, useful as a basis, but not an official specifications).
+
+The examples of real responses are under [samples/](references/samples/).
+
+The command to manually investigate router's endpoints are : 
+
+```bash
+export BBOX_EXPORTER_BOX_PASSWORD="[REDACTED]"
+export BBOX_EXPORTER_BOX_URL="https://mabbox.bytel.fr"
+# Prepare login
+jar="$(mktemp)" && trap 'rm -f "$jar"' EXIT && \
+  curl -kfsS -c "$jar" \
+   --data-urlencode "password=${BBOX_EXPORTER_BOX_PASSWORD}" \
+   --data 'remember=1' "${BBOX_EXPORTER_BOX_URL}/api/v1/login" >/dev/null
+# Execute some commands   
+curl -kfsS -b "$jar" "${BBOX_EXPORTER_BOX_URL}/api/v1/device" | jq
+```
+
+There is a [collect.sh](reference/samples/collect.sh) shell script allowing to automate the extraction. Adjust accordingly to any new model.
+
+
+## Configuration and local testing
+
+Provide configuration through `argweave`. The following values describe the local test setup; set the router password privately in the environment or a local, untracked secrets file:
+
+```env
+BBOX_EXPORTER_BOX_URL=https://mabbox.bytel.fr
+BBOX_EXPORTER_BOX_PASSWORD=<set locally; do not commit>
+BBOX_EXPORTER_FALLBACK_ADDRESS=192.168.1.254
+BBOX_EXPORTER_TLS_INSECURE=true
+BBOX_EXPORTER_METRICS_ADDRESS=0.0.0.0:9100
+BBOX_EXPORTER_METRICS_PATH=/metrics
+BBOX_EXPORTER_JSON_PATH=/json
+BBOX_EXPORTER_SCRAPE_TIMEOUT=60s
+BBOX_EXPORTER_POLL_INTERVAL=60s
+BBOX_EXPORTER_IDLE_TIMEOUT=5m
+BBOX_EXPORTER_DEMAND_DRIVEN=true
+BBOX_EXPORTER_ENDPOINT_CONCURRENCY=2
+```
+
+`BBOX_EXPORTER_TLS_INSECURE` controls certificate verification for the exporter's outbound connection to the router; it does not configure TLS for incoming metrics requests. Use it only for controlled local testing with a router certificate that cannot be verified. Traefik handles TLS for incoming requests. Never put router passwords or other credentials in tracked files, logs, or generated configuration output.
+
+The exporter checks the Bbox hostname at startup. By default, it uses normal DNS resolution. If that startup lookup fails, it uses `BBOX_EXPORTER_FALLBACK_ADDRESS` (default `192.168.1.254`); an empty fallback disables this behavior and makes startup fail when DNS is unavailable.
+
+`BBOX_EXPORTER_ADDRESS_OVERRIDE` has different behavior: when set, it always forces connections to the Bbox hostname to use that IP, bypassing DNS, even if DNS works. It takes precedence over the fallback. In both cases the configured hostname is retained for HTTP and TLS. DNS is checked only at startup, so the fallback does not take over if DNS starts failing later; use the explicit address override to avoid DNS dependence entirely.
+
+`BBOX_EXPORTER_PROFILE` can force a known profile; the initial supported ID is `sagemcom-fast5688b-25.1.22`. Otherwise, the exporter detects a profile from the router response.
+
+Run real tests against the authorized test router when it is reachable. Keep fixture-based tests as well, so model profiles and malformed or partial API responses can be tested without router access. Do not expose credentials in test output.
+
+
+## Docker deployment
+
+The Docker image is the primary distribution method. It builds the Go
+executable in a build stage and runs it in a minimal, non-root runtime image.
+Its Docker healthcheck probes `http://127.0.0.1:9100/readyz` for HTTP 200
+without triggering router polling; it checks exporter liveness, not router
+connectivity. If the HTTP listener is changed so that this URL is no longer
+reachable, override the container healthcheck to use the new address and port.
+Tagged GitHub releases also attach standalone binaries for Linux, macOS, and
+Windows on amd64 and arm64, and publish a Linux amd64 image to
+`ghcr.io/sr-g/bbox-exporter-ng` with version and `latest` tags.
+The Compose file runs only the exporter and attaches it to an existing external
+Traefik network; it does not publish a host port or start a Traefik instance.
+Configure Traefik, including its entrypoint and certificate resolver, in the
+proxy deployment.
+
+Create a local `.env` file (do not commit it) with the router password and deployment settings. At minimum, set `BBOX_EXPORTER_BOX_PASSWORD` and `TRAEFIK_HOST`. Set `TRAEFIK_NETWORK` if the external network is not named `traefik`; `TRAEFIK_ENTRYPOINT` defaults to `websecure`.
+
+```sh
+docker compose up --build -d
+docker compose logs -f bbox-exporter
+docker compose down
+```
+
+The `Makefile` also provides development and container targets. Run `make help` to list them.
+
+## Local development
+
+Use the Go toolchain declared in `go.mod`:
+
+```sh
+make build
+make binaries
+make test
+make vet
+make generate
+```
+
+Run `bbox-exporter-ng --help` to see CLI flags. `--print-config` prints the resolved configuration with secret values redacted.
+
+## Configuration reference
+
+<!-- weavedoc:start -->
+| Long                     | Env                                  | Default                   | Behavior | Description                                                                                                   |
+| ------------------------ | ------------------------------------ | ------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
+| `--box-url`              | `BBOX_EXPORTER_BOX_URL`              | `https://mabbox.bytel.fr` | -        | Base URL of the Bbox API.                                                                                     |
+| `--box-password`         | `BBOX_EXPORTER_BOX_PASSWORD`         | -                         | secret   | Administrator password for the Bbox.                                                                          |
+| `--address-override`     | `BBOX_EXPORTER_ADDRESS_OVERRIDE`     | -                         | -        | Force connections to the Bbox hostname to use this IP address without DNS lookup. Overrides fallback address. |
+| `--fallback-address`     | `BBOX_EXPORTER_FALLBACK_ADDRESS`     | `192.168.1.254`           | -        | Use this IP only when the Bbox hostname cannot be resolved at startup. Empty disables fallback.               |
+| `--tls-insecure`         | `BBOX_EXPORTER_TLS_INSECURE`         | `false`                   | -        | Skip certificate verification for the outbound Bbox connection.                                               |
+| `--profile`              | `BBOX_EXPORTER_PROFILE`              | -                         | -        | Optional explicit Bbox model profile ID.                                                                      |
+| `--metrics-address`      | `BBOX_EXPORTER_METRICS_ADDRESS`      | `0.0.0.0:9100`            | -        | HTTP listener address.                                                                                        |
+| `--metrics-path`         | `BBOX_EXPORTER_METRICS_PATH`         | `/metrics`                | -        | Prometheus endpoint path.                                                                                     |
+| `--json-path`            | `BBOX_EXPORTER_JSON_PATH`            | `/json`                   | -        | JSON snapshot endpoint path.                                                                                  |
+| `--auth-token`           | `BBOX_EXPORTER_AUTH_TOKEN`           | -                         | secret   | Bearer token for HTTP endpoints. Empty disables authentication.                                               |
+| `--scrape-timeout`       | `BBOX_EXPORTER_SCRAPE_TIMEOUT`       | `60s`                     | -        | Timeout for one router capture.                                                                               |
+| `--poll-interval`        | `BBOX_EXPORTER_POLL_INTERVAL`        | `60s`                     | -        | Periodic router capture interval.                                                                             |
+| `--idle-timeout`         | `BBOX_EXPORTER_IDLE_TIMEOUT`         | `5m`                      | -        | Pause polling after this much endpoint inactivity.                                                            |
+| `--demand-driven`        | `BBOX_EXPORTER_DEMAND_DRIVEN`        | `true`                    | -        | Only poll while a metrics endpoint is recently requested.                                                     |
+| `--endpoint-concurrency` | `BBOX_EXPORTER_ENDPOINT_CONCURRENCY` | `2`                       | -        | Maximum concurrent Bbox API endpoint requests.                                                                |
+<!-- weavedoc:end -->
+
+## CLI help reference
+
+<!-- weavehelp:start -->
+```shell
+bbox-exporter-ng dev
+
+USAGE:
+    bbox-exporter-ng [OPTIONS]
+
+OPTIONS:
+    COLLECTION:
+        --demand-driven                                Only poll while a metrics endpoint is recently requested. [env: BBOX_EXPORTER_DEMAND_DRIVEN] [default: true]
+        --endpoint-concurrency <ENDPOINT_CONCURRENCY>  Maximum concurrent Bbox API endpoint requests. [env: BBOX_EXPORTER_ENDPOINT_CONCURRENCY] [default: 2]
+        --idle-timeout <IDLE_TIMEOUT>                  Pause polling after this much endpoint inactivity. [env: BBOX_EXPORTER_IDLE_TIMEOUT] [default: 5m]
+        --poll-interval <POLL_INTERVAL>                Periodic router capture interval. [env: BBOX_EXPORTER_POLL_INTERVAL] [default: 60s]
+        --scrape-timeout <SCRAPE_TIMEOUT>              Timeout for one router capture. [env: BBOX_EXPORTER_SCRAPE_TIMEOUT] [default: 60s]
+
+    HTTP:
+        --auth-token <AUTH_TOKEN>                      Bearer token for HTTP endpoints. Empty disables authentication. [env: BBOX_EXPORTER_AUTH_TOKEN] [secret]
+        --json-path <JSON_PATH>                        JSON snapshot endpoint path. [env: BBOX_EXPORTER_JSON_PATH] [default: /json]
+        --metrics-address <METRICS_ADDRESS>            HTTP listener address. [env: BBOX_EXPORTER_METRICS_ADDRESS] [default: 0.0.0.0:9100]
+        --metrics-path <METRICS_PATH>                  Prometheus endpoint path. [env: BBOX_EXPORTER_METRICS_PATH] [default: /metrics]
+
+    ROUTER:
+        --address-override <ADDRESS_OVERRIDE>          Force connections to the Bbox hostname to use this IP address without DNS lookup. Overrides fallback address. [env: BBOX_EXPORTER_ADDRESS_OVERRIDE]
+        --box-password <BOX_PASSWORD>                  Administrator password for the Bbox. [env: BBOX_EXPORTER_BOX_PASSWORD] [required] [secret]
+        --box-url <BOX_URL>                            Base URL of the Bbox API. [env: BBOX_EXPORTER_BOX_URL] [default: https://mabbox.bytel.fr]
+        --fallback-address <FALLBACK_ADDRESS>          Use this IP only when the Bbox hostname cannot be resolved at startup. Empty disables fallback. [env: BBOX_EXPORTER_FALLBACK_ADDRESS] [default: 192.168.1.254]
+        --profile <PROFILE>                            Optional explicit Bbox model profile ID. [env: BBOX_EXPORTER_PROFILE]
+        --tls-insecure                                 Skip certificate verification for the outbound Bbox connection. [env: BBOX_EXPORTER_TLS_INSECURE] [default: false]
+
+    -h, --help                                         Print help information
+    -V, --version                                      Print version information
+    -c, --config <PATH>                                Path to a JSON or TOML config file (auto-detected from the binary name if omitted)
+        --print-config                                 Print the resolved configuration as JSON
+```
+<!-- weavehelp:end -->

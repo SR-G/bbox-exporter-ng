@@ -1,0 +1,6 @@
+.env
+bin/
+build/
+binaries/
+target/
+

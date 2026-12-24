@@ -1,0 +1,30 @@
+[
+  {
+    "wan": {
+      "ip": {
+        "stats": {
+          "rx": {
+            "packets": "5037199089",
+            "bytes": "6318699244216",
+            "packetserrors": 0,
+            "packetsdiscards": 0,
+            "occupation": 15,
+            "bandwidth": 15947,
+            "maxBandwidth": 1000000,
+            "contractualBandwidth": 8000000
+          },
+          "tx": {
+            "packets": "2483663401",
+            "bytes": "467281386026",
+            "packetserrors": 0,
+            "packetsdiscards": 0,
+            "occupation": 0,
+            "bandwidth": 783,
+            "maxBandwidth": 1000000,
+            "contractualBandwidth": 1000000
+          }
+        }
+      }
+    }
+  }
+]

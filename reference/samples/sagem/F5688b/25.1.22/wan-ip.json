@@ -1,0 +1,47 @@
+[
+  {
+    "wan": {
+      "internet": {
+        "state": 2
+      },
+      "interface": {
+        "id": 4,
+        "default": 0,
+        "state": 1
+      },
+      "ip": {
+        "address": "176.170.163.252",
+        "cgnatenable": 0,
+        "maptenable": 0,
+        "state": "Up",
+        "gateway": "176.170.160.1",
+        "dnsservers": "194.158.122.10,194.158.122.15",
+        "subnet": "255.255.255.255",
+        "dnsserversv6": "2001:860:b0ff:1::1,2001:860:b0ff:1::2",
+        "ip6state": "Up",
+        "ip6address": [
+          {
+            "ipaddress": "2001:861:5bc0:4bbf::1",
+            "status": "Preferred",
+            "valid": "9999-12-31T23:59:59Z",
+            "preferred": "9999-12-31T23:59:59Z"
+          }
+        ],
+        "ip6prefix": [
+          {
+            "prefix": "2001:861:5bc0:4bb0::/60",
+            "status": "Preferred",
+            "valid": "2026-12-22T11:44:52+0100",
+            "preferred": "2026-12-22T11:14:52+0100"
+          }
+        ],
+        "mac": "a4:22:49:74:ad:00",
+        "mtu": 1500
+      },
+      "link": {
+        "state": "Up",
+        "type": "sfp"
+      }
+    }
+  }
+]

@@ -1,0 +1,85 @@
+[
+  {
+    "wireless": {
+      "status": "Configured",
+      "wifiN": 1,
+      "Country": 250,
+      "ChipVendor": "broadcom",
+      "ChipReference": "Broadcom 6715",
+      "radio": {
+        "enable": 0,
+        "standard": "11ax",
+        "state": 0,
+        "channel": 0,
+        "current_bandwidth": 0,
+        "current_channel": 0
+      },
+      "scheduler": {
+        "now": "2026-12-22T10:05:55+0100",
+        "enable": 0
+      },
+      "ssid": {
+        "24": {
+          "id": "Bbox-598BE749",
+          "enable": 1,
+          "hidden": 0,
+          "bssid": "92:22:49:74:AD:0B",
+          "wmmenable": 1,
+          "htbw": 0,
+          "wps": {
+            "enable": 1,
+            "status": ""
+          },
+          "security": {
+            "protocol": "WPA2",
+            "encryption": "AES",
+            "passphrase": "VhjxD23dn9V6Rqg36A"
+          }
+        }
+      },
+      "capabilities": {
+        "24": [
+          {
+            "channel": 1
+          },
+          {
+            "channel": 2
+          },
+          {
+            "channel": 3
+          },
+          {
+            "channel": 4
+          },
+          {
+            "channel": 5
+          },
+          {
+            "channel": 6
+          },
+          {
+            "channel": 7
+          },
+          {
+            "channel": 8
+          },
+          {
+            "channel": 9
+          },
+          {
+            "channel": 10
+          },
+          {
+            "channel": 11
+          },
+          {
+            "channel": 12
+          },
+          {
+            "channel": 13
+          }
+        ]
+      }
+    }
+  }
+]

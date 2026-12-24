@@ -1,0 +1,62 @@
+name: Reusable Go verification
+
+on:
+  workflow_call:
+    inputs:
+      runner:
+        description: GitHub-hosted runner label
+        required: true
+        type: string
+      race:
+        description: Run race-enabled tests
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify (${{ inputs.runner }})
+    runs-on: ${{ inputs.runner }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Check formatting
+        shell: bash
+        run: |
+          files="$(find . -type f -name '*.go' -not -path './other_implementations/*' -not -path './vendor/*' -print0 | xargs -0 gofmt -l)"
+          if [ -n "$files" ]; then
+            echo "The following Go files are not formatted:"
+            printf '%s\n' "$files"
+            exit 1
+          fi
+
+      - name: Check generated documentation
+        run: |
+          go generate ./...
+          git diff --exit-code -- README.md
+
+      - name: Run tests
+        run: go test ./...
+
+      - name: Run race-enabled tests
+        if: inputs.race
+        run: go test -race ./...
+
+      - name: Run static analysis
+        run: go vet ./...
+
+      - name: Build packages and release binaries
+        run: |
+          go build ./...
+          make binaries

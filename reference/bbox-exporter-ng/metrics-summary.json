@@ -1,0 +1,50 @@
+{
+  "captured_at": "2026-12-22T13:28:32.294630296Z",
+  "up": true,
+  "device": {
+    "manufacturer": "Sagemcom",
+    "model": "F@st5688b",
+    "model_class": "F5688b-v2-osin",
+    "firmware": "25.1.22",
+    "api_version": "v1",
+    "hardware_revision": "2",
+    "serial_number": "127253328308492"
+  },
+  "device_status": 1,
+  "uptime_seconds": 11668331,
+  "wan": {
+    "received_bytes": 6397874972713,
+    "transmitted_bytes": 469803309757,
+    "received_bits_per_second": 33842000,
+    "transmitted_bits_per_second": 980000
+  },
+  "lan": {
+    "received_bytes": 2548405679397,
+    "transmitted_bytes": 29166660991026,
+    "received_bits_per_second": 973000,
+    "transmitted_bits_per_second": 34182000
+  },
+  "active_clients": 1,
+  "connected_devices": 1,
+  "wifi_clients": 0,
+  "cpu_usage_percent": null,
+  "cpu_time": {
+    "idle": 250211836,
+    "io": 199,
+    "irq": 429517,
+    "nice": 1118459,
+    "system": 12910796,
+    "total": 26218696,
+    "user": 11759924
+  },
+  "memory": {
+    "cached": 114512,
+    "committedas": 390856,
+    "free": 470588,
+    "total": 958672
+  },
+  "temperature": {
+    "main": 42414
+  },
+  "collect_errors_total": 0
+}

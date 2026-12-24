@@ -1,0 +1,1137 @@
+openapi: "3.1.0"
+info:
+  title: Bouygues Telecom Bbox Router API
+  version: "1.0.0"
+  summary: Reverse-engineered API contract consumed by bbox-exporter-ng
+  description: |
+    This document describes the subset of the router API currently requested
+    and decoded by bbox-exporter-ng. It is not an official Bouygues Telecom
+    specification. Response fields are based on the Sagemcom F@st5688b,
+    firmware 25.1.22 profile and may vary by model or firmware.
+
+    The exporter accepts a top-level object or an array of objects for GET
+    responses. When the response is an array, its current normalizer reads the
+    first record. Unlisted response properties are allowed and ignored.
+    Numeric fields are commonly returned as JSON numbers, numeric strings, or
+    booleans; consumers should not assume a single scalar representation.
+x-client-contract:
+  maxResponseBytes: 4194304
+  getResponsesMustBeValidJson: true
+  non2xxResponses: failed-operations
+servers:
+  - url: https://mabbox.bytel.fr/api/v1
+    description: Default Bbox API origin; use the local router hostname or IP as appropriate.
+tags:
+  - name: Authentication
+  - name: IPTV
+  - name: WAN
+  - name: LAN
+  - name: Device
+  - name: Services
+  - name: Wireless
+  - name: DNS
+x-session-authentication:
+  description: |
+    Call POST /login before the protected GET operations. The router returns
+    its session cookie using Set-Cookie; the cookie name is router-defined and
+    is not fixed by this client contract. bbox-exporter-ng stores and resends
+    the cookie automatically. On HTTP 401 or 403, it refreshes the session and
+    retries the affected request once.
+  loginPath: /login
+  protectedOperations: all-get-operations
+
+paths:
+  /login:
+    post:
+      tags: [Authentication]
+      operationId: login
+      summary: Create an authenticated router session
+      description: |
+        Submit the administrator password as form data. The exporter also
+        sends remember=1. A successful response must set the router's session
+        cookie; the response body is read but otherwise ignored.
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [password, remember]
+              properties:
+                password:
+                  type: string
+                  format: password
+                  writeOnly: true
+                remember:
+                  type: string
+                  const: "1"
+      responses:
+        "200":
+          description: Login succeeded. The router is expected to issue a session cookie.
+          headers:
+            Set-Cookie:
+              description: Router-issued session cookie; exact name and attributes are model-specific.
+              schema:
+                type: string
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        default:
+          $ref: "#/components/responses/UnexpectedStatus"
+
+  /iptv:
+    get:
+      tags: [IPTV]
+      operationId: getIptv
+      summary: Read IPTV channel information
+      description: |
+        The normalizer reads the first record's `iptv` array. A channel label
+        is chosen from `name`, `channel`, or `id`, in that order.
+      responses:
+        "200":
+          description: IPTV data.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IptvResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        default:
+          $ref: "#/components/responses/UnexpectedStatus"
+
+  /iptv/diags:
+    get:
+      tags: [IPTV]
+      operationId: getIptvDiagnostics
+      summary: Read IPTV and IGMP diagnostic state
+      description: Consumed fields are `igmp.enable`, `igmp.state`, `iptv.multicast.state`, and `iptv.platform.state`.
+      responses:
+        "200":
+          description: IPTV diagnostic data.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IptvDiagnosticsResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        default:
+          $ref: "#/components/responses/UnexpectedStatus"
+
+  /wan/ip:
+    get:
+      tags: [WAN]
+      operationId: getWanIp
+      summary: Read WAN connection state
+      description: Consumed fields are `wan.internet.state` and `wan.interface.state`.
+      responses:
+        "200":
+          description: WAN connection state.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WanIpResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        default:
+          $ref: "#/components/responses/UnexpectedStatus"
+
+  /wan/ip/stats:
+    get:
+      tags: [WAN]
+      operationId: getWanIpStats
+      summary: Read WAN interface statistics
+      description: |
+        Consumed paths are `wan.ip.stats.tx` and `wan.ip.stats.rx`. Each
+        direction may contain `bytes`, `packets`, `packetserrors`,
+        `packetsdiscards`, `occupation`, `bandwidth`, and `maxBandwidth`.
+        Bandwidth values are multiplied by 1000 by the exporter.
+      responses:
+        "200":
+          description: WAN interface statistics.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WanIpStatsResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        default:
+          $ref: "#/components/responses/UnexpectedStatus"
+
+  /wan/ftth/stats:
+    get:
+      tags: [WAN]
+      operationId: getWanFtthStats
+      summary: Read FTTH statistics and state
+      description: Consumed fields are `wan.ftth.mode` and `wan.ftth.state`.
+      responses:
+        "200":
+          description: FTTH statistics.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WanFtthStatsResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        default:
+          $ref: "#/components/responses/UnexpectedStatus"
+
+  /wan/diags:
+    get:
+      tags: [WAN]
+      operationId: getWanDiagnostics
+      summary: Read WAN diagnostic results
+      description: |
+        The response's `diags` object is treated as a map from diagnostic type
+        to an array of results. Result fields consumed are `protocol`, `min`,
+        `max`, `average`, `success`, `error`, and `tries`.
+      responses:
+        "200":
+          description: WAN diagnostics.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WanDiagnosticsResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        default:
+          $ref: "#/components/responses/UnexpectedStatus"
+
+  /lan/stats:
+    get:
+      tags: [LAN]
+      operationId: getLanStats
+      summary: Read LAN and switch-port statistics
+      description: |
+        Consumed paths are `lan.stats.tx` and `lan.stats.rx`, with
+        `bytes`, `packets`, `packetserrors`, and `packetsdiscards`. The optional
+        `lan.stats.port` array contains a port `index` and `tx`/`rx` statistics
+        with `bytes`, `packets`, and `bandwidth`; port bandwidth is multiplied
+        by 1000 by the exporter.
+      responses:
+        "200":
+          description: LAN statistics.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LanStatsResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        default:
+          $ref: "#/components/responses/UnexpectedStatus"
+
+  /device:
+    get:
+      tags: [Device]
+      operationId: getDevice
+      summary: Read device identity and status
+      description: |
+        Device metadata is read first from the `device` object. If a
+        manufacturer, model, model class, or firmware field is nested elsewhere
+        in the response, the exporter also searches the response recursively.
+        Recognized manufacturer fields include `manufacturer`,
+        `manufacturername`, `manufacturer_name`, and `manufacturerName`; model
+        and firmware fields accept lower-case, camel-case, and snake-case
+        spellings.
+        The Sagemcom FAST5688B profile also supports profile-specific aliases.
+        `using` is an open map of technology states.
+      responses:
+        "200":
+          description: Device identity and status.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeviceResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        default:
+          $ref: "#/components/responses/UnexpectedStatus"
+
+  /device/cpu:
+    get:
+      tags: [Device]
+      operationId: getDeviceCpu
+      summary: Read CPU, process, and temperature statistics
+      description: |
+        Consumed paths are `device.cpu.time`, `device.cpu.process`, and
+        `device.cpu.temperature`. Each is treated as an open map of numeric
+        values or numeric strings.
+      responses:
+        "200":
+          description: CPU, process, and temperature data.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeviceCpuResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        default:
+          $ref: "#/components/responses/UnexpectedStatus"
+
+  /device/mem:
+    get:
+      tags: [Device]
+      operationId: getDeviceMemory
+      summary: Read device memory statistics
+      description: The `device.mem` object is treated as an open map of numeric values or numeric strings.
+      responses:
+        "200":
+          description: Device memory data.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeviceMemoryResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        default:
+          $ref: "#/components/responses/UnexpectedStatus"
+
+  /services:
+    get:
+      tags: [Services]
+      operationId: getServices
+      summary: Read service status and enablement
+      description: |
+        The `services` tree is traversed recursively. For each nested object,
+        the exporter reads `status`, or `enable` when `status` is absent, and
+        constructs a service label from the nested property names.
+      responses:
+        "200":
+          description: Service status tree.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServicesResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        default:
+          $ref: "#/components/responses/UnexpectedStatus"
+
+  /hosts:
+    get:
+      tags: [LAN]
+      operationId: getHosts
+      summary: Read known hosts and per-host wireless data
+      description: |
+        The exporter reads `hosts.list`. Host fields consumed are `id`,
+        `hostname`, `macaddress`, `ipaddress`, `link`, `devicetype`, and
+        `active`. Wireless data may be in `wireless` or in `wirelessByBand`.
+      responses:
+        "200":
+          description: Known hosts.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HostsResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        default:
+          $ref: "#/components/responses/UnexpectedStatus"
+
+  /wireless:
+    get:
+      tags: [Wireless]
+      operationId: getWireless
+      summary: Read general wireless configuration
+      description: |
+        The exporter reads `wireless.radio`, `wireless.ssid`, and
+        `wireless.scheduler`. These structures may be nested by band or SSID;
+        recognized leaves include radio `enable`, `state`, `channel`,
+        `current_channel`, `current_bandwidth`; SSID `enable`, `hidden`, and
+        `wps.enable`/`wps.available`; and scheduler `enable`.
+      responses:
+        "200":
+          description: Wireless configuration.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WirelessResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        default:
+          $ref: "#/components/responses/UnexpectedStatus"
+
+  /wireless/24:
+    get:
+      tags: [Wireless]
+      operationId: getWireless24
+      summary: Read 2.4 GHz wireless configuration
+      description: Same response fields and behavior as `GET /wireless`, scoped to the 2.4 GHz band.
+      responses:
+        "200":
+          description: 2.4 GHz wireless configuration.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WirelessResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        default:
+          $ref: "#/components/responses/UnexpectedStatus"
+
+  /wireless/5:
+    get:
+      tags: [Wireless]
+      operationId: getWireless5
+      summary: Read 5 GHz wireless configuration
+      description: Same response fields and behavior as `GET /wireless`, scoped to the 5 GHz band.
+      responses:
+        "200":
+          description: 5 GHz wireless configuration.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WirelessResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        default:
+          $ref: "#/components/responses/UnexpectedStatus"
+
+  /wireless/6:
+    get:
+      tags: [Wireless]
+      operationId: getWireless6
+      summary: Read 6 GHz wireless configuration
+      description: Same response fields and behavior as `GET /wireless`, scoped to the 6 GHz band.
+      responses:
+        "200":
+          description: 6 GHz wireless configuration.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WirelessResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        default:
+          $ref: "#/components/responses/UnexpectedStatus"
+
+  /wireless/24/stats:
+    get:
+      tags: [Wireless]
+      operationId: getWireless24Stats
+      summary: Read 2.4 GHz wireless statistics
+      description: |
+        Consumed fields are `wireless.ssid.id` and
+        `wireless.ssid.stats.tx`/`rx`, each of which may contain `bytes`,
+        `packets`, `packetserrors`, and `packetsdiscards`.
+      responses:
+        "200":
+          description: 2.4 GHz wireless statistics.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WirelessStatsResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        default:
+          $ref: "#/components/responses/UnexpectedStatus"
+
+  /wireless/5/stats:
+    get:
+      tags: [Wireless]
+      operationId: getWireless5Stats
+      summary: Read 5 GHz wireless statistics
+      description: Same response fields and behavior as `GET /wireless/24/stats`, scoped to the 5 GHz band.
+      responses:
+        "200":
+          description: 5 GHz wireless statistics.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WirelessStatsResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        default:
+          $ref: "#/components/responses/UnexpectedStatus"
+
+  /wireless/6/stats:
+    get:
+      tags: [Wireless]
+      operationId: getWireless6Stats
+      summary: Read 6 GHz wireless statistics
+      description: Same response fields and behavior as `GET /wireless/24/stats`, scoped to the 6 GHz band.
+      responses:
+        "200":
+          description: 6 GHz wireless statistics.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WirelessStatsResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        default:
+          $ref: "#/components/responses/UnexpectedStatus"
+
+  /dns/stats:
+    get:
+      tags: [DNS]
+      operationId: getDnsStats
+      summary: Read DNS statistics
+      description: Consumed fields are `dns.nbqueries`, `dns.min`, `dns.max`, and `dns.avg`.
+      responses:
+        "200":
+          description: DNS statistics.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DnsStatsResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        default:
+          $ref: "#/components/responses/UnexpectedStatus"
+
+components:
+  schemas:
+    MetricValue:
+      description: |
+        A scalar that the current normalizer can interpret as a numeric or
+        string value. Numeric fields may be encoded as numbers, numeric
+        strings, or booleans.
+      oneOf:
+        - type: number
+        - type: string
+        - type: boolean
+
+    StringValue:
+      description: String-like value; the current normalizer also converts numeric and boolean scalars to strings for labels.
+      oneOf:
+        - type: string
+        - type: number
+        - type: boolean
+
+    IptvResponse:
+      oneOf:
+        - $ref: "#/components/schemas/IptvRecord"
+        - type: array
+          items:
+            $ref: "#/components/schemas/IptvRecord"
+    IptvRecord:
+      type: object
+      properties:
+        iptv:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                $ref: "#/components/schemas/StringValue"
+              channel:
+                $ref: "#/components/schemas/StringValue"
+              id:
+                $ref: "#/components/schemas/StringValue"
+            additionalProperties: true
+      additionalProperties: true
+
+    IptvDiagnosticsResponse:
+      oneOf:
+        - $ref: "#/components/schemas/IptvDiagnosticsRecord"
+        - type: array
+          items:
+            $ref: "#/components/schemas/IptvDiagnosticsRecord"
+    IptvDiagnosticsRecord:
+      type: object
+      properties:
+        igmp:
+          type: object
+          properties:
+            enable:
+              $ref: "#/components/schemas/MetricValue"
+            state:
+              $ref: "#/components/schemas/MetricValue"
+          additionalProperties: true
+        iptv:
+          type: object
+          properties:
+            multicast:
+              type: object
+              properties:
+                state:
+                  $ref: "#/components/schemas/StringValue"
+              additionalProperties: true
+            platform:
+              type: object
+              properties:
+                state:
+                  $ref: "#/components/schemas/StringValue"
+              additionalProperties: true
+          additionalProperties: true
+      additionalProperties: true
+
+    WanIpResponse:
+      oneOf:
+        - $ref: "#/components/schemas/WanIpRecord"
+        - type: array
+          items:
+            $ref: "#/components/schemas/WanIpRecord"
+    WanIpRecord:
+      type: object
+      properties:
+        wan:
+          type: object
+          properties:
+            internet:
+              type: object
+              properties:
+                state:
+                  $ref: "#/components/schemas/MetricValue"
+              additionalProperties: true
+            interface:
+              type: object
+              properties:
+                state:
+                  $ref: "#/components/schemas/MetricValue"
+              additionalProperties: true
+          additionalProperties: true
+      additionalProperties: true
+
+    WanIpStatsResponse:
+      oneOf:
+        - $ref: "#/components/schemas/WanIpStatsRecord"
+        - type: array
+          items:
+            $ref: "#/components/schemas/WanIpStatsRecord"
+    WanIpStatsRecord:
+      type: object
+      properties:
+        wan:
+          type: object
+          properties:
+            ip:
+              type: object
+              properties:
+                stats:
+                  $ref: "#/components/schemas/DirectionalStats"
+              additionalProperties: true
+          additionalProperties: true
+      additionalProperties: true
+
+    DirectionalStats:
+      type: object
+      properties:
+        tx:
+          $ref: "#/components/schemas/WanDirectionStats"
+        rx:
+          $ref: "#/components/schemas/WanDirectionStats"
+      additionalProperties: true
+    WanDirectionStats:
+      type: object
+      properties:
+        bytes:
+          $ref: "#/components/schemas/MetricValue"
+        packets:
+          $ref: "#/components/schemas/MetricValue"
+        packetserrors:
+          $ref: "#/components/schemas/MetricValue"
+        packetsdiscards:
+          $ref: "#/components/schemas/MetricValue"
+        occupation:
+          $ref: "#/components/schemas/MetricValue"
+        bandwidth:
+          $ref: "#/components/schemas/MetricValue"
+        maxBandwidth:
+          $ref: "#/components/schemas/MetricValue"
+      additionalProperties: true
+
+    WanFtthStatsResponse:
+      oneOf:
+        - $ref: "#/components/schemas/WanFtthStatsRecord"
+        - type: array
+          items:
+            $ref: "#/components/schemas/WanFtthStatsRecord"
+    WanFtthStatsRecord:
+      type: object
+      properties:
+        wan:
+          type: object
+          properties:
+            ftth:
+              type: object
+              properties:
+                mode:
+                  $ref: "#/components/schemas/StringValue"
+                state:
+                  $ref: "#/components/schemas/StringValue"
+              additionalProperties: true
+          additionalProperties: true
+      additionalProperties: true
+
+    WanDiagnosticsResponse:
+      oneOf:
+        - $ref: "#/components/schemas/WanDiagnosticsRecord"
+        - type: array
+          items:
+            $ref: "#/components/schemas/WanDiagnosticsRecord"
+    WanDiagnosticsRecord:
+      type: object
+      properties:
+        diags:
+          type: object
+          description: Map of diagnostic category names to result arrays.
+          additionalProperties:
+            type: array
+            items:
+              type: object
+              properties:
+                protocol:
+                  $ref: "#/components/schemas/StringValue"
+                min:
+                  $ref: "#/components/schemas/MetricValue"
+                max:
+                  $ref: "#/components/schemas/MetricValue"
+                average:
+                  $ref: "#/components/schemas/MetricValue"
+                success:
+                  $ref: "#/components/schemas/MetricValue"
+                error:
+                  $ref: "#/components/schemas/MetricValue"
+                tries:
+                  $ref: "#/components/schemas/MetricValue"
+              additionalProperties: true
+      additionalProperties: true
+
+    LanStatsResponse:
+      oneOf:
+        - $ref: "#/components/schemas/LanStatsRecord"
+        - type: array
+          items:
+            $ref: "#/components/schemas/LanStatsRecord"
+    LanStatsRecord:
+      type: object
+      properties:
+        lan:
+          type: object
+          properties:
+            stats:
+              type: object
+              properties:
+                tx:
+                  $ref: "#/components/schemas/LanDirectionStats"
+                rx:
+                  $ref: "#/components/schemas/LanDirectionStats"
+                port:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      index:
+                        $ref: "#/components/schemas/StringValue"
+                      tx:
+                        $ref: "#/components/schemas/LanPortDirectionStats"
+                      rx:
+                        $ref: "#/components/schemas/LanPortDirectionStats"
+                    additionalProperties: true
+              additionalProperties: true
+          additionalProperties: true
+      additionalProperties: true
+    LanDirectionStats:
+      type: object
+      properties:
+        bytes:
+          $ref: "#/components/schemas/MetricValue"
+        packets:
+          $ref: "#/components/schemas/MetricValue"
+        packetserrors:
+          $ref: "#/components/schemas/MetricValue"
+        packetsdiscards:
+          $ref: "#/components/schemas/MetricValue"
+      additionalProperties: true
+    LanPortDirectionStats:
+      type: object
+      properties:
+        bytes:
+          $ref: "#/components/schemas/MetricValue"
+        packets:
+          $ref: "#/components/schemas/MetricValue"
+        bandwidth:
+          $ref: "#/components/schemas/MetricValue"
+      additionalProperties: true
+
+    DeviceResponse:
+      oneOf:
+        - $ref: "#/components/schemas/DeviceRecord"
+        - type: array
+          items:
+            $ref: "#/components/schemas/DeviceRecord"
+    DeviceRecord:
+      type: object
+      properties:
+        device:
+          type: object
+          properties:
+            manufacturer:
+              description: >-
+                Not returned by F@st5688b firmware 25.1.22. The router web UI
+                infers it from modelname; the exporter uses the matched profile.
+              allOf:
+                - $ref: "#/components/schemas/StringValue"
+            manufacturername:
+              $ref: "#/components/schemas/StringValue"
+            manufacturer_name:
+              $ref: "#/components/schemas/StringValue"
+            manufacturerName:
+              $ref: "#/components/schemas/StringValue"
+            modelname:
+              $ref: "#/components/schemas/StringValue"
+            modelName:
+              $ref: "#/components/schemas/StringValue"
+            model_name:
+              $ref: "#/components/schemas/StringValue"
+            model:
+              $ref: "#/components/schemas/StringValue"
+            class:
+              $ref: "#/components/schemas/StringValue"
+            modelclass:
+              $ref: "#/components/schemas/StringValue"
+            modelClass:
+              $ref: "#/components/schemas/StringValue"
+            model_class:
+              $ref: "#/components/schemas/StringValue"
+            firmwareversion:
+              $ref: "#/components/schemas/StringValue"
+            firmware:
+              $ref: "#/components/schemas/StringValue"
+            firmwareVersion:
+              $ref: "#/components/schemas/StringValue"
+            firmware_version:
+              $ref: "#/components/schemas/StringValue"
+            softwareversion:
+              $ref: "#/components/schemas/StringValue"
+            softwareVersion:
+              $ref: "#/components/schemas/StringValue"
+            software_version:
+              $ref: "#/components/schemas/StringValue"
+            version:
+              $ref: "#/components/schemas/StringValue"
+            fwversion:
+              $ref: "#/components/schemas/StringValue"
+            fwVersion:
+              $ref: "#/components/schemas/StringValue"
+            main:
+              type: object
+              description: Firmware version source used by the exporter.
+              properties:
+                version:
+                  $ref: "#/components/schemas/StringValue"
+                date:
+                  $ref: "#/components/schemas/StringValue"
+              additionalProperties: true
+            running:
+              type: object
+              description: >-
+                Running firmware component, as observed on F@st5688b. The
+                exporter uses main.version as its firmware identity. Sibling
+                objects such as ldr1, ldr2, spl, and tpl report component
+                versions and do not override main.version.
+              properties:
+                version:
+                  $ref: "#/components/schemas/StringValue"
+                date:
+                  $ref: "#/components/schemas/StringValue"
+              additionalProperties: true
+            status:
+              $ref: "#/components/schemas/MetricValue"
+            numberofboots:
+              $ref: "#/components/schemas/MetricValue"
+            number_of_boots:
+              $ref: "#/components/schemas/MetricValue"
+            using:
+              type: object
+              additionalProperties:
+                $ref: "#/components/schemas/MetricValue"
+          additionalProperties: true
+      additionalProperties: true
+
+    DeviceCpuResponse:
+      oneOf:
+        - $ref: "#/components/schemas/DeviceCpuRecord"
+        - type: array
+          items:
+            $ref: "#/components/schemas/DeviceCpuRecord"
+    DeviceCpuRecord:
+      type: object
+      properties:
+        device:
+          type: object
+          properties:
+            cpu:
+              type: object
+              properties:
+                time:
+                  type: object
+                  additionalProperties:
+                    $ref: "#/components/schemas/MetricValue"
+                process:
+                  type: object
+                  additionalProperties:
+                    $ref: "#/components/schemas/MetricValue"
+                temperature:
+                  type: object
+                  additionalProperties:
+                    $ref: "#/components/schemas/MetricValue"
+              additionalProperties: true
+          additionalProperties: true
+      additionalProperties: true
+
+    DeviceMemoryResponse:
+      oneOf:
+        - $ref: "#/components/schemas/DeviceMemoryRecord"
+        - type: array
+          items:
+            $ref: "#/components/schemas/DeviceMemoryRecord"
+    DeviceMemoryRecord:
+      type: object
+      properties:
+        device:
+          type: object
+          properties:
+            mem:
+              type: object
+              additionalProperties:
+                $ref: "#/components/schemas/MetricValue"
+          additionalProperties: true
+      additionalProperties: true
+
+    ServicesResponse:
+      oneOf:
+        - $ref: "#/components/schemas/ServicesRecord"
+        - type: array
+          items:
+            $ref: "#/components/schemas/ServicesRecord"
+    ServicesRecord:
+      type: object
+      properties:
+        services:
+          $ref: "#/components/schemas/ServiceNode"
+      additionalProperties: true
+    ServiceNode:
+      type: object
+      description: Nested service status tree. Each node may expose status or enable; nested objects are traversed recursively.
+      properties:
+        status:
+          $ref: "#/components/schemas/MetricValue"
+        enable:
+          $ref: "#/components/schemas/MetricValue"
+      additionalProperties: true
+
+    HostsResponse:
+      oneOf:
+        - $ref: "#/components/schemas/HostsRecord"
+        - type: array
+          items:
+            $ref: "#/components/schemas/HostsRecord"
+    HostsRecord:
+      type: object
+      properties:
+        hosts:
+          type: object
+          properties:
+            list:
+              type: array
+              items:
+                $ref: "#/components/schemas/Host"
+          additionalProperties: true
+      additionalProperties: true
+    Host:
+      type: object
+      properties:
+        id:
+          $ref: "#/components/schemas/StringValue"
+        hostname:
+          $ref: "#/components/schemas/StringValue"
+        macaddress:
+          $ref: "#/components/schemas/StringValue"
+        ipaddress:
+          $ref: "#/components/schemas/StringValue"
+        link:
+          $ref: "#/components/schemas/StringValue"
+        devicetype:
+          $ref: "#/components/schemas/StringValue"
+        active:
+          $ref: "#/components/schemas/MetricValue"
+        wireless:
+          $ref: "#/components/schemas/HostWireless"
+        wirelessByBand:
+          type: array
+          items:
+            $ref: "#/components/schemas/HostWireless"
+      additionalProperties: true
+    HostWireless:
+      type: object
+      properties:
+        band:
+          $ref: "#/components/schemas/StringValue"
+        txUsage:
+          $ref: "#/components/schemas/MetricValue"
+        rxUsage:
+          $ref: "#/components/schemas/MetricValue"
+        estimatedRate:
+          $ref: "#/components/schemas/MetricValue"
+        rssi0:
+          $ref: "#/components/schemas/MetricValue"
+        mcs:
+          $ref: "#/components/schemas/MetricValue"
+        rate:
+          $ref: "#/components/schemas/MetricValue"
+      additionalProperties: true
+
+    WirelessResponse:
+      oneOf:
+        - $ref: "#/components/schemas/WirelessRecord"
+        - type: array
+          items:
+            $ref: "#/components/schemas/WirelessRecord"
+    WirelessRecord:
+      type: object
+      properties:
+        wireless:
+          type: object
+          properties:
+            radio:
+              $ref: "#/components/schemas/WirelessTree"
+            ssid:
+              $ref: "#/components/schemas/WirelessTree"
+            scheduler:
+              $ref: "#/components/schemas/WirelessTree"
+          additionalProperties: true
+      additionalProperties: true
+    WirelessTree:
+      type: object
+      description: Nested band/SSID configuration; exact nesting varies by firmware.
+      properties:
+        enable:
+          $ref: "#/components/schemas/MetricValue"
+        state:
+          $ref: "#/components/schemas/MetricValue"
+        channel:
+          $ref: "#/components/schemas/MetricValue"
+        current_channel:
+          $ref: "#/components/schemas/MetricValue"
+        current_bandwidth:
+          $ref: "#/components/schemas/MetricValue"
+        hidden:
+          $ref: "#/components/schemas/MetricValue"
+        wps:
+          type: object
+          properties:
+            enable:
+              $ref: "#/components/schemas/MetricValue"
+            available:
+              $ref: "#/components/schemas/MetricValue"
+          additionalProperties: true
+      additionalProperties: true
+
+    WirelessStatsResponse:
+      oneOf:
+        - $ref: "#/components/schemas/WirelessStatsRecord"
+        - type: array
+          items:
+            $ref: "#/components/schemas/WirelessStatsRecord"
+    WirelessStatsRecord:
+      type: object
+      properties:
+        wireless:
+          type: object
+          properties:
+            ssid:
+              type: object
+              properties:
+                id:
+                  $ref: "#/components/schemas/StringValue"
+                stats:
+                  $ref: "#/components/schemas/WirelessDirectionalStats"
+              additionalProperties: true
+          additionalProperties: true
+      additionalProperties: true
+    WirelessDirectionalStats:
+      type: object
+      properties:
+        tx:
+          $ref: "#/components/schemas/WirelessDirectionStats"
+        rx:
+          $ref: "#/components/schemas/WirelessDirectionStats"
+      additionalProperties: true
+    WirelessDirectionStats:
+      type: object
+      properties:
+        bytes:
+          $ref: "#/components/schemas/MetricValue"
+        packets:
+          $ref: "#/components/schemas/MetricValue"
+        packetserrors:
+          $ref: "#/components/schemas/MetricValue"
+        packetsdiscards:
+          $ref: "#/components/schemas/MetricValue"
+      additionalProperties: true
+
+    DnsStatsResponse:
+      oneOf:
+        - $ref: "#/components/schemas/DnsStatsRecord"
+        - type: array
+          items:
+            $ref: "#/components/schemas/DnsStatsRecord"
+    DnsStatsRecord:
+      type: object
+      properties:
+        dns:
+          type: object
+          properties:
+            nbqueries:
+              $ref: "#/components/schemas/MetricValue"
+            min:
+              $ref: "#/components/schemas/MetricValue"
+            max:
+              $ref: "#/components/schemas/MetricValue"
+            avg:
+              $ref: "#/components/schemas/MetricValue"
+          additionalProperties: true
+      additionalProperties: true
+
+  responses:
+    Unauthorized:
+      description: Authentication is missing, invalid, or expired. For GET requests, the client refreshes the session and retries once.
+    Forbidden:
+      description: The router refused the authenticated request.
+    UnexpectedStatus:
+      description: |
+        Any non-2xx response not otherwise listed. The current client treats it
+        as a failed operation. JSON response bodies are not guaranteed.

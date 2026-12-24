@@ -1,0 +1,12 @@
+[
+  {
+    "device": {
+      "mem": {
+        "total": 958672,
+        "free": 469236,
+        "cached": 114584,
+        "committedas": 391408
+      }
+    }
+  }
+]

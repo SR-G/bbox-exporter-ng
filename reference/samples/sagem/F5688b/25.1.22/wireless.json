@@ -1,0 +1,415 @@
+[
+  {
+    "wireless": {
+      "extended_character_ssid": "extended",
+      "status": "Configured",
+      "driverbusy": 0,
+      "unified": 1,
+      "isDefault24": 1,
+      "isDefault5": 1,
+      "unified_available": 1,
+      "new_config_unified": 1,
+      "radio": {
+        "24": {
+          "enable": 0,
+          "standard": "11ax",
+          "state": 1,
+          "channel": 0,
+          "current_channel": 0,
+          "current_bandwidth": 0,
+          "htbw": 0
+        },
+        "5": {
+          "enable": 0,
+          "standard": "11ax",
+          "state": 1,
+          "channel": 0,
+          "current_channel": 0,
+          "current_bandwidth": 0,
+          "dfs": 1,
+          "htbw": 0,
+          "greenap": 0,
+          "ecoMode": {
+            "enable": 1,
+            "state": "Idle",
+            "version": 1
+          }
+        },
+        "6": {
+          "enable": 0,
+          "standard": "11ax",
+          "state": 1,
+          "channel": 0,
+          "current_channel": 0,
+          "current_bandwidth": 0,
+          "htbw": 0,
+          "ecoMode": {
+            "enable": 1,
+            "state": "Idle",
+            "version": 2
+          }
+        },
+        "guest": {
+          "enable": 0
+        }
+      },
+      "scheduler": {
+        "now": "2026-12-22T10:05:55+0100",
+        "enable": 0
+      },
+      "ssid": {
+        "24": {
+          "id": "Bbox-598BE749",
+          "enable": 1,
+          "hidden": 0,
+          "bssid": "92:22:49:74:AD:0B",
+          "wmmenable": 1,
+          "wps": {
+            "enable": 1,
+            "available": 1,
+            "status": ""
+          },
+          "security": {
+            "specialchar": 0,
+            "isdefault": 1,
+            "protocol": "WPA2",
+            "encryption": "AES",
+            "passphrase": "VhjxD23dn9V6Rqg36A"
+          }
+        },
+        "5": {
+          "id": "Bbox-598BE749",
+          "enable": 1,
+          "hidden": 0,
+          "bssid": "6A:22:49:74:AD:0D",
+          "wmmenable": 1,
+          "wps": {
+            "enable": 1,
+            "available": 1,
+            "status": ""
+          },
+          "security": {
+            "specialchar": 0,
+            "isdefault": 1,
+            "protocol": "WPA2",
+            "encryption": "AES",
+            "passphrase": "VhjxD23dn9V6Rqg36A"
+          }
+        },
+        "6": {
+          "id": "Bbox-598BE749",
+          "enable": 1,
+          "hidden": 0,
+          "bssid": "A4:22:49:74:AD:0C",
+          "wmmenable": 1,
+          "wps": {
+            "enable": 1,
+            "available": 0,
+            "status": ""
+          },
+          "security": {
+            "specialchar": 0,
+            "isdefault": 1,
+            "protocol": "WPA3",
+            "encryption": "AES",
+            "passphrase": "VhjxD23dn9V6Rqg36A"
+          }
+        },
+        "guest": {
+          "id": "Bbox-598BE749-Invite",
+          "enable": 0,
+          "hidden": 0,
+          "bssid": "92:22:49:74:AD:08",
+          "security": {
+            "specialchar": 0,
+            "isdefault": 1,
+            "protocol": "WPA2",
+            "encryption": "AES",
+            "passphrase": "SLU3hpWXa7tehdbsfe"
+          },
+          "notification": {
+            "dayInSeconds": 86400,
+            "countdown": 30
+          }
+        },
+        "compatibility": {
+          "id": "Bbox-598BE749-Legacy",
+          "enable": 0,
+          "hidden": 0,
+          "bssid": "92:22:49:74:AD:09",
+          "security": {
+            "specialchar": 0,
+            "isdefault": 1,
+            "protocol": "WPA+WPA2",
+            "encryption": "Auto",
+            "passphrase": "VhjxD23dn9V6Rqg36A"
+          },
+          "notification": {
+            "dayInSeconds": 86400,
+            "countdown": 30
+          }
+        }
+      },
+      "capabilities": {
+        "5": [
+          {
+            "channel": 36,
+            "ht": {
+              "20": "36",
+              "40": "36 / 40",
+              "80": "36 / 48",
+              "160": "36 / 64"
+            },
+            "nodfs": true,
+            "cactime": 0,
+            "cactime40": 0
+          },
+          {
+            "channel": 40,
+            "ht": {
+              "20": "40"
+            },
+            "nodfs": true,
+            "cactime": 0,
+            "cactime40": 0
+          },
+          {
+            "channel": 44,
+            "ht": {
+              "20": "44",
+              "40": "44 / 48"
+            },
+            "nodfs": true,
+            "cactime": 0,
+            "cactime40": 0
+          },
+          {
+            "channel": 48,
+            "ht": {
+              "20": "48"
+            },
+            "nodfs": true,
+            "cactime": 0,
+            "cactime40": 0
+          },
+          {
+            "channel": 52,
+            "ht": {
+              "20": "52",
+              "40": "52 / 56",
+              "80": "52 / 64"
+            },
+            "nodfs": false,
+            "cactime": 1,
+            "cactime40": 1,
+            "cactime80": 1
+          },
+          {
+            "channel": 56,
+            "ht": {
+              "20": "56"
+            },
+            "nodfs": false,
+            "cactime": 1,
+            "cactime40": 1
+          },
+          {
+            "channel": 60,
+            "ht": {
+              "20": "60",
+              "40": "60 / 64"
+            },
+            "nodfs": false,
+            "cactime": 1,
+            "cactime40": 1
+          },
+          {
+            "channel": 64,
+            "ht": {
+              "20": "64"
+            },
+            "nodfs": false,
+            "cactime": 1,
+            "cactime40": 1
+          },
+          {
+            "channel": 100,
+            "ht": {
+              "20": "100",
+              "40": "100 / 104",
+              "80": "100 / 112",
+              "160": "100 / 128"
+            },
+            "nodfs": false,
+            "cactime": 1,
+            "cactime40": 1,
+            "cactime80": 1,
+            "cactime160": 10
+          },
+          {
+            "channel": 104,
+            "ht": {
+              "20": "104"
+            },
+            "nodfs": false,
+            "cactime": 1,
+            "cactime40": 1
+          },
+          {
+            "channel": 108,
+            "ht": {
+              "20": "108",
+              "40": "108 / 112"
+            },
+            "nodfs": false,
+            "cactime": 1,
+            "cactime40": 1
+          },
+          {
+            "channel": 112,
+            "ht": {
+              "20": "112"
+            },
+            "nodfs": false,
+            "cactime": 1,
+            "cactime40": 1
+          },
+          {
+            "channel": 116,
+            "ht": {
+              "20": "116",
+              "40": "116 / 120",
+              "80": "116 / 128"
+            },
+            "nodfs": false,
+            "cactime": 1,
+            "cactime40": 1,
+            "cactime80": 10
+          },
+          {
+            "channel": 120,
+            "ht": {
+              "20": "120"
+            },
+            "nodfs": false,
+            "cactime": 1,
+            "cactime40": 1
+          },
+          {
+            "channel": 124,
+            "ht": {
+              "20": "124",
+              "40": "124/ 128"
+            },
+            "nodfs": false,
+            "cactime": 1,
+            "cactime40": 1
+          },
+          {
+            "channel": 128,
+            "ht": {
+              "20": "128"
+            },
+            "nodfs": false,
+            "cactime": 1,
+            "cactime40": 1
+          },
+          {
+            "channel": 132,
+            "ht": {
+              "20": "132",
+              "40": "132 / 136"
+            },
+            "nodfs": false,
+            "cactime": 1,
+            "cactime40": 1
+          },
+          {
+            "channel": 136,
+            "ht": {
+              "20": "136"
+            },
+            "nodfs": false,
+            "cactime": 1,
+            "cactime40": 1
+          },
+          {
+            "channel": 140,
+            "ht": {
+              "20": "140"
+            },
+            "nodfs": false,
+            "cactime": 1,
+            "cactime40": 1
+          }
+        ],
+        "6": [
+          {
+            "channel": "5",
+            "ht": {
+              "160": "5"
+            }
+          },
+          {
+            "channel": "21",
+            "ht": {
+              "160": ""
+            }
+          },
+          {
+            "channel": "37",
+            "ht": {
+              "160": "37"
+            }
+          },
+          {
+            "channel": "53",
+            "ht": {
+              "160": ""
+            }
+          },
+          {
+            "channel": "69",
+            "ht": {
+              "160": "69"
+            }
+          },
+          {
+            "channel": "85",
+            "ht": {
+              "160": ""
+            }
+          }
+        ]
+      },
+      "standard": {
+        "24": [
+          {
+            "key": "11bgn",
+            "value": "Wi-Fi 4"
+          },
+          {
+            "key": "11ax",
+            "value": "Wi-Fi 6"
+          }
+        ],
+        "5": [
+          {
+            "key": "11ac",
+            "value": "Wi-Fi 5"
+          },
+          {
+            "key": "11ax",
+            "value": "Wi-Fi 6"
+          }
+        ],
+        "6": [
+          {
+            "key": "11ax",
+            "value": "Wi-Fi 6E"
+          }
+        ]
+      }
+    }
+  }
+]

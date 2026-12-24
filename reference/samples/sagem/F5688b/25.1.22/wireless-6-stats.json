@@ -1,0 +1,23 @@
+[
+  {
+    "wireless": {
+      "ssid": {
+        "id": 6,
+        "stats": {
+          "rx": {
+            "packets": 0,
+            "bytes": 0,
+            "packetserrors": 0,
+            "packetsdiscards": 0
+          },
+          "tx": {
+            "packets": 0,
+            "bytes": 0,
+            "packetserrors": 0,
+            "packetsdiscards": 0
+          }
+        }
+      }
+    }
+  }
+]
