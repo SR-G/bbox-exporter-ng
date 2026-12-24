@@ -103,7 +103,7 @@ The polling interval and idle timeout are configurable, defaulting to 60 seconds
 
 ## Reference data
 
-The examples of real responses are under [samples/](references/samples/).
+The examples of real responses are under [samples/](reference/samples/).
 
 The command to manually investigate router's endpoints are : 
 
