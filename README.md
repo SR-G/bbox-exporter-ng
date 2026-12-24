@@ -178,19 +178,6 @@ docker compose down
 
 The `Makefile` also provides development and container targets. Run `make help` to list them.
 
-## Local development
-
-Use the Go toolchain declared in `go.mod`:
-
-```sh
-make build
-make binaries
-make test
-make vet
-make generate
-```
-
-Run `bbox-exporter-ng --help` to see CLI flags. `--print-config` prints the resolved configuration with secret values redacted.
 
 ## Configuration reference
 
@@ -251,3 +238,32 @@ OPTIONS:
         --print-config                                 Print the resolved configuration as JSON
 ```
 <!-- weavehelp:end -->
+
+
+## Developement
+
+### Local development
+
+Use the Go toolchain declared in `go.mod`:
+
+```sh
+make build
+make binaries
+make test
+make vet
+make generate
+```
+
+Run `bbox-exporter-ng --help` to see CLI flags. `--print-config` prints the resolved configuration with secret values redacted.
+
+### Release
+
+Pushing a `v`-prefixed tag triggers the release workflow:
+
+```bash
+VERSION="0.0.1"
+git switch master
+git pull --ff-only origin master
+git tag -a "v${VERSION}" -m "Release v${VERSION}"
+git push origin "v${VERSION}"
+```
