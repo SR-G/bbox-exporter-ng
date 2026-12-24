@@ -195,23 +195,23 @@ Run `bbox-exporter-ng --help` to see CLI flags. `--print-config` prints the reso
 ## Configuration reference
 
 <!-- weavedoc:start -->
-| Long                     | Env                                  | Default                   | Behavior | Description                                                                                                   |
-| ------------------------ | ------------------------------------ | ------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
-| `--box-url`              | `BBOX_EXPORTER_BOX_URL`              | `https://mabbox.bytel.fr` | -        | Base URL of the Bbox API.                                                                                     |
-| `--box-password`         | `BBOX_EXPORTER_BOX_PASSWORD`         | -                         | secret   | Administrator password for the Bbox.                                                                          |
-| `--address-override`     | `BBOX_EXPORTER_ADDRESS_OVERRIDE`     | -                         | -        | Force connections to the Bbox hostname to use this IP address without DNS lookup. Overrides fallback address. |
-| `--fallback-address`     | `BBOX_EXPORTER_FALLBACK_ADDRESS`     | `192.168.1.254`           | -        | Use this IP only when the Bbox hostname cannot be resolved at startup. Empty disables fallback.               |
-| `--tls-insecure`         | `BBOX_EXPORTER_TLS_INSECURE`         | `false`                   | -        | Skip certificate verification for the outbound Bbox connection.                                               |
-| `--profile`              | `BBOX_EXPORTER_PROFILE`              | -                         | -        | Optional explicit Bbox model profile ID.                                                                      |
-| `--metrics-address`      | `BBOX_EXPORTER_METRICS_ADDRESS`      | `0.0.0.0:9100`            | -        | HTTP listener address.                                                                                        |
-| `--metrics-path`         | `BBOX_EXPORTER_METRICS_PATH`         | `/metrics`                | -        | Prometheus endpoint path.                                                                                     |
-| `--json-path`            | `BBOX_EXPORTER_JSON_PATH`            | `/json`                   | -        | JSON snapshot endpoint path.                                                                                  |
-| `--auth-token`           | `BBOX_EXPORTER_AUTH_TOKEN`           | -                         | secret   | Bearer token for HTTP endpoints. Empty disables authentication.                                               |
-| `--scrape-timeout`       | `BBOX_EXPORTER_SCRAPE_TIMEOUT`       | `60s`                     | -        | Timeout for one router capture.                                                                               |
-| `--poll-interval`        | `BBOX_EXPORTER_POLL_INTERVAL`        | `60s`                     | -        | Periodic router capture interval.                                                                             |
-| `--idle-timeout`         | `BBOX_EXPORTER_IDLE_TIMEOUT`         | `5m`                      | -        | Pause polling after this much endpoint inactivity.                                                            |
-| `--demand-driven`        | `BBOX_EXPORTER_DEMAND_DRIVEN`        | `true`                    | -        | Only poll while a metrics endpoint is recently requested.                                                     |
-| `--endpoint-concurrency` | `BBOX_EXPORTER_ENDPOINT_CONCURRENCY` | `2`                       | -        | Maximum concurrent Bbox API endpoint requests.                                                                |
+| Long | Env | Default | Behavior | Description |
+| --- | --- | --- | --- | --- |
+| `--box-url` | `BBOX_EXPORTER_BOX_URL` | `https://mabbox.bytel.fr` | - | Base URL of the Bbox API. |
+| `--box-password` | `BBOX_EXPORTER_BOX_PASSWORD` | - | secret | Administrator password for the Bbox. |
+| `--address-override` | `BBOX_EXPORTER_ADDRESS_OVERRIDE` | - | - | Force connections to the Bbox hostname to use this IP address without DNS lookup. Overrides fallback address. |
+| `--fallback-address` | `BBOX_EXPORTER_FALLBACK_ADDRESS` | `192.168.1.254` | - | Use this IP only when the Bbox hostname cannot be resolved at startup. Empty disables fallback. |
+| `--tls-insecure` | `BBOX_EXPORTER_TLS_INSECURE` | `false` | - | Skip certificate verification for the outbound Bbox connection. |
+| `--profile` | `BBOX_EXPORTER_PROFILE` | - | - | Optional explicit Bbox model profile ID. |
+| `--metrics-address` | `BBOX_EXPORTER_METRICS_ADDRESS` | `0.0.0.0:9100` | - | HTTP listener address. |
+| `--metrics-path` | `BBOX_EXPORTER_METRICS_PATH` | `/metrics` | - | Prometheus endpoint path. |
+| `--json-path` | `BBOX_EXPORTER_JSON_PATH` | `/json` | - | JSON snapshot endpoint path. |
+| `--auth-token` | `BBOX_EXPORTER_AUTH_TOKEN` | - | secret | Bearer token for HTTP endpoints. Empty disables authentication. |
+| `--scrape-timeout` | `BBOX_EXPORTER_SCRAPE_TIMEOUT` | `60s` | - | Timeout for one router capture. |
+| `--poll-interval` | `BBOX_EXPORTER_POLL_INTERVAL` | `60s` | - | Periodic router capture interval. |
+| `--idle-timeout` | `BBOX_EXPORTER_IDLE_TIMEOUT` | `5m` | - | Pause polling after this much endpoint inactivity. |
+| `--demand-driven` | `BBOX_EXPORTER_DEMAND_DRIVEN` | `true` | - | Only poll while a metrics endpoint is recently requested. |
+| `--endpoint-concurrency` | `BBOX_EXPORTER_ENDPOINT_CONCURRENCY` | `2` | - | Maximum concurrent requests against the BBOX Router endpoints. |
 <!-- weavedoc:end -->
 
 ## CLI help reference
@@ -226,7 +226,7 @@ USAGE:
 OPTIONS:
     COLLECTION:
         --demand-driven                                Only poll while a metrics endpoint is recently requested. [env: BBOX_EXPORTER_DEMAND_DRIVEN] [default: true]
-        --endpoint-concurrency <ENDPOINT_CONCURRENCY>  Maximum concurrent Bbox API endpoint requests. [env: BBOX_EXPORTER_ENDPOINT_CONCURRENCY] [default: 2]
+        --endpoint-concurrency <ENDPOINT_CONCURRENCY>  Maximum concurrent requests against the BBOX Router endpoints. [env: BBOX_EXPORTER_ENDPOINT_CONCURRENCY] [default: 2]
         --idle-timeout <IDLE_TIMEOUT>                  Pause polling after this much endpoint inactivity. [env: BBOX_EXPORTER_IDLE_TIMEOUT] [default: 5m]
         --poll-interval <POLL_INTERVAL>                Periodic router capture interval. [env: BBOX_EXPORTER_POLL_INTERVAL] [default: 60s]
         --scrape-timeout <SCRAPE_TIMEOUT>              Timeout for one router capture. [env: BBOX_EXPORTER_SCRAPE_TIMEOUT] [default: 60s]
