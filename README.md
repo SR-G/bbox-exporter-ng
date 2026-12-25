@@ -398,7 +398,7 @@ Run `bbox-exporter-ng --help` to see CLI flags. `--print-config` prints the reso
 Pushing a `v`-prefixed tag triggers the release workflow:
 
 ```bash
-VERSION="0.0.1"
+VERSION="0.0.2"
 git switch master
 git pull --ff-only origin master
 git tag -a "v${VERSION}" -m "Release v${VERSION}"
