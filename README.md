@@ -85,11 +85,11 @@ Import [`grafana/dashboard.json`](grafana/dashboard.json) into Grafana and selec
 
 The `bbox_device_info` labels include the API path version (`v1`), firmware from `device.main.version`, `hardware_revision`, and `serial_number`. Device uptime is exposed as the `bbox_device_uptime_seconds` gauge, and boot count as `bbox_device_number_of_boots`.
 
-![Screenshot 1](grafana-dashboard-screenshot-01.png)
+![Screenshot 1](screenshot-grafana-dashboard-01.png)
 
-![Screenshot 2](grafana-dashboard-screenshot-02.png)
+![Screenshot 2](screenshot-grafana-dashboard-02.png)
 
-![Screenshot 3](grafana-dashboard-screenshot-03.png)
+![Screenshot 3](screenshot-grafana-dashboard-03.png)
 
 
 ## Router polling
@@ -126,6 +126,115 @@ To remove the device permanently, first stop the publisher, then publish an empt
 mosquitto_pub -h 192.168.8.140 -p 1883 -r -n -t homeassistant/device/bbox/config
 ```
 
+
+Example of HomeAssistant message : 
+
+- Topic: `homeassistant/device/bbox/config``
+- Content : 
+```json
+{
+  "availability_topic": "bbox/bbox/availability",
+  "components": {
+    "active_clients": {
+      "expire_after": 360,
+      "name": "Active clients",
+      "platform": "sensor",
+      "state_class": "measurement",
+      "unique_id": "bbox_active_clients",
+      "value_template": "{{ value_json.active_clients }}"
+    },
+    "capture_health": {
+      "entity_category": "diagnostic",
+      "expire_after": 360,
+      "name": "Collection healthy",
+      "platform": "binary_sensor",
+      "unique_id": "bbox_capture_health",
+      "value_template": "{{ 'ON' if value_json.up else 'OFF' }}"
+    },
+    "cpu_usage": {
+      "expire_after": 360,
+      "name": "CPU usage",
+      "platform": "sensor",
+      "state_class": "measurement",
+      "unique_id": "bbox_cpu_usage",
+      "unit_of_measurement": "%",
+      "value_template": "{{ value_json.cpu_usage_percent }}"
+    },
+    "last_capture": {
+      "device_class": "timestamp",
+      "expire_after": 360,
+      "name": "Last capture",
+      "platform": "sensor",
+      "unique_id": "bbox_last_capture",
+      "value_template": "{{ value_json.captured_at }}"
+    },
+    "temperature": {
+      "device_class": "temperature",
+      "expire_after": 360,
+      "name": "Temperature",
+      "platform": "sensor",
+      "state_class": "measurement",
+      "unique_id": "bbox_temperature",
+      "unit_of_measurement": "°C",
+      "value_template": "{{ value_json.main_temperature_celsius }}"
+    },
+    "uptime": {
+      "device_class": "duration",
+      "expire_after": 360,
+      "name": "Uptime",
+      "platform": "sensor",
+      "state_class": "measurement",
+      "unique_id": "bbox_uptime",
+      "unit_of_measurement": "s",
+      "value_template": "{{ value_json.uptime_seconds }}"
+    },
+    "wan_download": {
+      "device_class": "data_rate",
+      "expire_after": 360,
+      "name": "WAN download",
+      "platform": "sensor",
+      "state_class": "measurement",
+      "unique_id": "bbox_wan_download",
+      "unit_of_measurement": "bit/s",
+      "value_template": "{{ value_json.wan_received_bits_per_second }}"
+    },
+    "wan_upload": {
+      "device_class": "data_rate",
+      "expire_after": 360,
+      "name": "WAN upload",
+      "platform": "sensor",
+      "state_class": "measurement",
+      "unique_id": "bbox_wan_upload",
+      "unit_of_measurement": "bit/s",
+      "value_template": "{{ value_json.wan_transmitted_bits_per_second }}"
+    },
+    "wifi_clients": {
+      "expire_after": 360,
+      "name": "Wi-Fi clients",
+      "platform": "sensor",
+      "state_class": "measurement",
+      "unique_id": "bbox_wifi_clients",
+      "value_template": "{{ value_json.wifi_clients }}"
+    }
+  },
+  "device": {
+    "identifiers": [
+      "bbox"
+    ],
+    "manufacturer": "Sagemcom",
+    "model": "F@st5688b",
+    "name": "Bbox",
+    "sw_version": "25.1.22"
+  },
+  "origin": {
+    "name": "bbox-exporter-ng",
+    "sw_version": "v0.0.1"
+  },
+  "state_topic": "bbox/bbox/state"
+}
+```
+- Under HomeAssistant, it's then found under MQTT : 
+  ![](screenshot-home-assistant-mqtt.png)
 
 ## Reference data
 
@@ -196,29 +305,29 @@ The `Makefile` also provides development and container targets. Run `make help` 
 ## Configuration reference
 
 <!-- weavedoc:start -->
-| Long | Env | Default | Behavior | Description |
-| --- | --- | --- | --- | --- |
-| `--box-url` | `BBOX_EXPORTER_BOX_URL` | `https://mabbox.bytel.fr` | - | Base URL of the Bbox API. |
-| `--box-password` | `BBOX_EXPORTER_BOX_PASSWORD` | - | secret | Administrator password for the Bbox. |
-| `--address-override` | `BBOX_EXPORTER_ADDRESS_OVERRIDE` | - | - | Force connections to the Bbox hostname to use this IP address without DNS lookup. Overrides fallback address. |
-| `--fallback-address` | `BBOX_EXPORTER_FALLBACK_ADDRESS` | `192.168.1.254` | - | Use this IP only when the Bbox hostname cannot be resolved at startup. Empty disables fallback. |
-| `--tls-insecure` | `BBOX_EXPORTER_TLS_INSECURE` | `false` | - | Skip certificate verification for the outbound Bbox connection. |
-| `--profile` | `BBOX_EXPORTER_PROFILE` | - | - | Optional explicit Bbox model profile ID. |
-| `--metrics-address` | `BBOX_EXPORTER_METRICS_ADDRESS` | `0.0.0.0:9100` | - | HTTP listener address. |
-| `--metrics-path` | `BBOX_EXPORTER_METRICS_PATH` | `/metrics` | - | Prometheus endpoint path. |
-| `--json-path` | `BBOX_EXPORTER_JSON_PATH` | `/json` | - | JSON snapshot endpoint path. |
-| `--auth-token` | `BBOX_EXPORTER_AUTH_TOKEN` | - | secret | Bearer token for HTTP endpoints. Empty disables authentication. |
-| `--scrape-timeout` | `BBOX_EXPORTER_SCRAPE_TIMEOUT` | `60s` | - | Timeout for one router capture. |
-| `--poll-interval` | `BBOX_EXPORTER_POLL_INTERVAL` | `60s` | - | Periodic router capture interval. |
-| `--idle-timeout` | `BBOX_EXPORTER_IDLE_TIMEOUT` | `5m` | - | Pause polling after this much endpoint inactivity. |
-| `--demand-driven` | `BBOX_EXPORTER_DEMAND_DRIVEN` | `true` | - | Only poll while a metrics endpoint is recently requested. |
-| `--endpoint-concurrency` | `BBOX_EXPORTER_ENDPOINT_CONCURRENCY` | `2` | - | Maximum concurrent requests against the BBOX Router endpoints. |
-| `--mqtt-enabled` | `BBOX_EXPORTER_MQTT_ENABLED` | `false` | - | Publish Home Assistant MQTT discovery and sensor states. |
-| `--mqtt-broker` | `BBOX_EXPORTER_MQTT_BROKER` | `tcp://localhost:1883` | - | MQTT broker URL using tcp or ssl. |
-| `--mqtt-username` | `BBOX_EXPORTER_MQTT_USERNAME` | - | - | MQTT broker username. |
-| `--mqtt-password` | `BBOX_EXPORTER_MQTT_PASSWORD` | - | secret | MQTT broker password. |
-| `--mqtt-device-id` | `BBOX_EXPORTER_MQTT_DEVICE_ID` | `bbox` | - | Stable unique identifier for this Bbox on the MQTT broker. |
-| `--mqtt-discovery-prefix` | `BBOX_EXPORTER_MQTT_DISCOVERY_PREFIX` | `homeassistant` | - | Home Assistant MQTT discovery prefix. |
+| Long                      | Env                                   | Default                   | Behavior | Description                                                                                                   |
+| ------------------------- | ------------------------------------- | ------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
+| `--box-url`               | `BBOX_EXPORTER_BOX_URL`               | `https://mabbox.bytel.fr` | -        | Base URL of the Bbox API.                                                                                     |
+| `--box-password`          | `BBOX_EXPORTER_BOX_PASSWORD`          | -                         | secret   | Administrator password for the Bbox.                                                                          |
+| `--address-override`      | `BBOX_EXPORTER_ADDRESS_OVERRIDE`      | -                         | -        | Force connections to the Bbox hostname to use this IP address without DNS lookup. Overrides fallback address. |
+| `--fallback-address`      | `BBOX_EXPORTER_FALLBACK_ADDRESS`      | `192.168.1.254`           | -        | Use this IP only when the Bbox hostname cannot be resolved at startup. Empty disables fallback.               |
+| `--tls-insecure`          | `BBOX_EXPORTER_TLS_INSECURE`          | `false`                   | -        | Skip certificate verification for the outbound Bbox connection.                                               |
+| `--profile`               | `BBOX_EXPORTER_PROFILE`               | -                         | -        | Optional explicit Bbox model profile ID.                                                                      |
+| `--metrics-address`       | `BBOX_EXPORTER_METRICS_ADDRESS`       | `0.0.0.0:9100`            | -        | HTTP listener address.                                                                                        |
+| `--metrics-path`          | `BBOX_EXPORTER_METRICS_PATH`          | `/metrics`                | -        | Prometheus endpoint path.                                                                                     |
+| `--json-path`             | `BBOX_EXPORTER_JSON_PATH`             | `/json`                   | -        | JSON snapshot endpoint path.                                                                                  |
+| `--auth-token`            | `BBOX_EXPORTER_AUTH_TOKEN`            | -                         | secret   | Bearer token for HTTP endpoints. Empty disables authentication.                                               |
+| `--scrape-timeout`        | `BBOX_EXPORTER_SCRAPE_TIMEOUT`        | `60s`                     | -        | Timeout for one router capture.                                                                               |
+| `--poll-interval`         | `BBOX_EXPORTER_POLL_INTERVAL`         | `60s`                     | -        | Periodic router capture interval.                                                                             |
+| `--idle-timeout`          | `BBOX_EXPORTER_IDLE_TIMEOUT`          | `5m`                      | -        | Pause polling after this much endpoint inactivity.                                                            |
+| `--demand-driven`         | `BBOX_EXPORTER_DEMAND_DRIVEN`         | `true`                    | -        | Only poll while a metrics endpoint is recently requested.                                                     |
+| `--endpoint-concurrency`  | `BBOX_EXPORTER_ENDPOINT_CONCURRENCY`  | `2`                       | -        | Maximum concurrent requests against the BBOX Router endpoints.                                                |
+| `--mqtt-enabled`          | `BBOX_EXPORTER_MQTT_ENABLED`          | `false`                   | -        | Publish Home Assistant MQTT discovery and sensor states.                                                      |
+| `--mqtt-broker`           | `BBOX_EXPORTER_MQTT_BROKER`           | `tcp://localhost:1883`    | -        | MQTT broker URL using tcp or ssl.                                                                             |
+| `--mqtt-username`         | `BBOX_EXPORTER_MQTT_USERNAME`         | -                         | -        | MQTT broker username.                                                                                         |
+| `--mqtt-password`         | `BBOX_EXPORTER_MQTT_PASSWORD`         | -                         | secret   | MQTT broker password.                                                                                         |
+| `--mqtt-device-id`        | `BBOX_EXPORTER_MQTT_DEVICE_ID`        | `bbox`                    | -        | Stable unique identifier for this Bbox on the MQTT broker.                                                    |
+| `--mqtt-discovery-prefix` | `BBOX_EXPORTER_MQTT_DISCOVERY_PREFIX` | `homeassistant`           | -        | Home Assistant MQTT discovery prefix.                                                                         |
 <!-- weavedoc:end -->
 
 ## CLI help reference
