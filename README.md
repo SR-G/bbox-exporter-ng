@@ -2,6 +2,23 @@
 
 `bbox-exporter-ng` is a Go service that collects metrics from Bouygues Telecom Bbox fiber routers and exposes them in Prometheus and JSON formats, with optional Home Assistant MQTT discovery.
 
+- [bbox-exporter-ng](#bbox-exporter-ng)
+  - [Goals](#goals)
+  - [Supported routers](#supported-routers)
+  - [Endpoints and metrics](#endpoints-and-metrics)
+    - [JSON summary](#json-summary)
+  - [Grafana dashboard](#grafana-dashboard)
+  - [Router polling](#router-polling)
+  - [Home Assistant](#home-assistant)
+  - [Reference data](#reference-data)
+  - [Configuration and local testing](#configuration-and-local-testing)
+  - [Docker deployment](#docker-deployment)
+  - [Configuration reference](#configuration-reference)
+  - [CLI help reference](#cli-help-reference)
+  - [Developement](#developement)
+    - [Local development](#local-development)
+    - [Release](#release)
+
 
 ## Goals
 
