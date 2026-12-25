@@ -1,6 +1,6 @@
 # bbox-exporter-ng
 
-`bbox-exporter-ng` is a Go service that collects metrics from Bouygues Telecom Bbox fiber routers and exposes them in Prometheus and JSON formats. It has no user interface and serves HTTP only. 
+`bbox-exporter-ng` is a Go service that collects metrics from Bouygues Telecom Bbox fiber routers and exposes them in Prometheus and JSON formats, with optional Home Assistant MQTT discovery.
 
 
 ## Goals
@@ -100,6 +100,32 @@ Resuming after idle emits a dedicated log message before the fresh capture.
 
 The polling interval and idle timeout are configurable, defaulting to 60 seconds and 5 minutes. With demand-driven polling disabled, the first metrics request starts polling and it continues at the configured interval without suspending after idle.
 
+When MQTT is enabled, polling starts immediately and runs continuously even if demand-driven polling is enabled. Every completed capture is queued for MQTT publication; MQTT connection problems do not stop router polling.
+
+## Home Assistant
+
+Configure Home Assistant's MQTT integration and connect it to an MQTT broker. Enable MQTT on the existing exporter process with `BBOX_EXPORTER_MQTT_ENABLED=true` and set `BBOX_EXPORTER_MQTT_BROKER` to the broker URL. For an unencrypted broker on a trusted network, for example:
+
+```sh
+export BBOX_EXPORTER_MQTT_ENABLED=true
+export BBOX_EXPORTER_MQTT_BROKER=tcp://192.168.8.140:1883
+bbox-exporter-ng
+```
+
+Alternatively, enable MQTT using `--mqtt-enabled --mqtt-broker tcp://192.168.8.140:1883`. The same process continues to expose Prometheus and JSON. Run **one** process per Bbox when using both outputs: separate processes collect separately and must not share the same MQTT device ID.
+
+Each completed capture feeds the HTTP endpoints and MQTT directly from the same in-memory store. Home Assistant discovers one Bbox device with WAN rates, uptime, active and Wi-Fi client counts, CPU usage, main temperature, last capture time, and collection health. Collection health means all Bbox API endpoints succeeded, not that the router is necessarily unreachable. Missing values remain unknown; temperature is converted to °C only for the validated profile.
+
+Set `BBOX_EXPORTER_MQTT_DEVICE_ID` to a stable, distinct ID for each Bbox; changing it creates a new Home Assistant device. The discovery prefix defaults to `homeassistant`. The publisher retains discovery and availability, sends measurements without retention, reconnects automatically, and restores discovery after reconnect. Sensors expire if updates stop. If the broker is disconnected or slow, only the newest queued capture is retained for publication rather than blocking Bbox polling.
+
+Broker credentials can be supplied with `BBOX_EXPORTER_MQTT_USERNAME` and the secret `BBOX_EXPORTER_MQTT_PASSWORD`. Use `ssl://` and a trusted broker certificate when TLS is needed. The default `tcp://localhost:1883` is unencrypted; inside a container, `localhost` refers to that container, not the host. Do not expose an unauthenticated broker to untrusted networks.
+
+To remove the device permanently, first stop the publisher, then publish an empty retained payload to its discovery topic (replace the broker and device ID as appropriate):
+
+```sh
+mosquitto_pub -h 192.168.8.140 -p 1883 -r -n -t homeassistant/device/bbox/config
+```
+
 
 ## Reference data
 
@@ -154,19 +180,7 @@ Run real tests against the authorized test router when it is reachable. Keep fix
 
 ## Docker deployment
 
-The Docker image is the primary distribution method. It builds the Go
-executable in a build stage and runs it in a minimal, non-root runtime image.
-Its Docker healthcheck probes `http://127.0.0.1:9100/readyz` for HTTP 200
-without triggering router polling; it checks exporter liveness, not router
-connectivity. If the HTTP listener is changed so that this URL is no longer
-reachable, override the container healthcheck to use the new address and port.
-Tagged GitHub releases also attach standalone binaries for Linux, macOS, and
-Windows on amd64 and arm64, and publish a Linux amd64 image to
-`ghcr.io/sr-g/bbox-exporter-ng` with version and `latest` tags.
-The Compose file runs only the exporter and attaches it to an existing external
-Traefik network; it does not publish a host port or start a Traefik instance.
-Configure Traefik, including its entrypoint and certificate resolver, in the
-proxy deployment.
+The Docker image is the primary distribution method. It builds the Go executable in a build stage and runs it in a minimal, non-root runtime image. Its Docker healthcheck probes `http://127.0.0.1:9100/readyz` for HTTP 200 without triggering router polling; it checks exporter liveness, not router connectivity. If the HTTP listener is changed so that this URL is no longer reachable, override the container healthcheck to use the new address and port. Tagged GitHub releases also attach standalone binaries for Linux, macOS, and Windows on amd64 and arm64, and publish a Linux amd64 image to `ghcr.io/sr-g/bbox-exporter-ng` with version and `latest` tags. The Compose file runs only the exporter and attaches it to an existing external Traefik network; it does not publish a host port or start a Traefik instance. Configure Traefik, including its entrypoint and certificate resolver, in the proxy deployment.
 
 Create a local `.env` file (do not commit it) with the router password and deployment settings. At minimum, set `BBOX_EXPORTER_BOX_PASSWORD` and `TRAEFIK_HOST`. Set `TRAEFIK_NETWORK` if the external network is not named `traefik`; `TRAEFIK_ENTRYPOINT` defaults to `websecure`.
 
@@ -199,6 +213,12 @@ The `Makefile` also provides development and container targets. Run `make help` 
 | `--idle-timeout` | `BBOX_EXPORTER_IDLE_TIMEOUT` | `5m` | - | Pause polling after this much endpoint inactivity. |
 | `--demand-driven` | `BBOX_EXPORTER_DEMAND_DRIVEN` | `true` | - | Only poll while a metrics endpoint is recently requested. |
 | `--endpoint-concurrency` | `BBOX_EXPORTER_ENDPOINT_CONCURRENCY` | `2` | - | Maximum concurrent requests against the BBOX Router endpoints. |
+| `--mqtt-enabled` | `BBOX_EXPORTER_MQTT_ENABLED` | `false` | - | Publish Home Assistant MQTT discovery and sensor states. |
+| `--mqtt-broker` | `BBOX_EXPORTER_MQTT_BROKER` | `tcp://localhost:1883` | - | MQTT broker URL using tcp or ssl. |
+| `--mqtt-username` | `BBOX_EXPORTER_MQTT_USERNAME` | - | - | MQTT broker username. |
+| `--mqtt-password` | `BBOX_EXPORTER_MQTT_PASSWORD` | - | secret | MQTT broker password. |
+| `--mqtt-device-id` | `BBOX_EXPORTER_MQTT_DEVICE_ID` | `bbox` | - | Stable unique identifier for this Bbox on the MQTT broker. |
+| `--mqtt-discovery-prefix` | `BBOX_EXPORTER_MQTT_DISCOVERY_PREFIX` | `homeassistant` | - | Home Assistant MQTT discovery prefix. |
 <!-- weavedoc:end -->
 
 ## CLI help reference
@@ -212,30 +232,38 @@ USAGE:
 
 OPTIONS:
     COLLECTION:
-        --demand-driven                                Only poll while a metrics endpoint is recently requested. [env: BBOX_EXPORTER_DEMAND_DRIVEN] [default: true]
-        --endpoint-concurrency <ENDPOINT_CONCURRENCY>  Maximum concurrent requests against the BBOX Router endpoints. [env: BBOX_EXPORTER_ENDPOINT_CONCURRENCY] [default: 2]
-        --idle-timeout <IDLE_TIMEOUT>                  Pause polling after this much endpoint inactivity. [env: BBOX_EXPORTER_IDLE_TIMEOUT] [default: 5m]
-        --poll-interval <POLL_INTERVAL>                Periodic router capture interval. [env: BBOX_EXPORTER_POLL_INTERVAL] [default: 60s]
-        --scrape-timeout <SCRAPE_TIMEOUT>              Timeout for one router capture. [env: BBOX_EXPORTER_SCRAPE_TIMEOUT] [default: 60s]
+        --demand-driven                                  Only poll while a metrics endpoint is recently requested. [env: BBOX_EXPORTER_DEMAND_DRIVEN] [default: true]
+        --endpoint-concurrency <ENDPOINT_CONCURRENCY>    Maximum concurrent requests against the BBOX Router endpoints. [env: BBOX_EXPORTER_ENDPOINT_CONCURRENCY] [default: 2]
+        --idle-timeout <IDLE_TIMEOUT>                    Pause polling after this much endpoint inactivity. [env: BBOX_EXPORTER_IDLE_TIMEOUT] [default: 5m]
+        --poll-interval <POLL_INTERVAL>                  Periodic router capture interval. [env: BBOX_EXPORTER_POLL_INTERVAL] [default: 60s]
+        --scrape-timeout <SCRAPE_TIMEOUT>                Timeout for one router capture. [env: BBOX_EXPORTER_SCRAPE_TIMEOUT] [default: 60s]
 
     HTTP:
-        --auth-token <AUTH_TOKEN>                      Bearer token for HTTP endpoints. Empty disables authentication. [env: BBOX_EXPORTER_AUTH_TOKEN] [secret]
-        --json-path <JSON_PATH>                        JSON snapshot endpoint path. [env: BBOX_EXPORTER_JSON_PATH] [default: /json]
-        --metrics-address <METRICS_ADDRESS>            HTTP listener address. [env: BBOX_EXPORTER_METRICS_ADDRESS] [default: 0.0.0.0:9100]
-        --metrics-path <METRICS_PATH>                  Prometheus endpoint path. [env: BBOX_EXPORTER_METRICS_PATH] [default: /metrics]
+        --auth-token <AUTH_TOKEN>                        Bearer token for HTTP endpoints. Empty disables authentication. [env: BBOX_EXPORTER_AUTH_TOKEN] [secret]
+        --json-path <JSON_PATH>                          JSON snapshot endpoint path. [env: BBOX_EXPORTER_JSON_PATH] [default: /json]
+        --metrics-address <METRICS_ADDRESS>              HTTP listener address. [env: BBOX_EXPORTER_METRICS_ADDRESS] [default: 0.0.0.0:9100]
+        --metrics-path <METRICS_PATH>                    Prometheus endpoint path. [env: BBOX_EXPORTER_METRICS_PATH] [default: /metrics]
+
+    MQTT:
+        --mqtt-broker <MQTT_BROKER>                      MQTT broker URL using tcp or ssl. [env: BBOX_EXPORTER_MQTT_BROKER] [default: tcp://localhost:1883]
+        --mqtt-device-id <MQTT_DEVICE_ID>                Stable unique identifier for this Bbox on the MQTT broker. [env: BBOX_EXPORTER_MQTT_DEVICE_ID] [default: bbox]
+        --mqtt-discovery-prefix <MQTT_DISCOVERY_PREFIX>  Home Assistant MQTT discovery prefix. [env: BBOX_EXPORTER_MQTT_DISCOVERY_PREFIX] [default: homeassistant]
+        --mqtt-enabled                                   Publish Home Assistant MQTT discovery and sensor states. [env: BBOX_EXPORTER_MQTT_ENABLED] [default: false]
+        --mqtt-password <MQTT_PASSWORD>                  MQTT broker password. [env: BBOX_EXPORTER_MQTT_PASSWORD] [secret]
+        --mqtt-username <MQTT_USERNAME>                  MQTT broker username. [env: BBOX_EXPORTER_MQTT_USERNAME]
 
     ROUTER:
-        --address-override <ADDRESS_OVERRIDE>          Force connections to the Bbox hostname to use this IP address without DNS lookup. Overrides fallback address. [env: BBOX_EXPORTER_ADDRESS_OVERRIDE]
-        --box-password <BOX_PASSWORD>                  Administrator password for the Bbox. [env: BBOX_EXPORTER_BOX_PASSWORD] [required] [secret]
-        --box-url <BOX_URL>                            Base URL of the Bbox API. [env: BBOX_EXPORTER_BOX_URL] [default: https://mabbox.bytel.fr]
-        --fallback-address <FALLBACK_ADDRESS>          Use this IP only when the Bbox hostname cannot be resolved at startup. Empty disables fallback. [env: BBOX_EXPORTER_FALLBACK_ADDRESS] [default: 192.168.1.254]
-        --profile <PROFILE>                            Optional explicit Bbox model profile ID. [env: BBOX_EXPORTER_PROFILE]
-        --tls-insecure                                 Skip certificate verification for the outbound Bbox connection. [env: BBOX_EXPORTER_TLS_INSECURE] [default: false]
+        --address-override <ADDRESS_OVERRIDE>            Force connections to the Bbox hostname to use this IP address without DNS lookup. Overrides fallback address. [env: BBOX_EXPORTER_ADDRESS_OVERRIDE]
+        --box-password <BOX_PASSWORD>                    Administrator password for the Bbox. [env: BBOX_EXPORTER_BOX_PASSWORD] [required] [secret]
+        --box-url <BOX_URL>                              Base URL of the Bbox API. [env: BBOX_EXPORTER_BOX_URL] [default: https://mabbox.bytel.fr]
+        --fallback-address <FALLBACK_ADDRESS>            Use this IP only when the Bbox hostname cannot be resolved at startup. Empty disables fallback. [env: BBOX_EXPORTER_FALLBACK_ADDRESS] [default: 192.168.1.254]
+        --profile <PROFILE>                              Optional explicit Bbox model profile ID. [env: BBOX_EXPORTER_PROFILE]
+        --tls-insecure                                   Skip certificate verification for the outbound Bbox connection. [env: BBOX_EXPORTER_TLS_INSECURE] [default: false]
 
-    -h, --help                                         Print help information
-    -V, --version                                      Print version information
-    -c, --config <PATH>                                Path to a JSON or TOML config file (auto-detected from the binary name if omitted)
-        --print-config                                 Print the resolved configuration as JSON
+    -h, --help                                           Print help information
+    -V, --version                                        Print version information
+    -c, --config <PATH>                                  Path to a JSON or TOML config file (auto-detected from the binary name if omitted)
+        --print-config                                   Print the resolved configuration as JSON
 ```
 <!-- weavehelp:end -->
 

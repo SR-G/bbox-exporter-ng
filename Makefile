@@ -49,7 +49,7 @@ clean: ## Remove generated binaries
 docker-build: ## Build the container image
 	$(DOCKER) build --build-arg GO_VERSION=$(GO_VERSION) --build-arg VERSION=$(VERSION) --tag $(IMAGE) .
 
-docker-push: docker-build ## Push to private repo
+docker-push-local: docker-build ## Push to private repo
 	$(DOCKER) tag $(IMAGE) registry.tensin.org/bbox-exporter-ng
 	$(DOCKER) push registry.tensin.org/bbox-exporter-ng
 

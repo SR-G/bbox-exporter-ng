@@ -18,6 +18,7 @@ import (
 	"github.com/SR-G/bbox-exporter-ng/internal/bbox"
 	"github.com/SR-G/bbox-exporter-ng/internal/config"
 	"github.com/SR-G/bbox-exporter-ng/internal/exporter"
+	"github.com/SR-G/bbox-exporter-ng/internal/homeassistant"
 )
 
 func main() {
@@ -106,14 +107,36 @@ func run() error {
 	capture := exporter.NewCaptureFunc(client, cfg.Profile, cfg.EndpointConcurrency, logger)
 	serviceContext, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
+	var publisher *homeassistant.Publisher
+	if cfg.MQTTEnabled {
+		publisher = homeassistant.NewPublisher(homeassistant.Config{
+			Broker: cfg.MQTTBroker, Username: cfg.MQTTUsername, Password: cfg.MQTTPassword,
+			DeviceID: cfg.MQTTDeviceID, DiscoveryPrefix: cfg.MQTTDiscoveryPrefix,
+			Interval: cfg.PollIntervalDuration(), CaptureTimeout: cfg.ScrapeTimeoutDuration(),
+			Version: version.GetVersion(),
+		}, logger)
+		defer publisher.Close()
+		publisher.Start()
+	}
+	var onCapture func(exporter.Snapshot)
+	if publisher != nil {
+		onCapture = publisher.Publish
+	}
 	poller := exporter.NewPoller(serviceContext, store, capture, exporter.PollerConfig{
 		Interval:       cfg.PollIntervalDuration(),
 		IdleTimeout:    cfg.IdleTimeoutDuration(),
 		CaptureTimeout: cfg.ScrapeTimeoutDuration(),
-		DemandDriven:   cfg.DemandDriven,
+		DemandDriven:   cfg.DemandDriven && !cfg.MQTTEnabled,
+		OnCapture:      onCapture,
 	}, logger)
 	defer poller.Close()
-
+	if cfg.MQTTEnabled {
+		go func() {
+			if _, err := poller.Request(serviceContext); err != nil && serviceContext.Err() == nil {
+				logger.Error().Err(err).Msg("could not start Bbox polling for MQTT")
+			}
+		}()
+	}
 	httpAPI := exporter.NewHTTPServer(poller, store, registry, exporter.HTTPConfig{
 		MetricsPath: cfg.MetricsPath,
 		JSONPath:    cfg.JSONPath,

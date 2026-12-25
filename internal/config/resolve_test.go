@@ -163,10 +163,44 @@ func TestDefaultPollInterval(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+
 	if _, err := parser.Parse([]string{"--box-password", "test-password"}); err != nil {
 		t.Fatal(err)
 	}
 	if cfg.PollIntervalDuration() != time.Minute {
 		t.Fatalf("default poll interval = %s, want 60s", cfg.PollInterval)
+	}
+}
+
+func TestMQTTConfiguration(t *testing.T) {
+	cfg := Config{}
+	parser, err := argweave.New(&cfg, argweave.AppConfig{Name: "test"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := parser.Parse([]string{
+		"--box-password", "test-password", "--mqtt-enabled", "--mqtt-broker", "tcp://127.0.0.1:1883",
+		"--mqtt-password", "test-mqtt-password", "--idle-timeout", "0s",
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if errs := cfg.Validate(); len(errs) != 0 {
+		t.Fatalf("idle timeout should not apply when MQTT is enabled: %v", errs)
+	}
+	output, err := parser.ConfigJSON()
+	if err != nil || strings.Contains(string(output), "test-mqtt-password") {
+		t.Fatalf("MQTT password was not redacted: %s (%v)", output, err)
+	}
+	for _, mutate := range []func(*Config){
+		func(c *Config) { c.MQTTBroker = "tcp://user:password@localhost:1883" },
+		func(c *Config) { c.MQTTBroker = "tcp://localhost:0" },
+		func(c *Config) { c.MQTTDeviceID = "bbox/other" },
+		func(c *Config) { c.MQTTDiscoveryPrefix = "homeassistant/+" },
+	} {
+		invalid := cfg
+		mutate(&invalid)
+		if len(invalid.Validate()) == 0 {
+			t.Fatal("invalid MQTT configuration was accepted")
+		}
 	}
 }

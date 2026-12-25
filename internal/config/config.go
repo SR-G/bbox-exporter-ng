@@ -27,6 +27,12 @@ type Config struct {
 	IdleTimeout         string `arg:"long,env=BBOX_EXPORTER_IDLE_TIMEOUT,default=5m,group=Collection,help=Pause polling after this much endpoint inactivity."`
 	DemandDriven        bool   `arg:"long,env=BBOX_EXPORTER_DEMAND_DRIVEN,default=true,group=Collection,help=Only poll while a metrics endpoint is recently requested."`
 	EndpointConcurrency int    `arg:"long,env=BBOX_EXPORTER_ENDPOINT_CONCURRENCY,default=2,group=Collection,help=Maximum concurrent requests against the BBOX Router endpoints."`
+	MQTTEnabled         bool   `arg:"long,env=BBOX_EXPORTER_MQTT_ENABLED,default=false,group=MQTT,help=Publish Home Assistant MQTT discovery and sensor states."`
+	MQTTBroker          string `arg:"long,env=BBOX_EXPORTER_MQTT_BROKER,default=tcp://localhost:1883,group=MQTT,help=MQTT broker URL using tcp or ssl."`
+	MQTTUsername        string `arg:"long,env=BBOX_EXPORTER_MQTT_USERNAME,group=MQTT,help=MQTT broker username."`
+	MQTTPassword        string `arg:"long,env=BBOX_EXPORTER_MQTT_PASSWORD,secret,group=MQTT,help=MQTT broker password."`
+	MQTTDeviceID        string `arg:"long,env=BBOX_EXPORTER_MQTT_DEVICE_ID,default=bbox,group=MQTT,help=Stable unique identifier for this Bbox on the MQTT broker."`
+	MQTTDiscoveryPrefix string `arg:"long,env=BBOX_EXPORTER_MQTT_DISCOVERY_PREFIX,default=homeassistant,group=MQTT,help=Home Assistant MQTT discovery prefix."`
 }
 
 func (c *Config) Validate() []error {
@@ -73,14 +79,29 @@ func (c *Config) Validate() []error {
 	}
 	checkDuration(c.ScrapeTimeout, "BBOX_EXPORTER_SCRAPE_TIMEOUT", true, &errors)
 	checkDuration(c.PollInterval, "BBOX_EXPORTER_POLL_INTERVAL", true, &errors)
-	idleTimeout := checkDuration(c.IdleTimeout, "BBOX_EXPORTER_IDLE_TIMEOUT", c.DemandDriven, &errors)
-	if c.DemandDriven && idleTimeout <= 0 {
+	demandDriven := c.DemandDriven && !c.MQTTEnabled
+	idleTimeout := checkDuration(c.IdleTimeout, "BBOX_EXPORTER_IDLE_TIMEOUT", demandDriven, &errors)
+	if demandDriven && idleTimeout <= 0 {
 		if _, err := time.ParseDuration(c.IdleTimeout); err == nil {
 			errors = append(errors, fmt.Errorf("BBOX_EXPORTER_IDLE_TIMEOUT must be greater than zero when demand-driven polling is enabled"))
 		}
 	}
 	if c.EndpointConcurrency < 1 || c.EndpointConcurrency > 20 {
 		errors = append(errors, fmt.Errorf("BBOX_EXPORTER_ENDPOINT_CONCURRENCY must be between 1 and 20"))
+	}
+	if c.MQTTEnabled {
+		broker, err := url.Parse(c.MQTTBroker)
+		if err != nil || broker.Hostname() == "" || broker.Port() == "" || (broker.Scheme != "tcp" && broker.Scheme != "ssl") || broker.User != nil || broker.Path != "" || broker.RawQuery != "" || broker.Fragment != "" {
+			errors = append(errors, fmt.Errorf("BBOX_EXPORTER_MQTT_BROKER must be a tcp:// or ssl:// URL with host and port and no credentials"))
+		} else if port, err := strconv.Atoi(broker.Port()); err != nil || port < 1 || port > 65535 {
+			errors = append(errors, fmt.Errorf("BBOX_EXPORTER_MQTT_BROKER must contain a valid TCP port"))
+		}
+		if c.MQTTDeviceID == "" || strings.Trim(c.MQTTDeviceID, "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-") != "" {
+			errors = append(errors, fmt.Errorf("BBOX_EXPORTER_MQTT_DEVICE_ID must contain only letters, digits, underscores, or hyphens"))
+		}
+		if c.MQTTDiscoveryPrefix == "" || strings.ContainsAny(c.MQTTDiscoveryPrefix, "+#\x00") || strings.HasPrefix(c.MQTTDiscoveryPrefix, "/") || strings.HasSuffix(c.MQTTDiscoveryPrefix, "/") {
+			errors = append(errors, fmt.Errorf("BBOX_EXPORTER_MQTT_DISCOVERY_PREFIX must be a non-empty MQTT topic prefix without wildcards"))
+		}
 	}
 	return errors
 }

@@ -98,6 +98,7 @@ func TestSummaryCPUUsage(t *testing.T) {
 				{Name: "bbox_device_cpu", Labels: map[string]string{"mode": "total"}, Value: 999},
 			},
 		}
+
 	}
 	store := NewStore()
 	store.Publish(makeSnapshot(1, 100, 50))
@@ -111,6 +112,30 @@ func TestSummaryCPUUsage(t *testing.T) {
 	store.Publish(makeSnapshot(3, 1, 1))
 	if summarize(store.Current()).CPUUsagePercent != nil {
 		t.Fatal("reset CPU counters must not produce utilization")
+	}
+}
+
+func TestHomeAssistantStatePreservesUnknownAndConvertsKnownTemperature(t *testing.T) {
+	store := NewStore()
+	snapshot := Snapshot{
+		CapturedAt: time.Now(), Up: false, Profile: "sagemcom-fast5688b-25.1.22",
+		Metrics: []bbox.MetricSample{
+			{Name: "bbox_device_temperature", Labels: map[string]string{"sensor": "main"}, Value: 42414},
+			{Name: "bbox_wan_received_bandwidth_bits_per_second", Value: 125},
+		},
+	}
+	store.Publish(snapshot)
+	state := HomeAssistantState(store.Current())
+	if state.MainTemperatureCelsius == nil || *state.MainTemperatureCelsius != 42.414 || state.WANReceivedBits == nil || *state.WANReceivedBits != 125 {
+		t.Fatalf("incorrect converted state: %+v", state)
+	}
+	if state.Up || state.ActiveClients != nil || state.CPUUsagePercent != nil || state.WANTransmittedBits != nil {
+		t.Fatalf("partial data incorrectly became valid: %+v", state)
+	}
+	snapshot.Profile = "unknown"
+	store.Publish(snapshot)
+	if HomeAssistantState(store.Current()).MainTemperatureCelsius != nil {
+		t.Fatal("temperature units are unknown for unsupported profiles")
 	}
 }
 

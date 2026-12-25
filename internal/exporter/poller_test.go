@@ -130,9 +130,37 @@ func TestPollerContinuesPollingWhenDemandDrivenIsDisabled(t *testing.T) {
 	if _, err := poller.Request(context.Background()); err != nil {
 		t.Fatal(err)
 	}
+
 	select {
 	case <-captures:
 	case <-time.After(time.Second):
 		t.Fatal("periodic capture did not run")
+	}
+}
+
+func TestPollerPublishesEveryCaptureWithoutRequests(t *testing.T) {
+	published := make(chan Snapshot, 10)
+	poller := NewPoller(context.Background(), NewStore(), func(context.Context) Snapshot {
+		return Snapshot{CapturedAt: time.Now().UTC(), Up: true}
+	}, PollerConfig{
+		Interval: 10 * time.Millisecond, IdleTimeout: 5 * time.Millisecond,
+		CaptureTimeout: time.Second, DemandDriven: false,
+		OnCapture: func(snapshot Snapshot) { published <- snapshot },
+	}, zerolog.Nop())
+	defer poller.Close()
+	if _, err := poller.Request(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	var previous time.Time
+	for range 3 {
+		select {
+		case snapshot := <-published:
+			if !snapshot.CapturedAt.After(previous) || len(snapshot.Metrics) == 0 {
+				t.Fatalf("callback did not receive a new stored snapshot: %+v", snapshot)
+			}
+			previous = snapshot.CapturedAt
+		case <-time.After(time.Second):
+			t.Fatal("periodic publication stopped")
+		}
 	}
 }

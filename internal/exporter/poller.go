@@ -16,6 +16,7 @@ type PollerConfig struct {
 	IdleTimeout    time.Duration
 	CaptureTimeout time.Duration
 	DemandDriven   bool
+	OnCapture      func(Snapshot)
 }
 
 type Poller struct {
@@ -113,6 +114,9 @@ func (p *Poller) run() {
 		snapshot := p.capture(captureCtx)
 		cancel()
 		p.store.Publish(snapshot)
+		if p.config.OnCapture != nil {
+			p.config.OnCapture(p.store.Current())
+		}
 
 		p.mu.Lock()
 		p.needsFresh = false
