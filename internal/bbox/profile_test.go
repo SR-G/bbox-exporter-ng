@@ -9,7 +9,7 @@ import (
 )
 
 func TestNormalizeSagemcomF5688bSamples(t *testing.T) {
-	const sampleDir = "../../reference/samples/sagem/F5688b/25.1.22"
+	const sampleDir = "../../reference/samples/Sagemcom/F_st5688b/25.1.22"
 
 	expectedEndpoints := make(map[string]string, len(METRIC_ENDPOINTS))
 	for _, endpoint := range METRIC_ENDPOINTS {
@@ -63,7 +63,7 @@ func TestNormalizeSagemcomF5688bSamples(t *testing.T) {
 	if err := ValidateMetricSamples(normalized.Metrics); err != nil {
 		t.Fatalf("normalized samples are invalid: %v", err)
 	}
-	assertMetricValue(t, normalized.Metrics, "bbox_device_uptime_seconds", nil, 11652574)
+	assertMetricValue(t, normalized.Metrics, "bbox_device_uptime_seconds", nil, 11972039)
 	assertMetricValue(t, normalized.Metrics, "bbox_device_number_of_boots", nil, 19)
 }
 
