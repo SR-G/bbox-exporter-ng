@@ -88,6 +88,8 @@ var METRIC_ENDPOINTS = []Endpoint{
 	{Name: "dns_stats", Path: "/dns/stats"},
 }
 
+// They are not used by current API of old router but are probably exposed by
+// newer routers, so let's enforce them
 var SAMPLE_ENDPOINTS = append(append([]Endpoint(nil), METRIC_ENDPOINTS...),
 	Endpoint{Name: "wireless_7", Path: "/wireless/7"},
 	Endpoint{Name: "wireless_7_stats", Path: "/wireless/7/stats"},
