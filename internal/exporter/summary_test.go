@@ -18,8 +18,8 @@ import (
 func TestJSONSummary(t *testing.T) {
 	captured := time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC)
 	snapshot := Snapshot{
-		CapturedAt: captured, Up: true, Profile: "test",
-		Device:             bbox.DeviceIdentity{Model: "router", Firmware: "1"},
+		CapturedAt: captured, Up: true, Profile: "test", ProfileSelectionStatus: bbox.PROFILE_EXACT,
+		Device:             bbox.DeviceIdentity{Manufacturer: "Sagemcom", Model: "router", ModelClass: "class", Firmware: "1", APIVersion: "v1", HardwareRevision: "2", SerialNumber: "123"},
 		hostsListAvailable: true,
 		Metrics: []bbox.MetricSample{
 			{Name: "bbox_device_status", Value: 1},
@@ -69,7 +69,7 @@ func TestJSONSummary(t *testing.T) {
 	if err := json.Unmarshal(response.Body.Bytes(), &got); err != nil {
 		t.Fatal(err)
 	}
-	want := `{"captured_at":"2026-01-02T03:04:05Z","up":true,"device":{"model":"router","firmware":"1"},"device_status":1,"uptime_seconds":42,"wan":{"received_bytes":100,"transmitted_bytes":200,"received_bits_per_second":300,"transmitted_bits_per_second":400},"lan":{"received_bytes":500,"transmitted_bytes":600,"received_bits_per_second":30,"transmitted_bits_per_second":70},"active_clients":2,"connected_devices":2,"wifi_clients":1,"cpu_usage_percent":null,"cpu_time":{"idle":123},"memory":{"free":456},"temperature":{"main":47000},"collect_errors_total":0}`
+	want := `{"captured_at":"2026-01-02T03:04:05Z","up":true,"device":{"manufacturer":"Sagemcom","model":"router","model_class":"class","firmware":"1","api_version":"v1","hardware_revision":"2","serial_number":"123"},"profile":"test","profile_selection_status":"exact","device_status":1,"uptime_seconds":42,"wan":{"received_bytes":100,"transmitted_bytes":200,"received_bits_per_second":300,"transmitted_bits_per_second":400},"lan":{"received_bytes":500,"transmitted_bytes":600,"received_bits_per_second":30,"transmitted_bits_per_second":70},"active_clients":2,"connected_devices":2,"wifi_clients":1,"cpu_usage_percent":null,"cpu_time":{"idle":123},"memory":{"free":456},"temperature":{"main":47000},"collect_errors_total":0}`
 	var expected map[string]any
 	if err := json.Unmarshal([]byte(want), &expected); err != nil {
 		t.Fatal(err)

@@ -1,0 +1,25 @@
+[
+  {
+    "device": {
+      "cpu": {
+        "time": {
+          "total": 27016749,
+          "user": 12161953,
+          "nice": 1147582,
+          "system": 13267193,
+          "io": 210,
+          "idle": 368452789,
+          "irq": 440021
+        },
+        "process": {
+          "created": 1087395,
+          "running": 1,
+          "blocked": 0
+        },
+        "temperature": {
+          "main": 43875
+        }
+      }
+    }
+  }
+]

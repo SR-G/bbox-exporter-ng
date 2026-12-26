@@ -16,37 +16,41 @@ type trafficSummary struct {
 }
 
 type summary struct {
-	CapturedAt         time.Time           `json:"captured_at"`
-	Up                 bool                `json:"up"`
-	Device             bbox.DeviceIdentity `json:"device"`
-	DeviceStatus       *float64            `json:"device_status"`
-	UptimeSeconds      *float64            `json:"uptime_seconds"`
-	WAN                trafficSummary      `json:"wan"`
-	LAN                trafficSummary      `json:"lan"`
-	ActiveClients      *int                `json:"active_clients"`
-	ConnectedDevices   *float64            `json:"connected_devices"`
-	WiFiClients        *int                `json:"wifi_clients"`
-	CPUUsagePercent    *float64            `json:"cpu_usage_percent"`
-	CPUTime            map[string]float64  `json:"cpu_time"`
-	Memory             map[string]float64  `json:"memory"`
-	Temperature        map[string]float64  `json:"temperature"`
-	Warnings           []string            `json:"warnings,omitempty"`
-	Errors             []string            `json:"errors,omitempty"`
-	CollectErrorsTotal uint64              `json:"collect_errors_total"`
+	CapturedAt             time.Time                   `json:"captured_at"`
+	Up                     bool                        `json:"up"`
+	Device                 bbox.DeviceIdentity         `json:"device"`
+	Profile                string                      `json:"profile"`
+	ProfileSelectionStatus bbox.ProfileSelectionStatus `json:"profile_selection_status"`
+	DeviceStatus           *float64                    `json:"device_status"`
+	UptimeSeconds          *float64                    `json:"uptime_seconds"`
+	WAN                    trafficSummary              `json:"wan"`
+	LAN                    trafficSummary              `json:"lan"`
+	ActiveClients          *int                        `json:"active_clients"`
+	ConnectedDevices       *float64                    `json:"connected_devices"`
+	WiFiClients            *int                        `json:"wifi_clients"`
+	CPUUsagePercent        *float64                    `json:"cpu_usage_percent"`
+	CPUTime                map[string]float64          `json:"cpu_time"`
+	Memory                 map[string]float64          `json:"memory"`
+	Temperature            map[string]float64          `json:"temperature"`
+	Warnings               []string                    `json:"warnings,omitempty"`
+	Errors                 []string                    `json:"errors,omitempty"`
+	CollectErrorsTotal     uint64                      `json:"collect_errors_total"`
 }
 
 func summarize(snapshot Snapshot) summary {
 	result := summary{
-		CapturedAt:         snapshot.CapturedAt,
-		Up:                 snapshot.Up,
-		Device:             snapshot.Device,
-		CPUUsagePercent:    snapshot.cpuUsagePercent,
-		Warnings:           snapshot.Warnings,
-		Errors:             snapshot.Errors,
-		CollectErrorsTotal: snapshot.CollectErrorsTotal,
-		CPUTime:            make(map[string]float64),
-		Memory:             make(map[string]float64),
-		Temperature:        make(map[string]float64),
+		CapturedAt:             snapshot.CapturedAt,
+		Up:                     snapshot.Up,
+		Device:                 snapshot.Device,
+		Profile:                snapshot.Profile,
+		ProfileSelectionStatus: snapshot.ProfileSelectionStatus,
+		CPUUsagePercent:        snapshot.cpuUsagePercent,
+		Warnings:               snapshot.Warnings,
+		Errors:                 snapshot.Errors,
+		CollectErrorsTotal:     snapshot.CollectErrorsTotal,
+		CPUTime:                make(map[string]float64),
+		Memory:                 make(map[string]float64),
+		Temperature:            make(map[string]float64),
 	}
 	var active, wifi, hosts, activeSamples int
 	wifiKnown := true

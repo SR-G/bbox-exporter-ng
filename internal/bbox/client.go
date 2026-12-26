@@ -88,6 +88,11 @@ var METRIC_ENDPOINTS = []Endpoint{
 	{Name: "dns_stats", Path: "/dns/stats"},
 }
 
+var SAMPLE_ENDPOINTS = append(append([]Endpoint(nil), METRIC_ENDPOINTS...),
+	Endpoint{Name: "wireless_7", Path: "/wireless/7"},
+	Endpoint{Name: "wireless_7_stats", Path: "/wireless/7/stats"},
+)
+
 func NewClient(config ClientConfig) (*Client, error) {
 	baseURL, err := url.Parse(config.BaseURL)
 	if err != nil || baseURL.Host == "" || (baseURL.Scheme != "http" && baseURL.Scheme != "https") {
@@ -135,22 +140,33 @@ func NewClient(config ClientConfig) (*Client, error) {
 }
 
 func (c *Client) Capture(ctx context.Context, concurrency int) Capture {
+	return c.captureEndpoints(ctx, METRIC_ENDPOINTS, concurrency)
+}
+
+func (c *Client) CaptureSamples(ctx context.Context, concurrency int) Capture {
+	return c.captureEndpoints(ctx, SAMPLE_ENDPOINTS, concurrency)
+}
+
+func (c *Client) captureEndpoints(ctx context.Context, endpoints []Endpoint, concurrency int) Capture {
+	if len(endpoints) == 0 {
+		return Capture{Responses: make(map[string]json.RawMessage)}
+	}
 	if concurrency < 1 {
 		concurrency = 1
 	}
-	if concurrency > len(METRIC_ENDPOINTS) {
-		concurrency = len(METRIC_ENDPOINTS)
+	if concurrency > len(endpoints) {
+		concurrency = len(endpoints)
 	}
 
 	result := Capture{
-		Responses: make(map[string]json.RawMessage, len(METRIC_ENDPOINTS)),
-		Endpoints: make([]EndpointStatus, len(METRIC_ENDPOINTS)),
+		Responses: make(map[string]json.RawMessage, len(endpoints)),
+		Endpoints: make([]EndpointStatus, len(endpoints)),
 	}
 	semaphore := make(chan struct{}, concurrency)
 	var waitGroup sync.WaitGroup
 	var responseMu sync.Mutex
 
-	for index, endpoint := range METRIC_ENDPOINTS {
+	for index, endpoint := range endpoints {
 		index, endpoint := index, endpoint
 		waitGroup.Add(1)
 		go func() {

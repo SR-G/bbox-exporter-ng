@@ -15,6 +15,7 @@
   - [Docker deployment](#docker-deployment)
   - [Configuration reference](#configuration-reference)
   - [CLI help reference](#cli-help-reference)
+  - [TO-DOs](#to-dos)
   - [Developement](#developement)
     - [Local development](#local-development)
     - [Release](#release)
@@ -38,6 +39,12 @@ This project has only been validated at this time against the following models :
 | `Sagemcom`   | `F@st5688b` | `25.1.22` |
 
 The exporter should detect the model and API profile from router metadata where possible, with an explicit profile override available when detection is not possible. Unknown or unsupported profiles should be reported clearly.
+
+Profile selection first looks for an exact match for the router model and `device.main.version`. For an unrecognized firmware, it selects the same model's profile with the newest validated firmware not newer than the detected version, comparing dot-separated numeric components. For example, firmware `25.4.20` falls back to `sagemcom-fast5688b-25.1.22`. The fallback is best effort, not a compatibility guarantee: new fields are ignored until supported, and changed field meanings or units might not be detected.
+
+The `profile_selection_status` enum is `exact` for a validated firmware match, `fallback` for an unvalidated newer firmware, `override` when an explicit profile was forced, `firmware_unknown` when the firmware is missing and exactly one model profile matches, or `unsupported` when no profile can be selected. Older-than-supported or non-numeric firmware, malformed firmware metadata, unknown models, and ambiguous matches are unsupported unless a known profile is explicitly forced. The selected profile name is empty when selection fails. An invalid override is also unsupported.
+
+Profile selections are logged when they change; fallback and missing-firmware selections produce a warning that compatibility is unvalidated. Selection warnings also appear in JSON. A fallback alone does not make `bbox_up` false; endpoint failures or an unsupported profile still do. Set `--profile sagemcom-fast5688b-25.1.22` or `BBOX_EXPORTER_PROFILE=sagemcom-fast5688b-25.1.22` to force that profile regardless of detected model or firmware.
 
 
 ## Endpoints and metrics
@@ -72,7 +79,9 @@ The summary uses the same capture, polling, authentication, and `Cache-Control: 
 {
   "captured_at": "2026-01-02T03:04:05Z",
   "up": true,
-  "device": {"manufacturer": "Sagemcom", "model": "F@st5688b", "firmware": "25.1.22"},
+  "device": {"manufacturer": "Sagemcom", "model": "F@st5688b", "model_class": "F5688b-v2-osin", "firmware": "25.1.22", "api_version": "v1", "hardware_revision": "2", "serial_number": "example"},
+  "profile": "sagemcom-fast5688b-25.1.22",
+  "profile_selection_status": "exact",
   "device_status": 1,
   "uptime_seconds": 86400,
   "wan": {"received_bytes": 1000000, "transmitted_bytes": 200000, "received_bits_per_second": 12000, "transmitted_bits_per_second": 3000},
@@ -100,7 +109,7 @@ The summary uses the same capture, polling, authentication, and `Cache-Control: 
 
 Import [`grafana/dashboard.json`](grafana/dashboard.json) into Grafana and select the Prometheus data source that scrapes this exporter. The dashboard starts with green/red service-status cards, followed by separate device identity cards, collection status/time, and WAN/LAN bandwidth. The remaining metrics are grouped by router service. The identity cards are backed by `bbox_device_info`, and collection time by `bbox_exporter_last_collect_timestamp_seconds`.
 
-The `bbox_device_info` labels include the API path version (`v1`), firmware from `device.main.version`, `hardware_revision`, and `serial_number`. Device uptime is exposed as the `bbox_device_uptime_seconds` gauge, and boot count as `bbox_device_number_of_boots`.
+The `bbox_device_info` labels include the device identity, selected `profile`, `profile_selection_status`, API path version (`v1`), firmware from `device.main.version`, `hardware_revision`, and `serial_number`. The full JSON snapshot and summary expose the same identity, profile, and selection status. Device uptime is exposed as the `bbox_device_uptime_seconds` gauge, and boot count as `bbox_device_number_of_boots`.
 
 ![Screenshot 1](screenshot-grafana-dashboard-01.png)
 
@@ -271,7 +280,24 @@ jar="$(mktemp)" && trap 'rm -f "$jar"' EXIT && \
 curl -kfsS -b "$jar" "${BBOX_EXPORTER_BOX_URL}/api/v1/device" | jq
 ```
 
-There is a [collect.sh](reference/samples/collect.sh) shell script allowing to automate the extraction. Adjust accordingly to any new model.
+The binary can retrieve the current metric endpoint set plus the optional `wireless/7` endpoint pair, then compare saved responses against every internal profile. The default sample root is `reference/samples`; `--samples-dir` overrides it. Retrieval creates `<manufacturer>/<model>/<firmware>/` directories and writes one pretty-printed JSON file per successful endpoint. A later capture for the same identity replaces the prior endpoint files, including removing files for endpoints that failed during the new capture.
+
+Compare all saved captures without contacting a router or supplying its password:
+
+```sh
+bbox-exporter-ng --compare-samples
+```
+
+Retrieve responses from the configured router, then compare every capture under the sample root:
+
+```sh
+export BBOX_EXPORTER_BOX_PASSWORD='set-locally'
+bbox-exporter-ng --retrieve-samples --compare-samples
+```
+
+Use another sample root with `--samples-dir /path/to/samples`. In Docker, bind-mount a writable directory and set `BBOX_EXPORTER_SAMPLES_DIR` to its container path. Retrieval requires a reachable router and administrator password; comparison is offline. The comparison table includes each captured device identity and one row per internal profile. A profile is reported as `100% compatible` for that capture when its model matches, all current metric endpoints have valid JSON samples, normalization produces no warnings, and generated metrics pass validation. Firmware versions absent from the profile are explicitly marked unvalidated. Incompatible comparisons list missing or unrecognized samples, model mismatches, normalization warnings, and metric validation errors.
+
+These checks establish compatibility with the captured responses only; they cannot prove behavior across other firmware revisions or router states. Captures can contain hostnames, MAC/IP addresses, and serial numbers, so keep sample directories private and review them before sharing or committing.
 
 
 ## Configuration and local testing
@@ -330,6 +356,9 @@ The `Makefile` also provides development and container targets. Run `make help` 
 | `--fallback-address` | `BBOX_EXPORTER_FALLBACK_ADDRESS` | `192.168.1.254` | - | Use this IP only when the Bbox hostname cannot be resolved at startup. Empty disables fallback. |
 | `--tls-insecure` | `BBOX_EXPORTER_TLS_INSECURE` | `false` | - | Skip certificate verification for the outbound Bbox connection. |
 | `--profile` | `BBOX_EXPORTER_PROFILE` | - | - | Optional explicit Bbox model profile ID. |
+| `--samples-dir` | `BBOX_EXPORTER_SAMPLES_DIR` | `reference/samples` | - | Root directory for retrieving and comparing raw router samples. |
+| `--retrieve-samples` | `BBOX_EXPORTER_RETRIEVE_SAMPLES` | `false` | - | Retrieve raw API responses from the router. |
+| `--compare-samples` | `BBOX_EXPORTER_COMPARE_SAMPLES` | `false` | - | Compare saved responses against every internal profile. |
 | `--metrics-address` | `BBOX_EXPORTER_METRICS_ADDRESS` | `0.0.0.0:9100` | - | HTTP listener address. |
 | `--metrics-path` | `BBOX_EXPORTER_METRICS_PATH` | `/metrics` | - | Prometheus endpoint path. |
 | `--json-path` | `BBOX_EXPORTER_JSON_PATH` | `/json` | - | JSON snapshot endpoint path. |
@@ -380,11 +409,16 @@ OPTIONS:
 
     ROUTER:
         --address-override <ADDRESS_OVERRIDE>            Force connections to the Bbox hostname to use this IP address without DNS lookup. Overrides fallback address. [env: BBOX_EXPORTER_ADDRESS_OVERRIDE]
-        --box-password <BOX_PASSWORD>                    Administrator password for the Bbox. [env: BBOX_EXPORTER_BOX_PASSWORD] [required] [secret]
+        --box-password <BOX_PASSWORD>                    Administrator password for the Bbox. [env: BBOX_EXPORTER_BOX_PASSWORD] [secret]
         --box-url <BOX_URL>                              Base URL of the Bbox API. [env: BBOX_EXPORTER_BOX_URL] [default: https://mabbox.bytel.fr]
         --fallback-address <FALLBACK_ADDRESS>            Use this IP only when the Bbox hostname cannot be resolved at startup. Empty disables fallback. [env: BBOX_EXPORTER_FALLBACK_ADDRESS] [default: 192.168.1.254]
         --profile <PROFILE>                              Optional explicit Bbox model profile ID. [env: BBOX_EXPORTER_PROFILE]
         --tls-insecure                                   Skip certificate verification for the outbound Bbox connection. [env: BBOX_EXPORTER_TLS_INSECURE] [default: false]
+
+    SAMPLES:
+        --compare-samples                                Compare saved responses against every internal profile. [env: BBOX_EXPORTER_COMPARE_SAMPLES] [default: false]
+        --retrieve-samples                               Retrieve raw API responses from the router. [env: BBOX_EXPORTER_RETRIEVE_SAMPLES] [default: false]
+        --samples-dir <SAMPLES_DIR>                      Root directory for retrieving and comparing raw router samples. [env: BBOX_EXPORTER_SAMPLES_DIR] [default: reference/samples]
 
     -h, --help                                           Print help information
     -V, --version                                        Print version information
@@ -392,6 +426,12 @@ OPTIONS:
         --print-config                                   Print the resolved configuration as JSON
 ```
 <!-- weavehelp:end -->
+
+## TO-DOs
+
+Ideas for future evolutions 
+
+- [ ] Have external configuration files about JSON mappings between BBOX API and internal unmarshalling (doable to some extent)
 
 
 ## Developement

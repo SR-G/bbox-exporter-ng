@@ -3,14 +3,14 @@
     "lan": {
       "stats": {
         "rx": {
-          "bytes": "2546227382526",
-          "packets": "12237454887",
+          "bytes": "2589888680703",
+          "packets": "12620033629",
           "packetserrors": 0,
           "packetsdiscards": 0
         },
         "tx": {
-          "bytes": "29086732176510",
-          "packets": "23298510672",
+          "bytes": "30312069420415",
+          "packets": "24219745318",
           "packetserrors": 0,
           "packetsdiscards": 0
         },
@@ -70,14 +70,14 @@
           {
             "index": 5,
             "rx": {
-              "bandwidth": 782,
-              "bytes": "18861566951953650",
-              "packets": "40694168838392"
+              "bandwidth": 576,
+              "bytes": "18861616715288434",
+              "packets": "40694551444472"
             },
             "tx": {
-              "bandwidth": 16111,
-              "bytes": "18324977403342124",
-              "packets": "56098406898245"
+              "bandwidth": 5722,
+              "bytes": "18326203160388546",
+              "packets": "57198840266626"
             }
           }
         ]

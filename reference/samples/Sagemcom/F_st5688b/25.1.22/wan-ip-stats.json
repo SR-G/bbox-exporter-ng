@@ -4,22 +4,22 @@
       "ip": {
         "stats": {
           "rx": {
-            "packets": "5037199089",
-            "bytes": "6318699244216",
+            "packets": "5959198467",
+            "bytes": "7532400116745",
             "packetserrors": 0,
             "packetsdiscards": 0,
-            "occupation": 15,
-            "bandwidth": 15947,
+            "occupation": 5,
+            "bandwidth": 5659,
             "maxBandwidth": 1000000,
             "contractualBandwidth": 8000000
           },
           "tx": {
-            "packets": "2483663401",
-            "bytes": "467281386026",
+            "packets": "2865462445",
+            "bytes": "517580928045",
             "packetserrors": 0,
             "packetsdiscards": 0,
             "occupation": 0,
-            "bandwidth": 783,
+            "bandwidth": 574,
             "maxBandwidth": 1000000,
             "contractualBandwidth": 1000000
           }

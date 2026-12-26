@@ -86,3 +86,43 @@ func TestNewClientRejectsInvalidDialIP(t *testing.T) {
 		t.Fatalf("expected invalid dial IP error, got %v", err)
 	}
 }
+
+func TestCaptureSamplesIncludesTheWireless7Endpoint(t *testing.T) {
+	var wireless7Requested atomic.Bool
+	server := httptest.NewServer(http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
+		if request.URL.Path == API_PREFIX+"/login" {
+			http.SetCookie(writer, &http.Cookie{Name: "session", Value: "test-session", Path: "/"})
+			writer.WriteHeader(http.StatusOK)
+			_, _ = writer.Write([]byte("{}"))
+			return
+		}
+		if request.URL.Path == API_PREFIX+"/wireless/7" {
+			wireless7Requested.Store(true)
+		}
+		writer.Header().Set("Content-Type", "application/json")
+		_, _ = writer.Write([]byte(`{"wireless":{}}`))
+	}))
+	defer server.Close()
+
+	client, err := NewClient(ClientConfig{BaseURL: server.URL, Password: "test-secret"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer client.Close()
+
+	result := client.CaptureSamples(context.Background(), 1)
+	if !wireless7Requested.Load() {
+		t.Fatal("wireless/7 endpoint was not requested")
+	}
+	if _, ok := result.Responses["wireless_7"]; !ok {
+		t.Fatalf("response was not stored under the endpoint name: %+v", result)
+	}
+	if len(result.Endpoints) != len(SAMPLE_ENDPOINTS) {
+		t.Fatalf("got %d endpoint statuses, want %d", len(result.Endpoints), len(SAMPLE_ENDPOINTS))
+	}
+	for _, endpoint := range result.Endpoints {
+		if !endpoint.Up {
+			t.Fatalf("endpoint %q failed: %s", endpoint.Name, endpoint.Error)
+		}
+	}
+}

@@ -9,18 +9,19 @@ import (
 )
 
 type Snapshot struct {
-	CapturedAt         time.Time             `json:"captured_at"`
-	DurationSeconds    float64               `json:"duration_seconds"`
-	Up                 bool                  `json:"up"`
-	Profile            string                `json:"profile,omitempty"`
-	Device             bbox.DeviceIdentity   `json:"device"`
-	Endpoints          []bbox.EndpointStatus `json:"endpoints"`
-	Metrics            []bbox.MetricSample   `json:"metrics"`
-	Warnings           []string              `json:"warnings,omitempty"`
-	Errors             []string              `json:"errors,omitempty"`
-	CollectErrorsTotal uint64                `json:"collect_errors_total"`
-	hostsListAvailable bool
-	cpuUsagePercent    *float64
+	CapturedAt             time.Time                   `json:"captured_at"`
+	DurationSeconds        float64                     `json:"duration_seconds"`
+	Up                     bool                        `json:"up"`
+	Profile                string                      `json:"profile"`
+	ProfileSelectionStatus bbox.ProfileSelectionStatus `json:"profile_selection_status"`
+	Device                 bbox.DeviceIdentity         `json:"device"`
+	Endpoints              []bbox.EndpointStatus       `json:"endpoints"`
+	Metrics                []bbox.MetricSample         `json:"metrics"`
+	Warnings               []string                    `json:"warnings,omitempty"`
+	Errors                 []string                    `json:"errors,omitempty"`
+	CollectErrorsTotal     uint64                      `json:"collect_errors_total"`
+	hostsListAvailable     bool
+	cpuUsagePercent        *float64
 }
 
 type Store struct {

@@ -156,6 +156,20 @@ func TestHTTPConfiguration(t *testing.T) {
 	}
 }
 
+func TestCompareSamplesDoesNotRequireRouterPassword(t *testing.T) {
+	cfg := Config{}
+	parser, err := argweave.New(&cfg, argweave.AppConfig{Name: "test"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := parser.Parse([]string{"--compare-samples", "--samples-dir", "reference/samples"}); err != nil {
+		t.Fatalf("offline sample comparison should not require a router password: %v", err)
+	}
+	if cfg.SamplesDir != "reference/samples" || !cfg.CompareSamples || cfg.RetrieveSamples {
+		t.Fatalf("sample configuration = %+v", cfg)
+	}
+}
+
 func TestDefaultPollInterval(t *testing.T) {
 	t.Setenv("BBOX_EXPORTER_POLL_INTERVAL", "")
 	cfg := Config{}

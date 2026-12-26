@@ -41,7 +41,18 @@ type DeviceIdentity struct {
 	APIVersion       string `json:"api_version,omitempty"`
 	HardwareRevision string `json:"hardware_revision,omitempty"`
 	SerialNumber     string `json:"serial_number,omitempty"`
+	firmwareInvalid  bool
 }
+
+type ProfileSelectionStatus string
+
+const (
+	PROFILE_EXACT            ProfileSelectionStatus = "exact"
+	PROFILE_FALLBACK         ProfileSelectionStatus = "fallback"
+	PROFILE_OVERRIDE         ProfileSelectionStatus = "override"
+	PROFILE_FIRMWARE_UNKNOWN ProfileSelectionStatus = "firmware_unknown"
+	PROFILE_UNSUPPORTED      ProfileSelectionStatus = "unsupported"
+)
 
 type Profile struct {
 	ID               string              `json:"id"`
@@ -49,6 +60,12 @@ type Profile struct {
 	ModelAliases     []string            `json:"model_aliases"`
 	FirmwareVersions []string            `json:"firmware_versions"`
 	FieldOverrides   map[string][]string `json:"-"`
+}
+
+type ProfileSelection struct {
+	Profile         Profile
+	Status          ProfileSelectionStatus
+	MatchedFirmware string
 }
 
 type NormalizedMetrics struct {
@@ -128,7 +145,7 @@ var METRIC_DEFINITIONS = []MetricDefinition{
 	gauge("bbox_host_wireless_mcs", "Wireless MCS reported for a Bbox host.", "id", "hostname", "macaddress", "band"),
 	gauge("bbox_host_wireless_rate", "Wireless rate reported for a Bbox host.", "id", "hostname", "macaddress", "band"),
 	gauge("bbox_device_model_name", "Bbox model information with value always set to 1.", "model_name", "model_class"),
-	gauge("bbox_device_info", "Bbox device, firmware, profile, and API version information with value always set to 1.", "manufacturer", "model", "model_class", "firmware", "profile", "api_version", "hardware_revision", "serial_number"),
+	gauge("bbox_device_info", "Bbox device, firmware, profile, and API version information with value always set to 1.", "manufacturer", "model", "model_class", "firmware", "profile", "profile_selection_status", "api_version", "hardware_revision", "serial_number"),
 	gauge("bbox_device_fai_usage", "Bbox access technology usage state.", "technology"),
 	gauge("bbox_device_status", "Current Bbox device status."),
 	gauge("bbox_device_number_of_boots", "Total number of Bbox device boots."),
@@ -202,37 +219,39 @@ func IdentifyDeviceWithWarnings(raw json.RawMessage) (DeviceIdentity, []string) 
 		}
 	}
 	warnings := make([]string, 0)
+	firmware, firmwareInvalid := firmwareValue(device, &warnings)
 	identity := DeviceIdentity{
 		Manufacturer:     identityStringValue(record, device, &warnings, "manufacturer", "manufacturername", "manufacturer_name", "manufacturerName"),
 		Model:            identityStringValue(record, device, &warnings, "modelname", "modelName", "model_name", "model"),
 		ModelClass:       identityStringValue(record, device, &warnings, "modelclass", "modelClass", "model_class"),
-		Firmware:         firmwareValue(device, &warnings),
+		Firmware:         firmware,
 		APIVersion:       API_VERSION,
 		HardwareRevision: identityStringValue(nil, device, &warnings, "hwRevision"),
 		SerialNumber:     identityStringValue(nil, device, &warnings, "serialnumber"),
+		firmwareInvalid:  firmwareInvalid,
 	}
 	return identity, warnings
 }
 
-func firmwareValue(device map[string]any, warnings *[]string) string {
+func firmwareValue(device map[string]any, warnings *[]string) (string, bool) {
 	mainValue := field(device, "main")
 	if mainValue == nil {
-		return ""
+		return "", false
 	}
 	main := objectValue(mainValue)
 	if main == nil {
 		*warnings = append(*warnings, "device.device.main: has JSON type "+jsonValueType(mainValue)+"; expected an object")
-		return ""
+		return "", true
 	}
 	version := field(main, "version")
 	if version == nil {
-		return ""
+		return "", false
 	}
 	if !isStringScalar(version) {
 		*warnings = append(*warnings, "device.device.main.version: "+stringValueProblem(version))
-		return ""
+		return "", true
 	}
-	return stringValue(version)
+	return stringValue(version), false
 }
 
 func identityStringValue(record any, device map[string]any, warnings *[]string, keys ...string) string {
@@ -287,27 +306,83 @@ func findNestedField(value any, key, path string) (any, string, bool) {
 	return nil, "", false
 }
 
-func SelectProfile(identity DeviceIdentity, override string) (Profile, error) {
+func SelectProfile(identity DeviceIdentity, override string) (ProfileSelection, error) {
+	unsupported := ProfileSelection{Status: PROFILE_UNSUPPORTED}
 	if override != "" {
 		for _, profile := range PROFILE_REGISTRY {
 			if profile.ID == override {
-				return profile, nil
+				return ProfileSelection{Profile: profile, Status: PROFILE_OVERRIDE}, nil
 			}
 		}
-		return Profile{}, fmt.Errorf("unknown Bbox profile %q", override)
+		return unsupported, fmt.Errorf("unknown Bbox profile %q", override)
 	}
+	var candidates []Profile
 	for _, profile := range PROFILE_REGISTRY {
-		if profile.matches(identity) {
-			return profile, nil
+		if profile.matchesModel(identity) {
+			candidates = append(candidates, profile)
 		}
 	}
-	return Profile{}, fmt.Errorf("unsupported Bbox model %q (class %q, firmware %q)", identity.Model, identity.ModelClass, identity.Firmware)
+	if len(candidates) == 0 {
+		return unsupported, fmt.Errorf("unsupported Bbox model %q (class %q, firmware %q)", identity.Model, identity.ModelClass, identity.Firmware)
+	}
+	if identity.firmwareInvalid {
+		return unsupported, fmt.Errorf("invalid firmware metadata for Bbox model %q", identity.Model)
+	}
+	firmware := strings.TrimSpace(identity.Firmware)
+	if firmware == "" {
+		if len(candidates) == 1 {
+			return ProfileSelection{Profile: candidates[0], Status: PROFILE_FIRMWARE_UNKNOWN}, nil
+		}
+		return unsupported, fmt.Errorf("firmware missing for Bbox model %q with multiple matching profiles", identity.Model)
+	}
+	var exact ProfileSelection
+	for _, profile := range candidates {
+		if containsFold(profile.FirmwareVersions, firmware) {
+			if exact.Profile.ID != "" && exact.Profile.ID != profile.ID {
+				return unsupported, fmt.Errorf("ambiguous Bbox profiles %q and %q for firmware %q", exact.Profile.ID, profile.ID, firmware)
+			}
+			exact = ProfileSelection{Profile: profile, Status: PROFILE_EXACT, MatchedFirmware: firmware}
+		}
+	}
+	if exact.Status == PROFILE_EXACT {
+		return exact, nil
+	}
+	version, err := parseFirmwareVersion(firmware)
+	if err != nil {
+		return unsupported, fmt.Errorf("unrecognized Bbox firmware %q: %w", firmware, err)
+	}
+	var best ProfileSelection
+	var bestVersion []uint64
+	var ambiguousProfile string
+	for _, profile := range candidates {
+		for _, knownFirmware := range profile.FirmwareVersions {
+			knownVersion, err := parseFirmwareVersion(knownFirmware)
+			if err != nil {
+				return unsupported, fmt.Errorf("invalid firmware %q in profile %q: %w", knownFirmware, profile.ID, err)
+			}
+			if compareFirmwareVersions(knownVersion, version) > 0 {
+				continue
+			}
+			if bestVersion != nil && compareFirmwareVersions(knownVersion, bestVersion) == 0 && best.Profile.ID != profile.ID {
+				ambiguousProfile = profile.ID
+			}
+			if bestVersion == nil || compareFirmwareVersions(knownVersion, bestVersion) > 0 {
+				best = ProfileSelection{Profile: profile, Status: PROFILE_FALLBACK, MatchedFirmware: knownFirmware}
+				bestVersion = knownVersion
+				ambiguousProfile = ""
+			}
+		}
+	}
+	if bestVersion == nil {
+		return unsupported, fmt.Errorf("no Bbox profile for model %q at or before firmware %q", identity.Model, firmware)
+	}
+	if ambiguousProfile != "" {
+		return unsupported, fmt.Errorf("ambiguous Bbox profiles %q and %q for firmware %q", best.Profile.ID, ambiguousProfile, firmware)
+	}
+	return best, nil
 }
 
-func (p Profile) matches(identity DeviceIdentity) bool {
-	if identity.Firmware != "" && len(p.FirmwareVersions) > 0 && !containsFold(p.FirmwareVersions, identity.Firmware) {
-		return false
-	}
+func (p Profile) matchesModel(identity DeviceIdentity) bool {
 	if identity.Manufacturer != "" && !strings.Contains(strings.ToLower(identity.Manufacturer), strings.ToLower(p.Manufacturer)) {
 		return false
 	}
@@ -319,6 +394,41 @@ func (p Profile) matches(identity DeviceIdentity) bool {
 		}
 	}
 	return false
+}
+
+func parseFirmwareVersion(value string) ([]uint64, error) {
+	parts := strings.Split(value, ".")
+	version := make([]uint64, len(parts))
+	for i, part := range parts {
+		if part == "" || strings.Trim(part, "0123456789") != "" {
+			return nil, fmt.Errorf("expected dot-separated numeric components")
+		}
+		number, err := strconv.ParseUint(part, 10, 64)
+		if err != nil {
+			return nil, fmt.Errorf("invalid numeric component %q: %w", part, err)
+		}
+		version[i] = number
+	}
+	return version, nil
+}
+
+func compareFirmwareVersions(a, b []uint64) int {
+	for i := 0; i < len(a) || i < len(b); i++ {
+		var left, right uint64
+		if i < len(a) {
+			left = a[i]
+		}
+		if i < len(b) {
+			right = b[i]
+		}
+		if left < right {
+			return -1
+		}
+		if left > right {
+			return 1
+		}
+	}
+	return 0
 }
 
 func containsFold(values []string, wanted string) bool {

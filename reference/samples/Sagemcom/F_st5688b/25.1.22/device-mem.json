@@ -3,9 +3,9 @@
     "device": {
       "mem": {
         "total": 958672,
-        "free": 469236,
-        "cached": 114584,
-        "committedas": 391408
+        "free": 469300,
+        "cached": 114832,
+        "committedas": 382500
       }
     }
   }

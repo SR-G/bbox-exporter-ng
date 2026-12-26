@@ -13,11 +13,14 @@ import (
 //go:generate go run github.com/SR-G/argweave/cmd/weavehelp --type=Config --file=config.go --name=bbox-exporter-ng --app-version=dev --edit=../../README.md
 type Config struct {
 	BoxURL              string `arg:"long,env=BBOX_EXPORTER_BOX_URL,default=https://mabbox.bytel.fr,group=Router,help=Base URL of the Bbox API."`
-	BoxPassword         string `arg:"long,env=BBOX_EXPORTER_BOX_PASSWORD,required,secret,group=Router,help=Administrator password for the Bbox."`
+	BoxPassword         string `arg:"long,env=BBOX_EXPORTER_BOX_PASSWORD,secret,group=Router,help=Administrator password for the Bbox."`
 	AddressOverride     string `arg:"long,env=BBOX_EXPORTER_ADDRESS_OVERRIDE,group=Router,help=Force connections to the Bbox hostname to use this IP address without DNS lookup. Overrides fallback address."`
 	FallbackAddress     string `arg:"long,env=BBOX_EXPORTER_FALLBACK_ADDRESS,default=192.168.1.254,group=Router,help=Use this IP only when the Bbox hostname cannot be resolved at startup. Empty disables fallback."`
 	TLSInsecure         bool   `arg:"long,env=BBOX_EXPORTER_TLS_INSECURE,default=false,group=Router,help=Skip certificate verification for the outbound Bbox connection."`
 	Profile             string `arg:"long,env=BBOX_EXPORTER_PROFILE,group=Router,help=Optional explicit Bbox model profile ID."`
+	SamplesDir          string `arg:"long,env=BBOX_EXPORTER_SAMPLES_DIR,default=reference/samples,group=Samples,help=Root directory for retrieving and comparing raw router samples."`
+	RetrieveSamples     bool   `arg:"long,env=BBOX_EXPORTER_RETRIEVE_SAMPLES,default=false,group=Samples,help=Retrieve raw API responses from the router."`
+	CompareSamples      bool   `arg:"long,env=BBOX_EXPORTER_COMPARE_SAMPLES,default=false,group=Samples,help=Compare saved responses against every internal profile."`
 	MetricsAddress      string `arg:"long,env=BBOX_EXPORTER_METRICS_ADDRESS,default=0.0.0.0:9100,group=HTTP,help=HTTP listener address."`
 	MetricsPath         string `arg:"long,env=BBOX_EXPORTER_METRICS_PATH,default=/metrics,group=HTTP,help=Prometheus endpoint path."`
 	JSONPath            string `arg:"long,env=BBOX_EXPORTER_JSON_PATH,default=/json,group=HTTP,help=JSON snapshot endpoint path."`
@@ -38,6 +41,12 @@ type Config struct {
 func (c *Config) Validate() []error {
 	var errors []error
 
+	if c.BoxPassword == "" && (!c.CompareSamples || c.RetrieveSamples) {
+		errors = append(errors, fmt.Errorf("BBOX_EXPORTER_BOX_PASSWORD is required unless only comparing local samples"))
+	}
+	if strings.TrimSpace(c.SamplesDir) == "" {
+		errors = append(errors, fmt.Errorf("BBOX_EXPORTER_SAMPLES_DIR must not be empty"))
+	}
 	boxURL, err := url.Parse(c.BoxURL)
 	if err != nil || boxURL.Host == "" || (boxURL.Scheme != "http" && boxURL.Scheme != "https") {
 		errors = append(errors, fmt.Errorf("BBOX_EXPORTER_BOX_URL must be an absolute http or https URL"))

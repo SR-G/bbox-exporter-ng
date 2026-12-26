@@ -2,7 +2,9 @@ package exporter
 
 import (
 	"context"
+	"fmt"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/rs/zerolog"
@@ -13,22 +15,27 @@ import (
 type CaptureFunc func(context.Context) Snapshot
 
 func NewCaptureFunc(client *bbox.Client, profileOverride string, endpointConcurrency int, logger zerolog.Logger) CaptureFunc {
+	var selectionMu sync.Mutex
+	var lastSelection string
 	return func(ctx context.Context) Snapshot {
 		started := time.Now()
 		capture := client.Capture(ctx, endpointConcurrency)
 		identity, identityWarnings := bbox.IdentifyDeviceWithWarnings(capture.Responses["device"])
-		profile, profileErr := bbox.SelectProfile(identity, profileOverride)
+		selection, profileErr := bbox.SelectProfile(identity, profileOverride)
+		profile := selection.Profile
 		// F@st5688b does not report its manufacturer; its web UI infers it from the model.
 		if identity.Manufacturer == "" {
 			identity.Manufacturer = profile.Manufacturer
 		}
 
 		snapshot := Snapshot{
-			CapturedAt:      time.Now().UTC(),
-			DurationSeconds: time.Since(started).Seconds(),
-			Device:          identity,
-			Endpoints:       capture.Endpoints,
-			Warnings:        identityWarnings,
+			CapturedAt:             time.Now().UTC(),
+			DurationSeconds:        time.Since(started).Seconds(),
+			Device:                 identity,
+			Profile:                profile.ID,
+			ProfileSelectionStatus: selection.Status,
+			Endpoints:              capture.Endpoints,
+			Warnings:               identityWarnings,
 			Metrics: []bbox.MetricSample{{
 				Name:  "bbox_device_info",
 				Value: 1,
@@ -45,9 +52,34 @@ func NewCaptureFunc(client *bbox.Client, profileOverride string, endpointConcurr
 		}
 		logFieldWarnings(logger, identityWarnings)
 		if profileErr != nil {
+			selectionMu.Lock()
+			lastSelection = ""
+			selectionMu.Unlock()
 			snapshot.Errors = append(snapshot.Errors, profileErr.Error())
-			logger.Error().Err(profileErr).Str("model", identity.Model).Str("firmware", identity.Firmware).Msg("unsupported Bbox profile")
+			logger.Error().Err(profileErr).Str("model", identity.Model).Str("firmware", identity.Firmware).
+				Str("profile_selection_status", string(selection.Status)).Msg("unsupported Bbox profile")
 		} else {
+			selectionMu.Lock()
+			selectionKey := fmt.Sprintf("%q %q %q %q %q", identity.Model, identity.Firmware, profile.ID, selection.Status, selection.MatchedFirmware)
+			if selectionKey != lastSelection {
+				event := logger.Info()
+				message := "Bbox profile selected"
+				if selection.Status == bbox.PROFILE_FALLBACK || selection.Status == bbox.PROFILE_FIRMWARE_UNKNOWN {
+					event = logger.Warn()
+					message = "Bbox profile selected without validated firmware compatibility"
+				}
+				event.Str("model", identity.Model).Str("firmware", identity.Firmware).
+					Str("profile", profile.ID).Str("profile_selection_status", string(selection.Status)).
+					Str("matched_firmware", selection.MatchedFirmware).Msg(message)
+				lastSelection = selectionKey
+			}
+			selectionMu.Unlock()
+			switch selection.Status {
+			case bbox.PROFILE_FALLBACK:
+				snapshot.Warnings = append(snapshot.Warnings, fmt.Sprintf("firmware %q is unvalidated; using profile %q validated for firmware %q", identity.Firmware, profile.ID, selection.MatchedFirmware))
+			case bbox.PROFILE_FIRMWARE_UNKNOWN:
+				snapshot.Warnings = append(snapshot.Warnings, fmt.Sprintf("firmware is missing; compatibility with profile %q is unvalidated", profile.ID))
+			}
 			normalized := bbox.Normalize(capture, profile)
 			snapshot.Profile = normalized.Profile
 			snapshot.hostsListAvailable = normalized.HostsListAvailable
@@ -56,6 +88,7 @@ func NewCaptureFunc(client *bbox.Client, profileOverride string, endpointConcurr
 			logFieldWarnings(logger, normalized.Warnings)
 		}
 		snapshot.Metrics[0].Labels["profile"] = snapshot.Profile
+		snapshot.Metrics[0].Labels["profile_selection_status"] = string(snapshot.ProfileSelectionStatus)
 		failedEndpoints := 0
 		for _, endpoint := range capture.Endpoints {
 			if !endpoint.Up {
